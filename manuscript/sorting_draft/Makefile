@@ -22,7 +22,7 @@ FIG_INPUT  ?= $(INPUT)
 REPRO_ROOT ?=
 PAPER_OUT  ?= paper-build
 
-.PHONY: all tests summaries figures checks paper cluster siteboot nulls planted permutation mapping clean-paper
+.PHONY: all tests summaries figures checks paper cluster siteboot nulls planted permutation mapping atlas clean-paper
 all: tests summaries figures checks paper
 
 # ---------------------------------------------------------------- habitat tests (local, about 15 minutes)
@@ -86,7 +86,7 @@ clean-paper:
 	rm -rf $(PAPER_OUT)
 
 # ---------------------------------------------------------------- cluster-scale steps (printed, not run)
-cluster: siteboot nulls planted permutation mapping
+cluster: siteboot nulls planted permutation mapping atlas
 siteboot:
 	@echo "# resampling of sites, 209 draws, one workq node, about 6 h (Shaheen III)"
 	@echo "sbatch --account=<account> --export=ALL,WORK=<scratch dir with in/>,PY=<python>,CODE=$(CURDIR) site_resample.sbatch"
@@ -104,3 +104,7 @@ permutation:
 mapping:
 	@echo "# within-species comparisons from read mapping (inStrain profiles): power_inject.py VIEW CODE OUT NPROC and"
 	@echo "# power_alleles.py VIEW CODE OUT NPROC, one workq node each; inputs are the per-sample inStrain outputs of the data paper"
+atlas:
+	@echo "# comparison with the GSPA function atlas v1: sequence search of the family representatives against the atlas"
+	@echo "# representatives, then the analysis; both read their paths from environment variables (see the two files)"
+	@echo "sbatch --account=<account> gspa_map.sbatch && sbatch --account=<account> gspa_analyse.sbatch   # tables in $(RESULTS)/gspa"

@@ -1,0 +1,56 @@
+\begin{table}[p]
+\centering\scriptsize
+\caption{Function-unassigned habitat markers supported by the screen, the tree test and the robust permutation test for the same variable and direction, and returned by both of the first two tests in at least 90\% of 100 draws of sites (40 families, 45 family--variable pairs). Variable: R/S root-adjacent against surface, R/D root-adjacent against subsurface, km position on the west--east transect; in brackets the compartment (R root-adjacent, S surface, D subsurface) or end of the transect where carriers are more frequent. Module: families whose carrier sets overlap (Jaccard index $\geq 0.3$, single linkage); the 40 families form 38 modules. Domain: Pfam or TIGRFAM match of the representative ($E\leq10^{-3}$). Lit.: i, a function has been proposed in the literature; ii, domain known without a functional study; iii, no domain. GSPA: best function statement of the GSPA atlas v1 (release 2026-11-27) for the atlas family whose representative matches the family representative with at least 50\% identity over 80\% of both sequences (* at least 30\% over 70\%), with its confidence tier (T1 highest to T4) and evidence (db, transfer from a domain or orthologue database; ml, learned or structural predictor; ctx, genomic context), and the TMbed localisation of the atlas representative (SP signal peptide, TM transmembrane helix, glob. globular); --, no function statement.}
+\label{tab:shortlist}
+\begin{tabular}{@{}llrrrrlll@{}}
+\toprule
+Module & Variable & \multicolumn{3}{c}{$t$: screen, tree, permutation} & Sites & Species (phyla) & Domain (Lit.) & GSPA\\
+\midrule
+M84 & R/S (R) & 7.0 & 7.6 & 7.1 & 90\% & 419 (15) & adh\_short (ii) & HAMAP:MF\_03107 (T1, db); glob.*\\
+M23 & R/S (R) & 6.5 & 5.3 & 6.8 & 98\% & 51 (1) & YCII (ii) & IMP cyclohydrolase acti. (T4, ctx); glob.*\\
+M40 & R/S (S) & -8.7 & -3.4 & -4.4 & 95\% & 615 (20) & adh\_short (ii) & HAMAP:MF\_03107 (T1, db); TM*\\
+M37 & R/S (S) & -6.8 & -4.8 & -4.8 & 92\% & 236 (10) & -- (iii) & --; TM*\\
+M08 & R/S (S) & -6.0 & -4.7 & -5.5 & 94\% & 30 (1) & DUF4331 (ii) & TIGRFAM:TIGR04183 (T1, db); SP*\\
+M11 & R/S (S) & -5.8 & -5.4 & -5.4 & 100\% & 159 (4) & ChrB\_C (i) & hydrolase activity, act. (T4, ml); glob.*\\
+M84 & R/D (R) & 7.1 & 5.7 & 5.9 & 92\% & 419 (15) & adh\_short (ii) & HAMAP:MF\_03107 (T1, db); glob.*\\
+M13 & R/D (D) & -7.7 & -4.4 & -4.5 & 92\% & 206 (1) & Methyltransf\_28 (i) & --; glob.*\\
+M11 & R/D (D) & -7.3 & -5.9 & -5.6 & 100\% & 159 (4) & ChrB\_C (i) & hydrolase activity, act. (T4, ml); glob.*\\
+M40 & R/D (D) & -6.8 & -4.2 & -4.7 & 93\% & 615 (20) & adh\_short (ii) & HAMAP:MF\_03107 (T1, db); TM*\\
+M117 & R/D (D) & -6.0 & -4.3 & -4.0 & 92\% & 173 (3) & TIGR04312 (ii) & K04772 degQ (T3, ctx); SP\\
+M08 & R/D (D) & -5.7 & -4.9 & -6.0 & 97\% & 30 (1) & DUF4331 (ii) & TIGRFAM:TIGR04183 (T1, db); SP*\\
+M11 & R/D (D) & -5.6 & -5.5 & -5.0 & 97\% & 95 (3) & ChrB\_N (i) & --; glob.*\\
+M57 & R/D (D) & -5.2 & -4.9 & -5.9 & 90\% & 67 (5) & SCO4226-like (i) & ABC-type quaternary amm. (T3, ctx); glob.\\
+M47 & km (east) & 10.7 & 8.0 & 10.1 & 100\% & 485 (22) & -- (iii) & --; TM\\
+M68 & km (east) & 10.7 & 10.0 & 10.2 & 100\% & 382 (16) & DUF421 (i) & asexual sporulation (T3, ctx); TM*\\
+M53 & km (east) & 10.3 & 8.5 & 9.2 & 100\% & 277 (16) & DUF305 (ii) & cellular process (T3, ctx); TM\\
+M45 & km (east) & 9.7 & 7.6 & 8.4 & 100\% & 98 (16) & DUF389 (ii) & --; TM\\
+M39 & km (east) & 9.1 & 5.5 & 5.3 & 92\% & 56 (8) & -- (iii) & --; TM\\
+M127 & km (east) & 8.4 & 5.5 & 5.3 & 100\% & 267 (15) & DUF4212 (i) & TIGRFAM:TIGR03647 (T1, db); TM\\
+M114 & km (east) & 8.4 & 5.6 & 5.3 & 100\% & 82 (9) & DUF389 (ii) & --; TM*\\
+M116 & km (east) & 7.7 & 8.0 & 7.4 & 100\% & 1405 (25) & adh\_short (ii) & HAMAP:MF\_03107 (T1, db); TM\\
+M30 & km (east) & 7.5 & 5.6 & 6.4 & 100\% & 131 (12) & DUF1440 (ii) & K08996 (T2, ctx); TM\\
+M71 & km (east) & 7.2 & 9.4 & 9.1 & 100\% & 67 (4) & DUF421 (i) & asexual sporulation (T3, ctx); TM*\\
+M89 & km (east) & 7.0 & 5.2 & 5.9 & 100\% & 549 (23) & ASRT (i) & map00620 (T4, ctx); glob.\\
+M09 & km (east) & 6.7 & 4.1 & 5.9 & 92\% & 48 (4) & DUF892 (ii) & --; glob.*\\
+M75 & km (east) & 6.6 & 5.6 & 6.9 & 95\% & 66 (7) & VKOR (i) & M00632 (T2, ctx); TM*\\
+M112 & km (east) & 6.5 & 5.3 & 6.5 & 100\% & 128 (11) & VKOR (i) & M00632 (T2, ctx); TM*\\
+M09 & km (east) & 6.2 & 4.4 & 6.9 & 90\% & 38 (1) & Abhydrolase\_1 (ii) & HAMAP:MF\_01230 (T1, db); glob.*\\
+M06 & km (east) & 5.6 & 6.0 & 5.9 & 97\% & 152 (6) & DUF7990 (ii) & K13993 hspX (T4, ctx); glob.\\
+M97 & km (east) & 5.2 & 6.0 & 5.1 & 99\% & 118 (10) & DUF1264 (ii) & cellular process (T2, ctx); SP*\\
+M40 & km (east) & 5.1 & 6.0 & 5.0 & 97\% & 615 (20) & adh\_short (ii) & HAMAP:MF\_03107 (T1, db); TM*\\
+M28 & km (east) & 5.0 & 7.6 & 6.2 & 94\% & 57 (7) & PRC (ii) & --; glob.\\
+M01 & km (east) & 5.0 & 4.2 & 4.7 & 93\% & 417 (8) & Glycos\_transf\_2 (ii) & CAZy:PF00535.25 (T1, db); glob.\\
+M26 & km (east) & 4.8 & 4.3 & 4.8 & 91\% & 193 (12) & DUF1451 (ii) & --; glob.\\
+M20 & km (east) & 4.7 & 6.2 & 4.3 & 92\% & 127 (4) & DUF1330 (ii) & --; glob.*\\
+M124 & km (east) & 4.3 & 4.8 & 4.1 & 91\% & 52 (6) & DUF305 (ii) & cellular process (T3, ctx); SP+TM\\
+M65 & km (east) & 4.3 & 5.0 & 6.3 & 96\% & 41 (1) & ExoD (i) & --; TM*\\
+M29 & km (west) & -8.9 & -6.5 & -7.8 & 100\% & 387 (14) & DUF1003 (ii) & --; TM*\\
+M54 & km (west) & -7.4 & -5.4 & -5.5 & 99\% & 172 (11) & DUF72 (ii) & --; glob.\\
+M121 & km (west) & -7.2 & -6.3 & -6.1 & 100\% & 71 (11) & -- (iii) & hydrolase activity, hyd. (T4, ml); glob.\\
+M79 & km (west) & -6.5 & -4.7 & -5.6 & 96\% & 30 (3) & -- (iii) & 2-oxoglutarate-dependen. (T4, ml); glob.\\
+M41 & km (west) & -6.4 & -5.7 & -5.4 & 97\% & 354 (7) & -- (iii) & glutathione gamma-gluta. (T4, ctx); TM\\
+M90 & km (west) & -6.1 & -4.5 & -4.8 & 97\% & 119 (12) & -- (iii) & --; glob.\\
+M111 & km (west) & -5.3 & -6.2 & -5.0 & 100\% & 384 (4) & DUF6766 (ii) & --; TM*\\
+\bottomrule
+\end{tabular}
+\end{table}

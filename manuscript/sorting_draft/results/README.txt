@@ -86,3 +86,5 @@ overview/                         input tables of the overview figure (../overvi
                                   family_classes.tsv (families per class: all, in >= 5 and in >= 20 species),
                                   catalogue_counts.tsv (families and sequence-dark families of the catalogue)
 tests/                            (only after `make tests`) screen and tree test rerun from the six inputs
+gspa/                             comparison with the GSPA function atlas v1 (release 27 November 2026); see gspa/README.txt
+marker_biology/                   main carrier lineages of the habitat markers per taxonomic rank, functional categories and named functions by habitat direction (../marker_biology.py, ../marker_function_groups.py; Table 2)
