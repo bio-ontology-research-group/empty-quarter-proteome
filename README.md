@@ -1,24 +1,30 @@
 # Rub’ al-Khali proteome: reproducibility package
 
-This paper asks which cellular roles could explain the unknown protein repertoire of widespread desert archaea. The reframed manuscript (`manuscript/main.tex` and `manuscript/supplementary_notes.tex`, working title *Widespread desert archaea harbour an export-enriched unknown protein repertoire*) centres on the disproportionate sequence-dark repertoire of widespread shallow-subsurface Thermoplasmatota, its coding and evolutionary support, its association with accessory orthogroups and predicted export, and structural and genomic-context hypotheses. Full catalogue inventory tables, technical benchmarks and historical cohort screens are retained in the Supplementary Information (`manuscript/supplementary_notes.tex`).
+The manuscript is `manuscript/sorting_draft.tex`, *Species sorting between adjacent desert soil habitats identifies habitat-associated protein families of unknown function*. It asks whether habitat preferences of species, measured between adjacent soil compartments at 59 sites of the Rub' al-Khali, identify protein families that follow habitat beyond shared ancestry. Its code, input tables and result tables are in `manuscript/sorting_draft/`; `manuscript/sorting_draft/README.md` maps every result and figure to its script, inputs and command.
 
-## Reproduce the reframed manuscript and figures
+## Rebuild the result tables, figures and manuscript
 
-Requirements: Python 3.12 (tested) with `pip install -r requirements.txt` (or `uv`), `latexmk`, and a TeX distribution including `natbib` and `authblk`.
+Requirements: Python with the packages of `manuscript/sorting_draft/environment.yml`, `make`, `latexmk` and a TeX distribution.
 
 ```bash
-# Regenerate the four reframed main figures + 14 exported panel TSVs, run figure/source tests, and build manuscript/main.pdf
-bash reproducibility/reframed_20261108/run_reframed.sh
-
-# Or run the steps individually:
-uv run python reproducibility/reframed_20261108/plot_proteome_reframed.py \
-  --out manuscript/figures \
-  --panel-dir reproducibility/reframed_20261108/panel_data
-uv run pytest -q reproducibility/reframed_20261108/test_proteome_reframed_figures.py
-bash reproducibility/build_manuscript.sh
+conda env create -f manuscript/sorting_draft/environment.yml && conda activate eq-sorting-draft
+make            # habitat tests from the six input tables (about 15 minutes on one core), summaries, figures, checks, PDF
+make checks     # only recompute the numbers quoted in the manuscript from the result tables (seconds)
+make figures    # only redraw the figures from the result tables
+make paper      # only typeset the manuscript; fails on undefined references or citations
 ```
 
-See [`reproducibility/reframed_20261108/README.md`](reproducibility/reframed_20261108/README.md) for the full manifest of compact inputs, panel data tables (`panel_fig1a.tsv`--`panel_fig4c.tsv`, `panel_fig4_c17_struct.tsv`), `rep_ko_v2.tsv` provenance (`rep_ko_v2_provenance.json`), three-paper consistency and submission-readiness tests (`test_three_paper_consistency.py`), and the snapshot of `science-20261108` follow-up scripts (`science_20261108_provisional/`).
+The six input tables of the habitat tests are in `manuscript/sorting_draft/inputs/` (48 MB; origin and checksums in `manuscript/sorting_draft/INPUTS.md`). Steps that need a cluster (site resampling, simulations, the permutation test, read-level comparisons, database searches) are documented targets: `make -C manuscript/sorting_draft cluster` prints their Slurm commands, and their outputs are shipped in `manuscript/sorting_draft/results/`.
+
+## Archived archaeal manuscript
+
+`manuscript/main.tex` and `manuscript/supplementary_notes.tex` (*Widespread desert archaea harbour an export-enriched unknown protein repertoire*) are an earlier manuscript whose Thermoplasmatota results are part of the current one. Its figure generator and tests remain runnable:
+
+```bash
+bash reproducibility/reframed_20261108/run_reframed.sh
+```
+
+See [`reproducibility/reframed_20261108/README.md`](reproducibility/reframed_20261108/README.md) for its manifest.
 
 ## Retain and run historical catalogue verifiers
 
@@ -34,7 +40,7 @@ The visit-matched Thermoplasmatota analysis and historical atlas figures are in
 
 ## Contents and scope
 
-- `manuscript/`: Active reframed LaTeX (`main.tex`, `supplementary_notes.tex`), full author list (`authors.tex`), bibliography (`references.bib`), rendered `main.pdf`, and figures (`figures/`).
+- `manuscript/`: the manuscript (`sorting_draft.tex`, `sorting_draft.pdf`), its code, inputs and result tables (`sorting_draft/`), author list (`authors.tex`), bibliography (`references.bib`, `sorting_draft/sorting_refs.bib`) and figures (`figures/sorting/`); the archived archaeal manuscript (`main.tex`, `supplementary_notes.tex`).
 - `reproducibility/reframed_20261108/`: Self-contained reframed figure generator, compact inputs, exported per-panel TSVs, SHA-256 manifest, `rep_ko_v2.tsv` provenance, provisional `science-20261108` code snapshot, and active pytest suites.
 - `reproducibility/`: Entry points, checksum manifests (`manuscript_snapshot.sha256`), historical claim registry, retained analysis scripts and compact data.
 - `code/`, `results/`, `RQ/`: Analysis sources, derived evidence and historical supporting analyses.
@@ -42,7 +48,7 @@ The visit-matched Thermoplasmatota analysis and historical atlas figures are in
 
 ## Data and repository status
 
-- ENA umbrella BioProject: `PRJEB104209`
+- ENA umbrella study: `PRJEB107792` (children `PRJEB106069`, `PRJEB111735`, `PRJEB125153`; see `notes/ENA_DEPOSIT.md`)
 - ENA 16S rRNA V3--V4 amplicon BioProject: `PRJEB106069` (`1,186` deduplicated analytical profiles)
 - ENA shotgun metagenome and MAG BioProject: `PRJEB125153` (`ERP204894`; `554` runs across `551` samples; `5,437` MAGs `ERZ29258846`--`ERZ29264282` plus boundary representative `48Dr2__self_SemiBin_25` at `10.0%` contamination under `ERZ29258845`; public release scheduled for `25 November 2026`)
 - Released Knowledge Graph v3.0.1 Zenodo archive: `10.5281/zenodo.23134168`

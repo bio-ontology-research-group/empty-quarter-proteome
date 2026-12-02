@@ -1,0 +1,77 @@
+# Code and result tables of the paper on habitat sorting of protein families
+
+This folder holds the analysis scripts, the compact result tables and the build rules of the manuscript
+`../sorting_draft.tex` (species of the Rub' al-Khali desert sort among soil compartments, and protein families,
+including families without assigned function, follow the habitat preference of their carrier species). The
+figures are written to `../figures/sorting/`. `INPUTS.md` lists every input file with its origin, size and
+checksum; `results/README.txt` describes every result table.
+
+## How to rebuild
+
+```
+conda env create -f environment.yml && conda activate eq-sorting-draft
+make checks                      # recompute the quoted numbers from results/ and check every table (seconds)
+make figures                     # Figs 1, 3 and 5 from results/ (seconds)
+make figures FIG_INPUT=<dir> REPRO_ROOT=<public package>/reproducibility   # also Figs 2 and 4 and the supplementary figure
+make tests INPUT=<dir>           # screen and tree test from the six input files (about 15 minutes, one core)
+make summaries INPUT=<dir>       # summary tables of Fig. 1 and Fig. 3
+make paper                       # typeset ../sorting_draft.tex into paper-build/; fails on undefined references
+make cluster                     # print the Slurm commands of the cluster-scale steps
+```
+
+`INPUT` is a folder holding the six inputs of the habitat tests (`og_by_species.tsv.gz`, `q4_species_pref.tsv`,
+`genome_traits.tsv`, `taxonomy_r232.tsv`, `bac120.tree`, `ar53.tree`; 48 MB together). `make tests` writes the
+screen and the tree test to `results/tests/`; `make checks` then compares them with `habitat_tests_by_family.tsv.gz`.
+
+## Results and figures, the scripts that make them and their inputs
+
+| Result or figure | Script | Inputs | Command |
+|---|---|---|---|
+| Screen within taxonomic families (Table 1, `t_*`, `q_*` of habitat_tests_by_family) | habitat_markers.py | six inputs | `python3 habitat_markers.py INPUT out --cov completeness,contamination,size --cov-both --perm 3 --splits 0` |
+| Replication across halves of the lineages (Fig. 3c; lineage_replication.tsv) | habitat_markers.py, marker_summaries.py | six inputs | `--perm 1 --splits 30` instead of `--perm 3 --splits 0`, then `make summaries` |
+| Test on the phylogenetic tree (`*_tree`) | tree_markers.py | six inputs, screen output | `python3 tree_markers.py INPUT INPUT/bac120.tree INPUT/ar53.tree out.tsv.gz tree` |
+| Robust permutation test (rp_real.tsv.gz) | robust_permutration.py | six inputs | cluster; `make permutation` prints it |
+| Site and block resampling (`site_*`, `block_*`; site_resample_summary.txt, site_resample_intervals.tsv) | site_resample.py, site_resample_collect.py, site_resample.sbatch, marker_summaries.py | six inputs, abundance matrix, design.tsv | cluster; `make siteboot` |
+| Null and planted simulations (null_summary.tsv, planted_simulation_summary.tsv, rp_benchmark/) | null_sim.py, plant_sim.py, plant.sbatch, rp_plant_sim.py, rp_sim_summary.py | six inputs | cluster; `make nulls`, `make planted` |
+| Candidate table (habitat_marker_candidates.tsv.gz) | marker_candidates.py | habitat_tests_by_family, og_by_species, taxonomy, rp_real | `python3 marker_candidates.py results/habitat_tests_by_family.tsv.gz INPUT/og_by_species.tsv.gz INPUT/taxonomy_r232.tsv results/rp_real.tsv.gz none out.tsv.gz` |
+| Fig. 1 (survey and family classes; overview/) | overview_tables.py, make_overview_figure.py | design.tsv, site_coordinates.tsv, og_by_species, og_annot, catalogue counts | `make summaries`, `make figures` |
+| Fig. 3 (habitat markers; marker_figure_counts.tsv) | make_marker_figure.py | habitat_tests_by_family, habitat_marker_candidates, marker_intersections, site_resample_intervals, lineage_replication | `make figures` |
+| Fig. 2 (species sorting) and Fig. 4 (evidence for unassigned families) | make_figures.py | q4_species_pref.tsv, bc_by_pairtype.json, hydro_by_genome.tsv, neighbour_calls_by_family | `make figures FIG_INPUT=<dir>` |
+| Fig. 5 (gene neighbourhoods; loci_figure_consensus.tsv, loci_figure_arrangements.tsv) | make_loci_figure.py | loci_figure_families.tsv, loci_figure_names.tsv, loci_three_families_genes, shortlist/shortlist_loci_genes, loci_figure_occurrences | `make figures` |
+| Supplementary table of individual loci (loci_figure_examples.tsv, loci_examples_table.tex) | loci_examples.py --families, loci_table_tex.py | gene tables, taxonomy, loci_figure_crosswalk_rows | `make summaries INPUT=<dir>` |
+| Gene neighbourhoods of the three families (loci_three_families_genes.tsv.gz) | loci.py | master gene tables (cluster) | see the docstring of loci.py |
+| Example loci and joint arrangements (loci_examples.tsv, loci_occurrences.tsv.gz, loci_combinations.tsv) | loci_examples.py | loci table, taxonomy, gene crosswalk rows | `make loci CROSSWALK=<file>` |
+| Neighbour calls and their precision (neighbour_*.tsv) | neighbour_round2.py, neighbour_heldout.py, neighbours_by_lineage*.py | og_annot, og_neighbours, master gene tables | see docstrings |
+| Sequence-dark checks (dark_family_member_search.tsv, dark_class/) | dark_members.py, dark_class_search.py | catalogue sequences, UniRef50 (cluster) | see docstrings |
+| Annotation join and release classes | audit_join.py, audit_family_class.py, release_classes.py | master tables, crosswalk (cluster) | see docstrings |
+| Batch checks (batch_*.tsv) | batch_checks.py, batch_marker_overlap.py | abundance matrix, design.tsv, laboratory batch records | see docstrings |
+| Within-species comparisons (power_by_genome.tsv, power_alleles_*) | power_inject.py, power_alleles.py, spectrum_by_compartment.py | inStrain profiles (cluster) | `make mapping` |
+| Hydrophilic proteins (Fig. 4c, d; Results) | hydrophilic_by_genome.py, hydrophilic_by_source.py, hydrophilic_within_lineage.py, composition_by_genome.py | protein shards, SPIRE genomes (cluster) | see docstrings |
+| DNA repair families (Supplementary Note S3) | desert_traits_by_site.py, trait_genes_by_genome.py, ribosomal_proteins.py | microTrait and KOfam results (cluster) | see docstrings |
+| Missed-homologue model (missed_homologue_*.tsv) | validate_missed_homologue.py, validate_missed_homologue_calibration.py, c_unknown_fast.py, stats_utils.py | per-gene pN/pS and UniRef50 hits (cluster) | see docstrings |
+| Thermoplasmatota anchoring and sorting signals (thermo_localisation/) | sbatch_02_search.sh, 02_features.py, 03_combine.py | external-validation folder (cluster) | see thermo_localisation/README.txt |
+| Exported-repertoire figure (fig_sorting_repertoire) | make_repertoire_figure.py | public package reproducibility/exported_repertoire_20261111 | `make figures REPRO_ROOT=...` |
+| Checks of tables and quoted numbers | checks.py, expected_numbers.tsv | results/ | `make checks` |
+
+| Null calibration: habitat simulated at phylogenetic share 0.9 and 0.95, gene families simulated on the trees, 100 permutations of each test, pooled correction, co-occurrence groups (nulls/) | null_sim.py, gene_null_sim.py, perm_nulls.py, null_recounts.py, null_summaries.py, tree_calibration.py | six inputs | cluster; commands in the docstrings and in results/nulls/README.txt |
+| Sensitivity of the markers: genomes passing the chimerism screen (all three tests), laboratory batch and thinning control, block sizes, log-ratio and stringent-mapping abundances, growth rate (sensitivity/) | sens_prefs.py, sens_compare.py, sens_support.py, sens_tree_markers_cov.py | six inputs, abundance matrix, design.tsv, batch records | cluster; results/sensitivity/README.txt |
+| Comparison of the permutation test with the released R code (rp_validation/, robust_permutration_validation.txt) | rp_validation/ | six inputs, repermulize commit e97d179 | rp_validation/README.txt |
+| Stable markers, literature status of the 40 unassigned ones, hydrogenase groups, plant-associated domains (shortlist/; Supplementary Table S2) | shortlist_*.py | candidate tables, og_by_species, og_annot, og_neighbours, master gene tables | results/shortlist/README.txt |
+| Constraint of exported and internal Thermoplasmatota proteins, frequency spectrum, external cohorts, final selection of constrained sequence-dark genes (thermo_constraint/) | thermo_constraint/ | inStrain profiles (cluster), external export package | results/thermo_constraint/README.txt |
+
+## What needs the cluster
+
+Assembly, binning, gene calling, family clustering, database searches, read mapping and inStrain profiles are
+products of the data paper. Within this folder, the site resampling (209 draws), the null and planted simulations,
+the robust permutation test with 1,000 null phenotypes, the within-species power analyses, the member-level
+UniRef50 search and the Thermoplasmatota searches ran on Shaheen III (Slurm, one 192-core node each, 1 to 8 hours).
+`make cluster` prints their commands; the sbatch files take every path from environment variables. Everything
+else, including both habitat tests, runs on one core of a workstation.
+
+## Software
+
+Python 3 with numpy, pandas, scipy, matplotlib and biopython; versions in `environment.yml` (Python 3.13.5,
+numpy 2.2.4, pandas 3.0.3, scipy 1.15.3, matplotlib 3.10.1, biopython 1.85 for the rebuild; the cluster runs used
+Python 3.11.9, numpy 2.4.6, pandas 3.0.6, scipy 1.17.1). Seeds are fixed in the scripts (habitat_markers.py 7,
+site halves 1, simulations as stated in null_sim.py and plant_sim.py). External tools and their versions are named
+in the Methods of the manuscript.

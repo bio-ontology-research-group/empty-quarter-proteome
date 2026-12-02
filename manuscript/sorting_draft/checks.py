@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Consistency checks of the result tables of the sorting draft.
+
+1. Every tab-separated table (*.tsv, *.tsv.gz) under RESULTS has the same number of fields in every row as in its
+   header (catches exports such as the former 17-name header with 18-value rows of loci_three_families_genes).
+2. Tables that other tables or figures join on carry their identifier columns.
+3. Counts quoted in sorting_draft.tex that can be recomputed from RESULTS are recomputed and compared with
+   expected_numbers.tsv (name, expected value, where it is quoted). Shares are compared after rounding to the
+   precision given in the expected value.
+Exit status 1 if any check fails. Reads only; writes nothing.
+
+Definitions (as in the Methods): screen q < 0.05; tree q < 0.05; two-test marker = both, same sign of t;
+three-test marker = two-test marker and robust permutation test q < 0.05 with the sign of the screen, same variable;
+site support = share of the 100 draws of sites in which the family was supported by both tests for that variable;
+neighbour rules: permissive f >= 1 and share >= 0.7, strict f >= 2 and share >= 0.9; Thermoplasmatota selection:
+length >= 600 nt, shrunk pN/pS <= genome mean, probability of a missed homologue < 0.2.
+Command: python3 checks.py results expected_numbers.tsv
+Usage: checks.py RESULTS EXPECTED"""
+import sys, gzip, glob, os, numpy as np, pandas as pd
+
+ID_COLUMNS = {'habitat_tests_by_family.tsv.gz': ['family'], 'habitat_marker_candidates.tsv.gz': ['family', 'variable'], 'rp_real.tsv.gz': ['og'],
+              'neighbour_calls_by_family.tsv.gz': ['og', 'cls'], 'loci_three_families_genes.tsv.gz': ['focal_family', 'genome', 'contig', 'gene', 'pfam'],
+              'loci_occurrences.tsv.gz': ['genome', 'contig', 'gene', 'phylum'], 'loci_figure_occurrences.tsv.gz': ['family', 'genome', 'gene', 'phylum'], 'loci_figure_examples.tsv': ['family', 'gene', 'release_locus_tag'], 'loci_examples.tsv': ['family', 'gene'],
+              'overview/sites.tsv': ['site', 'latitude', 'longitude'], 'site_resample_intervals.tsv': ['resampling', 'variable', 'rule'],
+              'missed_homologue_thermoplasmatota_model_unexplained_genes.tsv': ['genome', 'length', 'exported']}
+K = ['RS', 'RD', 'DS', 'km']
+
+
+def opener(p): return gzip.open(p, 'rt') if p.endswith('.gz') else open(p)
+
+
+def row_widths(R):
+    bad = []; n = 0
+    for p in sorted(glob.glob(f'{R}/**/*.tsv', recursive=True) + glob.glob(f'{R}/**/*.tsv.gz', recursive=True)):
+        n += 1
+        with opener(p) as f:
+            h = f.readline().rstrip('\n').split('\t'); w = len(h); off = {}
+            for i, l in enumerate(f, 2):
+                k = len(l.rstrip('\n').split('\t'))
+                if k != w: off[k] = off.get(k, 0) + 1
+        if off: bad.append(f'{os.path.relpath(p, R)}: header {w} fields, rows with other widths {off}')
+    return n, bad
+
+
+def recompute(R):
+    v = {}
+    M = pd.read_csv(f'{R}/habitat_tests_by_family.tsv.gz', sep='\t', low_memory=False).set_index('family')
+    scr = pd.DataFrame({k: M['q_' + k] < .05 for k in K}); tre = pd.DataFrame({k: M[f'q_{k}_tree'] < .05 for k in K})
+    both = pd.DataFrame({k: scr[k] & tre[k] & (np.sign(M['t_' + k]) == np.sign(M[f't_{k}_tree'])) for k in K})
+    for k in K: v[f'screen_{k}'] = int(scr[k].sum()); v[f'tree_{k}'] = int(tre[k].sum()); v[f'two_test_{k}'] = int(both[k].sum())
+    v['screen_any'] = int(scr.any(axis=1).sum()); v['tree_any'] = int(tre.any(axis=1).sum()); v['two_test_any'] = int(both.any(axis=1).sum())
+    v['two_test_flag_disagreements'] = int((both.any(axis=1) != M.habitat_marker_any.astype(bool)).sum())
+    un = M.cls == 'match, no function'
+    v['two_test_unassigned'] = int((both.any(axis=1) & un).sum()); v['two_test_dark'] = int((both.any(axis=1) & (M.cls == 'no database match')).sum())
+    cls = M.cls.fillna('not classified').value_counts()
+    v['families_ge20_species'] = len(M); v['class_assigned'] = int(cls.get('known function', 0)); v['class_unassigned'] = int(cls.get('match, no function', 0))
+    v['class_dark'] = int(cls.get('no database match', 0)); v['class_not_classified'] = int(cls.get('not classified', 0))
+    C = pd.read_csv(f'{R}/habitat_marker_candidates.tsv.gz', sep='\t')
+    v['candidate_rows'] = len(C); v['candidate_families'] = C.family.nunique()
+    v['candidate_pairs_mismatch'] = len(set(zip(C.family, C.variable)) ^ {(f, k) for k in K for f in M.index[both[k]]})
+    C['three'] = (C.rp_q < .05) & (np.sign(C.rp_t) == np.sign(C.screen_t))
+    for k in K: v[f'three_test_{k}'] = int((C.three & (C.variable == k)).sum())
+    f3 = C[C.three].groupby('family').agg(s=('site_support', 'max'), c=('class', 'first')); f2 = C.groupby('family').agg(s=('site_support', 'max'), c=('class', 'first'))
+    v['three_test_any'] = len(f3); v['three_test_unassigned'] = int((f3.c == 'match, no function').sum())
+    v['two_test_site50'] = int((f2.s >= .5).sum()); v['two_test_site90'] = int((f2.s >= .9).sum())
+    v['two_test_unassigned_site50'] = int(((f2.s >= .5) & (f2.c == 'match, no function')).sum()); v['two_test_unassigned_site90'] = int(((f2.s >= .9) & (f2.c == 'match, no function')).sum())
+    v['three_test_site50'] = int((f3.s >= .5).sum()); v['three_test_site90'] = int((f3.s >= .9).sum())
+    v['three_test_unassigned_site90'] = int(((f3.s >= .9) & (f3.c == 'match, no function')).sum())
+    v['km_two_test_site90'] = int(((C.variable == 'km') & (C.site_support >= .9)).sum()); v['DS_two_test_site90'] = int(((C.variable == 'DS') & (C.site_support >= .9)).sum())
+    RP = pd.read_csv(f'{R}/rp_real.tsv.gz', sep='\t').set_index('og')
+    v['robust_test_any'] = int((RP[['q_' + k for k in K]] < .05).any(axis=1).sum())
+    N = pd.read_csv(f'{R}/neighbour_calls_by_family.tsv.gz', sep='\t')
+    for nm, f, s in [('permissive', 1, .7), ('strict', 2, .9)]:
+        B = N[(N.f >= f) & (N.share >= s)]; T = B[B.cls == 'known function']
+        v[f'neighbour_{nm}_test_families'] = len(T); v[f'neighbour_{nm}_accuracy_pct'] = round(100 * (T.pcat == T.true).mean())
+        v[f'neighbour_{nm}_unassigned'] = int((B.cls == 'match but no function').sum()); v[f'neighbour_{nm}_dark'] = int((B.cls == 'unknown (no database match)').sum())
+        U = set(B.loc[B.cls == 'match but no function', 'og']); H = set(M.index[both.any(axis=1) & un])
+        v[f'neighbour_{nm}_or_marker_unassigned'] = len(U | H); v[f'neighbour_{nm}_and_marker_unassigned'] = len(U & H)
+    T = pd.read_csv(f'{R}/missed_homologue_thermoplasmatota_model_unexplained_genes.tsv', sep='\t')
+    S = T[(T.length >= 600) & (T.eb_pNpS <= T.genome_mean_pNpS) & (T.prob_detection_failure < .2)]
+    v['thermo_selected_genes'] = len(S); v['thermo_selected_exported'] = int(S.exported.sum())
+    L = pd.read_csv(f'{R}/loci_consensus.tsv', sep='\t')
+    for _, r in L[L.position != 0].iterrows():
+        if r.share >= .12: v[f'loci_{r.family}_pos{r.position:+d}_pct'] = round(100 * r.share)
+    for _, r in pd.read_csv(f'{R}/loci_combinations.tsv', sep='\t').iterrows():
+        v[f'loci_{r.family}_{r.arrangement}'] = f'{r.occurrences_with}/{r.occurrences}'
+    if os.path.exists(f'{R}/loci_figure_consensus.tsv'):                 # families of the current loci figure
+        for _, r in pd.read_csv(f'{R}/loci_figure_consensus.tsv', sep='\t').iterrows():
+            if r.position != 0 and r.share >= .12: v[f'lociFig_{r.family}_pos{r.position:+d}_pct'] = round(100 * r.share)
+        for _, r in pd.read_csv(f'{R}/loci_figure_combinations.tsv', sep='\t').iterrows():
+            v[f'lociFig_{r.family}_{r.arrangement}'] = f'{r.occurrences_with}/{r.occurrences}'
+        O = pd.read_csv(f'{R}/loci_figure_occurrences.tsv.gz', sep='\t')
+        for fam, g in O.groupby('family'): v[f'lociFig_{fam}_occurrences'] = len(g); v[f'lociFig_{fam}_genomes'] = g.genome.nunique(); v[f'lociFig_{fam}_phyla'] = g.phylum.nunique()
+    if os.path.exists(f'{R}/overview/compartments.tsv'):
+        O = pd.read_csv(f'{R}/overview/compartments.tsv', sep='\t').set_index('compartment')
+        for c in O.index: v[f'samples_{c}'] = int(O.at[c, 'samples']); v[f'sites_{c}'] = int(O.at[c, 'sites'])
+        F = pd.read_csv(f'{R}/overview/family_classes.tsv', sep='\t').set_index('family_set')
+        v['families_all'] = int(F.at['all families', 'families']); v['families_dark_all'] = int(F.at['all families', 'sequence-dark'])
+        v['families_ge5_species'] = int(F.at['present in >= 5 species', 'families']); v['families_dark_ge5'] = int(F.at['present in >= 5 species', 'sequence-dark'])
+        v['overview_class_assigned_ge20'] = int(F.at['present in >= 20 species', 'assigned function'])
+        v['transect_km'] = round(pd.read_csv(f'{R}/overview/sites.tsv', sep='\t').path_km.max())
+    return v
+
+
+def main(R, E):
+    fail = 0
+    n, bad = row_widths(R); print(f'[{"FAIL" if bad else "ok"}] row width equals header width in {n} tables')
+    for b in bad: print('   ', b)
+    fail += bool(bad)
+    for t, cols in ID_COLUMNS.items():
+        p = f'{R}/{t}'
+        if not os.path.exists(p): print(f'[FAIL] {t} missing'); fail += 1; continue
+        with opener(p) as f: h = f.readline().rstrip('\n').split('\t')
+        miss = [c for c in cols if c not in h]
+        print(f'[{"FAIL" if miss else "ok"}] identifier columns of {t}' + (f': missing {miss}' if miss else '')); fail += bool(miss)
+    if os.path.exists(f'{R}/tests/screen.tsv.gz'):                 # output of `make tests`: compare with the shipped table
+        M = pd.read_csv(f'{R}/habitat_tests_by_family.tsv.gz', sep='\t', low_memory=False).set_index('family')
+        S = pd.read_csv(f'{R}/tests/screen.tsv.gz', sep='\t', low_memory=False).set_index('og').reindex(M.index)
+        cols = [(f't_{k}', f't_{k}') for k in K]
+        if os.path.exists(f'{R}/tests/tree.tsv.gz'):
+            Tr = pd.read_csv(f'{R}/tests/tree.tsv.gz', sep='\t', index_col=0).reindex(M.index)
+            for k in K: S[f't_{k}_tree'] = Tr[f't_{k}']; S[f'q_{k}_tree'] = Tr[f'q_{k}']
+            cols += [(f't_{k}_tree', f't_{k}_tree') for k in K]
+        bad = []
+        for a, b in cols:
+            q = 'q_' + a[2:]; x, y = M[a], S[b]; ok = x.notna() & y.notna()
+            if (M[q] < .05).sum() != (S[q] < .05).sum() or (ok.sum() and np.abs(x[ok] - y[ok]).max() > 1e-3 * max(1, np.abs(x[ok]).max())):
+                bad.append(f'{a}: shipped {(M[q] < .05).sum()} significant, rerun {(S[q] < .05).sum()}, largest |t| difference {np.abs(x[ok] - y[ok]).max():.3g}')
+        print(f'[{"FAIL" if bad else "ok"}] rerun of the tests in {R}/tests agrees with habitat_tests_by_family.tsv.gz ({len(cols)} statistics)')
+        for b in bad: print('   ', b)
+        fail += bool(bad)
+    v = recompute(R); X = pd.read_csv(E, sep='\t', dtype=str, comment='#')
+    nbad = 0
+    for _, r in X.iterrows():
+        got = v.get(r['name'])
+        ok = got is not None and str(got) == str(r.expected)
+        if not ok: nbad += 1; print(f'[FAIL] {r["name"]}: expected {r.expected}, recomputed {got} ({r.quoted})')
+    print(f'[{"FAIL" if nbad else "ok"}] {len(X) - nbad} of {len(X)} quoted numbers reproduced from {R}')
+    extra = sorted(set(v) - set(X['name']))
+    if extra: print('    recomputed but not in the expected file:', ', '.join(f'{k}={v[k]}' for k in extra))
+    fail += bool(nbad)
+    sys.exit(1 if fail else 0)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) != 3: sys.exit(__doc__)
+    main(*sys.argv[1:])

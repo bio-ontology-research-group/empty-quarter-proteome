@@ -1,0 +1,106 @@
+# Rebuild of the analyses, figures and checks of sorting_draft.tex.
+#
+#   make checks                       recompute quoted numbers from results/ and check every table (seconds)
+#   make figures                      redraw the figures from results/ (seconds); species and unknown figures also
+#                                     need FIG_INPUT, the repertoire figure REPRO_ROOT
+#   make tests INPUT=<dir>            screen and tree test from the six input files into $(RESULTS)/tests (~15 min)
+#   make summaries INPUT=<dir>        small summary tables (lineage replication, site intervals, overview tables)
+#   make paper                        typeset ../sorting_draft.tex and fail on undefined references or citations
+#   make all INPUT=<dir>              tests, summaries, figures, checks, paper
+#   make cluster                      print the Slurm commands of the cluster-scale steps (nothing is run)
+#
+# INPUT holds the six inputs of the habitat tests: og_by_species.tsv.gz, q4_species_pref.tsv, genome_traits.tsv,
+# taxonomy_r232.tsv, bac120.tree, ar53.tree (INPUTS.md lists their origin and checksums).
+INPUT      ?= inputs
+RESULTS    ?= results
+FIGDIR     ?= ../figures/sorting
+PYTHON     ?= python3
+# extra inputs of the overview tables and of two figures (INPUTS.md); default: the INPUT folder
+OVERVIEW_INPUT ?= $(INPUT)
+FIG_INPUT  ?= $(INPUT)
+# exported-repertoire result tables (public package, reproducibility/); the repertoire figure is skipped if unset
+REPRO_ROOT ?=
+PAPER_OUT  ?= paper-build
+
+.PHONY: all tests summaries figures checks paper cluster siteboot nulls planted permutation mapping clean-paper
+all: tests summaries figures checks paper
+
+# ---------------------------------------------------------------- habitat tests (local, about 15 minutes)
+tests: $(RESULTS)/tests/screen.tsv.gz $(RESULTS)/tests/tree.tsv.gz $(RESULTS)/screen_splits.log
+$(RESULTS)/tests/screen.tsv.gz: habitat_markers.py
+	mkdir -p $(RESULTS)/tests
+	$(PYTHON) habitat_markers.py $(INPUT) $(RESULTS)/tests/screen --cov completeness,contamination,size --cov-both --perm 3 --splits 0 \
+	  > $(RESULTS)/tests/screen.log
+$(RESULTS)/tests/tree.tsv.gz: $(RESULTS)/tests/screen.tsv.gz tree_markers.py
+	$(PYTHON) tree_markers.py $(INPUT) $(INPUT)/bac120.tree $(INPUT)/ar53.tree $(RESULTS)/tests/screen.tsv.gz $(RESULTS)/tests/tree \
+	  > $(RESULTS)/tests/tree.log
+# replication of direction across halves of the taxonomic families (Fig. 3c): 30 random divisions, seed 7
+$(RESULTS)/screen_splits.log: habitat_markers.py
+	mkdir -p $(RESULTS)/tests
+	$(PYTHON) habitat_markers.py $(INPUT) $(RESULTS)/tests/screen_splits --cov completeness,contamination,size --cov-both --perm 1 --splits 30 \
+	  > $@
+
+# ---------------------------------------------------------------- summaries
+summaries: $(RESULTS)/site_resample_intervals.tsv $(RESULTS)/overview/sites.tsv $(RESULTS)/loci_figure_occurrences.tsv.gz
+$(RESULTS)/site_resample_intervals.tsv $(RESULTS)/lineage_replication.tsv: $(RESULTS)/site_resample_summary.txt $(RESULTS)/screen_splits.log marker_summaries.py
+	$(PYTHON) marker_summaries.py $(RESULTS)/site_resample_summary.txt $(RESULTS)/screen_splits.log $(RESULTS)
+$(RESULTS)/overview/sites.tsv: overview_tables.py
+	mkdir -p $(RESULTS)/overview
+	$(PYTHON) overview_tables.py $(OVERVIEW_INPUT)/design.tsv $(OVERVIEW_INPUT)/site_coordinates.tsv $(OVERVIEW_INPUT)/og_by_species.tsv.gz \
+	  $(OVERVIEW_INPUT)/og_annot.tsv.gz $(RESULTS)/overview/catalogue_counts.tsv $(RESULTS)/overview
+# example loci with release locus tags (needs the gene-level crosswalk rows of the example contigs: CROSSWALK=<file>)
+loci:
+	$(PYTHON) loci_examples.py $(RESULTS)/loci_three_families_genes.tsv.gz $(INPUT)/taxonomy_r232.tsv $(RESULTS)/loci $(CROSSWALK) > $(RESULTS)/loci_examples.log
+# families of the loci figure (results/loci_figure_families.tsv): occurrences, example loci with release locus tags
+# (crosswalk rows of the example genes are shipped in results/) and the LaTeX body of the supplementary loci table
+LOCI_GENES = $(RESULTS)/loci_three_families_genes.tsv.gz,$(RESULTS)/shortlist/shortlist_loci_genes.tsv.gz
+$(RESULTS)/loci_figure_occurrences.tsv.gz: $(RESULTS)/loci_figure_families.tsv loci_examples.py loci_table_tex.py
+	$(PYTHON) loci_examples.py $(LOCI_GENES) $(INPUT)/taxonomy_r232.tsv $(RESULTS)/loci_figure $(RESULTS)/loci_figure_crosswalk_rows.tsv.gz \
+	  --families $(RESULTS)/loci_figure_families.tsv > $(RESULTS)/loci_figure_examples.log
+	$(PYTHON) loci_table_tex.py $(RESULTS)/loci_figure_examples.tsv $(RESULTS)/loci_examples_table.tex $(RESULTS)/loci_examples_shortlist.tsv > /dev/null
+
+# ---------------------------------------------------------------- figures
+figures:
+	mkdir -p $(FIGDIR)
+	$(PYTHON) make_overview_figure.py $(RESULTS)/overview $(FIGDIR)
+	$(PYTHON) make_marker_figure.py $(RESULTS) $(FIGDIR) > /dev/null
+	$(PYTHON) make_loci_figure.py $(LOCI_GENES) $(RESULTS)/loci_figure_occurrences.tsv.gz $(RESULTS)/loci_figure_families.tsv $(RESULTS)/loci_figure_names.tsv $(FIGDIR) $(RESULTS) > /dev/null
+	@if [ -s $(FIG_INPUT)/q4_species_pref.tsv ] && [ -s $(FIG_INPUT)/bc_by_pairtype.json ] && [ -s $(FIG_INPUT)/hydro_by_genome.tsv ]; then \
+	  $(PYTHON) make_figures.py $(FIG_INPUT) $(RESULTS) $(FIGDIR); \
+	else echo "skipped fig_sorting_species and fig_sorting_unknown: set FIG_INPUT to the folder with q4_species_pref.tsv, bc_by_pairtype.json, hydro_by_genome.tsv"; fi
+	@if [ -n "$(REPRO_ROOT)" ]; then $(PYTHON) make_repertoire_figure.py $(REPRO_ROOT) $(FIGDIR); \
+	else echo "skipped fig_sorting_repertoire: set REPRO_ROOT to the reproducibility/ folder of the public package"; fi
+
+# ---------------------------------------------------------------- checks
+checks:
+	$(PYTHON) checks.py $(RESULTS) expected_numbers.tsv
+
+# ---------------------------------------------------------------- manuscript
+paper:
+	mkdir -p $(PAPER_OUT)
+	cd .. && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=$(abspath $(PAPER_OUT)) sorting_draft.tex > $(abspath $(PAPER_OUT))/latexmk.out 2>&1 \
+	  || { tail -30 $(abspath $(PAPER_OUT))/latexmk.out; exit 1; }
+	@if grep -E "(Reference|Citation).*undefined|There were undefined" $(PAPER_OUT)/sorting_draft.log; then \
+	  echo "undefined references or citations"; exit 1; else echo "paper: $(PAPER_OUT)/sorting_draft.pdf, no undefined references or citations"; fi
+clean-paper:
+	rm -rf $(PAPER_OUT)
+
+# ---------------------------------------------------------------- cluster-scale steps (printed, not run)
+cluster: siteboot nulls planted permutation mapping
+siteboot:
+	@echo "# resampling of sites, 209 draws, one workq node, about 6 h (Shaheen III)"
+	@echo "sbatch --account=<account> --export=ALL,WORK=<scratch dir with in/>,PY=<python>,CODE=$(CURDIR) site_resample.sbatch"
+	@echo "# then: cp <WORK>/site_resample_summary.txt $(RESULTS)/ && make summaries"
+nulls:
+	@echo "# null simulations: 30 per share of phylogenetic variance (0, 0.5, 1), each about 15 min on one core"
+	@echo "for L in 0.0 0.5 1.0; do for s in \$$(seq 1 30); do echo \$$s \$$L; done; done | xargs -P 45 -n 2 sh -c '$(PYTHON) null_sim.py <IN> <OUT> \$$0 \$$1'"
+	@echo "# run inside one sbatch job (workq node); IN holds the six inputs plus habitat_markers.py and tree_markers.py"
+planted:
+	@echo "sbatch --account=<account> --export=ALL,WORK=<scratch dir with plant_sim.py and tree_markers.py>,IN0=<six inputs>,PY=<python> plant.sbatch"
+permutation:
+	@echo "# robust permutation test on the observed preferences (1,000 null phenotypes, early stopping), one workq node"
+	@echo "sbatch --account=<account> -p workq -N1 -t 24:00:00 --wrap '$(PYTHON) robust_permutration.py <IN> rp_real --workers 180'  # default seed"
+	@echo "# benchmark on planted simulations: rp_plant_sim.py IN SE_TSV OUT SIM LAMBDA NPLANT WORKERS, then rp_sim_summary.py"
+mapping:
+	@echo "# within-species comparisons from read mapping (inStrain profiles): power_inject.py VIEW CODE OUT NPROC and"
+	@echo "# power_alleles.py VIEW CODE OUT NPROC, one workq node each; inputs are the per-sample inStrain outputs of the data paper"

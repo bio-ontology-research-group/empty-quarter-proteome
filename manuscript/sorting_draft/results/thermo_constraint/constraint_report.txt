@@ -1,0 +1,235 @@
+genes 58991 (exported 12054) in 99 genomes; variable positions 2170037
+
+=== A. Published comparison (replay of analyse_p2.py: bootstrap median and 2.5-97.5 percentiles, 500 draws, seed 1)
+  all:
+    exported/internal N/S, private_rare  : 1.27 (1.24 to 1.32)   silent density ratio: 0.93 (0.90 to 0.97)
+    exported/internal N/S, private_common: 1.40 (1.35 to 1.46)   silent density ratio: 0.86 (0.82 to 0.90)
+    exported/internal N/S, shared        : 1.60 (1.56 to 1.65)   silent density ratio: 0.93 (0.88 to 0.97)
+    exported/internal N/S, fixed         : 1.50 (1.42 to 1.60)   silent density ratio: 0.88 (0.73 to 0.99)
+    internal: fixed/private 0.71 (0.62 to 0.86); shared/private 0.44 (0.40 to 0.49)
+    exported: fixed/private 0.80 (0.70 to 0.96); shared/private 0.53 (0.49 to 0.58)
+  matched:
+    exported/internal N/S, private_rare  : 1.26 (1.23 to 1.30)   silent density ratio: 0.93 (0.89 to 0.96)
+    exported/internal N/S, private_common: 1.38 (1.32 to 1.44)   silent density ratio: 0.86 (0.81 to 0.90)
+    exported/internal N/S, shared        : 1.57 (1.52 to 1.62)   silent density ratio: 0.92 (0.87 to 0.96)
+    exported/internal N/S, fixed         : 1.48 (1.38 to 1.58)   silent density ratio: 0.88 (0.70 to 1.04)
+    internal: fixed/private 0.71 (0.61 to 0.87); shared/private 0.43 (0.39 to 0.48)
+    exported: fixed/private 0.79 (0.70 to 0.94); shared/private 0.51 (0.47 to 0.57)
+  dark:
+    exported/internal N/S, private_rare  : 1.07 (1.04 to 1.11)   silent density ratio: 1.05 (0.99 to 1.11)
+    exported/internal N/S, private_common: 1.15 (1.09 to 1.20)   silent density ratio: 0.94 (0.91 to 0.98)
+    exported/internal N/S, shared        : 1.23 (1.19 to 1.26)   silent density ratio: 1.01 (0.93 to 1.08)
+    exported/internal N/S, fixed         : 1.21 (1.08 to 1.44)   silent density ratio: 0.99 (0.81 to 1.13)
+    internal: fixed/private 0.73 (0.64 to 0.83); shared/private 0.50 (0.45 to 0.55)
+    exported: fixed/private 0.80 (0.70 to 0.99); shared/private 0.55 (0.51 to 0.61)
+  rare-variant N/S: internal dark 0.363, exported matched 0.346, internal matched 0.275
+
+=== B. Whole gene and mature protein (point estimate, 2.5-97.5 percentiles of 2000 genome draws, seed 7)
+
+--- whole gene (signal peptide kept): genomes 99, genes 58991 (focal 12054)
+  private_rare     N/S internal 0.283  focal 0.361  ratio 1.27 (1.24-1.32)  silent density ratio 0.94 (0.89-0.97)
+  private_common   N/S internal 0.184  focal 0.259  ratio 1.40 (1.35-1.46)  silent density ratio 0.86 (0.82-0.90)
+  shared           N/S internal 0.103  focal 0.166  ratio 1.60 (1.56-1.65)  silent density ratio 0.93 (0.87-0.97)
+  fixed            N/S internal 0.166  focal 0.248  ratio 1.49 (1.42-1.60)  silent density ratio 0.89 (0.72-0.99)
+
+--- mature protein (variable positions and sites of the signal peptide removed): genomes 99, genes 58991 (focal 12054)
+  private_rare     N/S internal 0.283  focal 0.350  ratio 1.24 (1.21-1.28)  silent density ratio 0.97 (0.92-1.00)
+  private_common   N/S internal 0.184  focal 0.248  ratio 1.35 (1.30-1.40)  silent density ratio 0.88 (0.84-0.92)
+  shared           N/S internal 0.103  focal 0.158  ratio 1.53 (1.49-1.58)  silent density ratio 0.96 (0.91-1.01)
+  fixed            N/S internal 0.166  focal 0.238  ratio 1.43 (1.36-1.54)  silent density ratio 0.91 (0.74-1.02)
+  variable positions removed from signal peptides: 29967 of 587603 in exported genes (15788 N, 14179 S); exported genes without a cleavage site: 1
+  signal peptides alone, all polymorphic classes: N/S per site 0.481
+
+--- mature protein, genes matched: genomes 97, genes 45410 (focal 6101)
+  private_rare     N/S internal 0.275  focal 0.338  ratio 1.23 (1.20-1.27)  silent density ratio 0.95 (0.92-0.99)
+  private_common   N/S internal 0.177  focal 0.236  ratio 1.33 (1.28-1.40)  silent density ratio 0.88 (0.83-0.92)
+  shared           N/S internal 0.098  focal 0.148  ratio 1.51 (1.47-1.57)  silent density ratio 0.95 (0.90-0.99)
+  fixed            N/S internal 0.159  focal 0.228  ratio 1.43 (1.33-1.53)  silent density ratio 0.90 (0.70-1.03)
+
+--- mature protein, genes dark: genomes 86, genes 13581 (focal 5953)
+  private_rare     N/S internal 0.363  focal 0.374  ratio 1.03 (1.00-1.06)  silent density ratio 1.09 (1.03-1.15)
+  private_common   N/S internal 0.251  focal 0.273  ratio 1.09 (1.04-1.14)  silent density ratio 0.97 (0.93-1.01)
+  shared           N/S internal 0.154  focal 0.177  ratio 1.15 (1.12-1.19)  silent density ratio 1.06 (0.97-1.14)
+  fixed            N/S internal 0.226  focal 0.256  ratio 1.13 (1.02-1.36)  silent density ratio 1.03 (0.83-1.17)
+
+=== C. By signal-peptide class (mature protein; each class against all internal genes of the same genomes)
+  exported genes per class: {'SP': 8051, 'LIPO': 3891, 'TAT': 71, 'PILIN': 34, 'TATLIPO': 7}
+
+--- Sec/SPI: genomes 99, genes 54988 (focal 8051)
+  private_rare     N/S internal 0.283  focal 0.357  ratio 1.26 (1.22-1.31)  silent density ratio 0.94 (0.89-0.99)
+  private_common   N/S internal 0.184  focal 0.252  ratio 1.36 (1.31-1.43)  silent density ratio 0.85 (0.81-0.90)
+  shared           N/S internal 0.103  focal 0.161  ratio 1.56 (1.52-1.61)  silent density ratio 0.93 (0.87-0.99)
+  fixed            N/S internal 0.166  focal 0.241  ratio 1.45 (1.37-1.57)  silent density ratio 0.89 (0.70-1.02)
+    whole gene: private_rare 1.30 (1.26-1.35); private_common 1.42 (1.37-1.49); shared 1.64 (1.60-1.69); fixed 1.51 (1.42-1.62)
+
+--- Sec/SPII lipoprotein: genomes 98, genes 50828 (focal 3891)
+  private_rare     N/S internal 0.283  focal 0.336  ratio 1.19 (1.16-1.23)  silent density ratio 1.02 (0.98-1.05)
+  private_common   N/S internal 0.184  focal 0.242  ratio 1.31 (1.27-1.36)  silent density ratio 0.97 (0.93-1.01)
+  shared           N/S internal 0.103  focal 0.151  ratio 1.46 (1.42-1.51)  silent density ratio 1.03 (0.99-1.06)
+  fixed            N/S internal 0.166  focal 0.231  ratio 1.39 (1.30-1.52)  silent density ratio 0.94 (0.77-1.05)
+    whole gene: private_rare 1.23 (1.20-1.27); private_common 1.37 (1.33-1.43); shared 1.53 (1.48-1.59); fixed 1.47 (1.37-1.59)
+
+--- Tat (SPI and SPII): genomes 98, genes 47015 (focal 78)
+  private_rare     N/S internal 0.283  focal 0.272  ratio 0.96 (0.80-1.11)  silent density ratio 1.08 (0.96-1.25)
+  private_common   N/S internal 0.184  focal 0.183  ratio 0.99 (0.80-1.21)  silent density ratio 0.98 (0.78-1.18)
+  shared           N/S internal 0.103  focal 0.124  ratio 1.20 (0.97-1.44)  silent density ratio 0.97 (0.79-1.15)
+  fixed            N/S internal 0.166  focal 0.147  ratio 0.89 (0.53-1.26)  silent density ratio 1.18 (0.75-1.70)
+    whole gene: private_rare 0.99 (0.83-1.13); private_common 0.99 (0.81-1.21); shared 1.21 (0.98-1.43); fixed 0.86 (0.53-1.20)
+  Sec/SPIII pilin-like: 34 genes; not estimated
+
+=== D. Genome quality and lineage
+  genomes: 99; >=90% complete and <5% contaminated: 20; GUNC pass: 86; median completeness 82.3%
+
+--- completeness >=90%, contamination <5%, whole: genomes 20, genes 18075 (focal 3739)
+  private_rare     N/S internal 0.327  focal 0.406  ratio 1.24 (1.19-1.34)  silent density ratio 0.94 (0.83-0.98)
+  private_common   N/S internal 0.212  focal 0.290  ratio 1.37 (1.27-1.50)  silent density ratio 0.90 (0.81-0.96)
+  shared           N/S internal 0.112  focal 0.172  ratio 1.54 (1.50-1.63)  silent density ratio 0.96 (0.84-1.01)
+  fixed            N/S internal 0.172  focal 0.248  ratio 1.44 (1.39-2.06)  silent density ratio 0.96 (0.50-1.02)
+
+--- completeness >=90%, contamination <5%, mature: genomes 20, genes 18075 (focal 3739)
+  private_rare     N/S internal 0.327  focal 0.395  ratio 1.21 (1.16-1.31)  silent density ratio 0.96 (0.85-1.01)
+  private_common   N/S internal 0.212  focal 0.279  ratio 1.32 (1.22-1.44)  silent density ratio 0.93 (0.83-0.98)
+  shared           N/S internal 0.112  focal 0.164  ratio 1.47 (1.43-1.55)  silent density ratio 0.99 (0.87-1.05)
+  fixed            N/S internal 0.172  focal 0.238  ratio 1.39 (1.34-1.98)  silent density ratio 0.98 (0.50-1.06)
+
+--- GUNC pass, whole: genomes 86, genes 49692 (focal 10026)
+  private_rare     N/S internal 0.277  focal 0.352  ratio 1.27 (1.23-1.32)  silent density ratio 0.95 (0.89-0.99)
+  private_common   N/S internal 0.184  focal 0.258  ratio 1.40 (1.35-1.48)  silent density ratio 0.87 (0.83-0.91)
+  shared           N/S internal 0.100  focal 0.160  ratio 1.60 (1.56-1.66)  silent density ratio 0.94 (0.89-0.99)
+  fixed            N/S internal 0.166  focal 0.248  ratio 1.50 (1.42-1.62)  silent density ratio 0.87 (0.68-0.98)
+
+--- GUNC pass, mature: genomes 86, genes 49692 (focal 10026)
+  private_rare     N/S internal 0.277  focal 0.341  ratio 1.23 (1.20-1.27)  silent density ratio 0.98 (0.92-1.02)
+  private_common   N/S internal 0.184  focal 0.248  ratio 1.35 (1.29-1.41)  silent density ratio 0.89 (0.85-0.93)
+  shared           N/S internal 0.100  focal 0.152  ratio 1.53 (1.49-1.58)  silent density ratio 0.98 (0.92-1.02)
+  fixed            N/S internal 0.166  focal 0.238  ratio 1.44 (1.36-1.58)  silent density ratio 0.89 (0.68-1.01)
+
+--- completeness >=70%, contamination <5%, whole: genomes 43, genes 32930 (focal 6878)
+  private_rare     N/S internal 0.310  focal 0.385  ratio 1.24 (1.21-1.29)  silent density ratio 0.94 (0.90-0.98)
+  private_common   N/S internal 0.198  focal 0.273  ratio 1.38 (1.32-1.47)  silent density ratio 0.88 (0.82-0.93)
+  shared           N/S internal 0.106  focal 0.168  ratio 1.59 (1.53-1.66)  silent density ratio 0.95 (0.89-1.00)
+  fixed            N/S internal 0.170  focal 0.251  ratio 1.47 (1.36-1.81)  silent density ratio 0.94 (0.60-1.05)
+
+--- completeness >=70%, contamination <5%, mature: genomes 43, genes 32930 (focal 6878)
+  private_rare     N/S internal 0.310  focal 0.375  ratio 1.21 (1.18-1.26)  silent density ratio 0.97 (0.92-1.01)
+  private_common   N/S internal 0.198  focal 0.262  ratio 1.33 (1.26-1.41)  silent density ratio 0.90 (0.84-0.96)
+  shared           N/S internal 0.106  focal 0.160  ratio 1.52 (1.46-1.59)  silent density ratio 0.98 (0.92-1.03)
+  fixed            N/S internal 0.170  focal 0.240  ratio 1.41 (1.30-1.71)  silent density ratio 0.96 (0.61-1.07)
+  orders among the genomes used: {'o__JACQPN01': 75, 'o__JACPAO01': 21, 'o__SW-10-69-26': 3}
+  families: {'f__JAJPHT01': 72, 'f__JAHFTW01': 17, 'f__JACPAO01': 3, 'f__': 3, 'f__JAIVGT01': 2, 'f__SW-10-69-26': 1, 'f__JAHWKR01': 1}
+
+--- whole, familys resampled as blocks (9 blocks): genomes 99, genes 58991 (focal 12054)
+  private_rare     N/S internal 0.283  focal 0.361  ratio 1.27 (1.21-1.56)  silent density ratio 0.94 (0.91-1.02)
+  private_common   N/S internal 0.184  focal 0.259  ratio 1.40 (1.30-1.43)  silent density ratio 0.86 (0.84-1.05)
+  shared           N/S internal 0.103  focal 0.166  ratio 1.60 (1.23-1.70)  silent density ratio 0.93 (0.86-1.01)
+  fixed            N/S internal 0.166  focal 0.248  ratio 1.49 (1.45-3.54)  silent density ratio 0.89 (0.54-1.02)
+
+--- mature, familys resampled as blocks (9 blocks): genomes 99, genes 58991 (focal 12054)
+  private_rare     N/S internal 0.283  focal 0.350  ratio 1.24 (1.18-1.54)  silent density ratio 0.97 (0.91-1.00)
+  private_common   N/S internal 0.184  focal 0.248  ratio 1.35 (1.19-1.36)  silent density ratio 0.88 (0.86-1.09)
+  shared           N/S internal 0.103  focal 0.158  ratio 1.53 (1.18-1.54)  silent density ratio 0.96 (0.88-1.05)
+  fixed            N/S internal 0.166  focal 0.238  ratio 1.43 (1.39-2.52)  silent density ratio 0.91 (0.56-1.02)
+
+--- whole, orders resampled as blocks (3 blocks): genomes 99, genes 58991 (focal 12054)
+  private_rare     N/S internal 0.283  focal 0.361  ratio 1.27 (1.22-1.27)  silent density ratio 0.94 (0.94-1.02)
+  private_common   N/S internal 0.184  focal 0.259  ratio 1.40 (1.34-1.41)  silent density ratio 0.86 (0.85-1.09)
+  shared           N/S internal 0.103  focal 0.166  ratio 1.60 (1.50-2.30)  silent density ratio 0.93 (0.86-0.94)
+  fixed            N/S internal 0.166  focal 0.248  ratio 1.49 (1.45-1.90)  silent density ratio 0.89 (0.88-1.04)
+
+--- mature, orders resampled as blocks (3 blocks): genomes 99, genes 58991 (focal 12054)
+  private_rare     N/S internal 0.283  focal 0.350  ratio 1.24 (0.79-1.24)  silent density ratio 0.97 (0.96-1.18)
+  private_common   N/S internal 0.184  focal 0.248  ratio 1.35 (1.24-1.35)  silent density ratio 0.88 (0.87-1.17)
+  shared           N/S internal 0.103  focal 0.158  ratio 1.53 (1.44-2.18)  silent density ratio 0.96 (0.89-1.06)
+  fixed            N/S internal 0.166  focal 0.238  ratio 1.43 (1.39-2.10)  silent density ratio 0.91 (0.90-0.97)
+
+--- whole, without order o__JACQPN01 (75 genomes): genomes 24, genes 6109 (focal 1111)
+  private_rare     N/S internal 0.240  focal 0.294  ratio 1.22 (1.10-1.30)  silent density ratio 0.94 (0.86-1.02)
+  private_common   N/S internal 0.172  focal 0.231  ratio 1.34 (1.24-1.51)  silent density ratio 0.85 (0.76-0.98)
+  shared           N/S internal 0.098  focal 0.147  ratio 1.50 (1.41-1.62)  silent density ratio 0.86 (0.76-1.01)
+  fixed            N/S internal 0.130  focal 0.223  ratio 1.72 (1.42-2.26)  silent density ratio 0.96 (0.38-1.32)
+
+--- mature, without order o__JACQPN01 (75 genomes): genomes 24, genes 6109 (focal 1111)
+  private_rare     N/S internal 0.240  focal 0.286  ratio 1.19 (1.07-1.27)  silent density ratio 0.96 (0.88-1.05)
+  private_common   N/S internal 0.172  focal 0.222  ratio 1.29 (1.20-1.45)  silent density ratio 0.87 (0.77-1.01)
+  shared           N/S internal 0.098  focal 0.141  ratio 1.44 (1.33-1.55)  silent density ratio 0.89 (0.78-1.03)
+  fixed            N/S internal 0.130  focal 0.213  ratio 1.64 (1.36-1.93)  silent density ratio 0.97 (0.40-1.34)
+
+--- mature, order o__JACQPN01 alone: genomes 75, genes 52882 (focal 10943)
+  private_rare     N/S internal 0.288  focal 0.357  ratio 1.24 (1.21-1.28)  silent density ratio 0.96 (0.92-1.01)
+  private_common   N/S internal 0.187  focal 0.253  ratio 1.35 (1.30-1.41)  silent density ratio 0.89 (0.85-0.94)
+  shared           N/S internal 0.104  focal 0.160  ratio 1.53 (1.49-1.59)  silent density ratio 0.97 (0.91-1.02)
+  fixed            N/S internal 0.175  focal 0.244  ratio 1.39 (1.32-1.51)  silent density ratio 0.90 (0.70-1.00)
+
+--- whole, without order o__JACPAO01 (21 genomes): genomes 78, genes 52932 (focal 10954)
+  private_rare     N/S internal 0.288  focal 0.367  ratio 1.27 (1.24-1.32)  silent density ratio 0.94 (0.89-0.97)
+  private_common   N/S internal 0.187  focal 0.264  ratio 1.41 (1.35-1.48)  silent density ratio 0.87 (0.83-0.91)
+  shared           N/S internal 0.104  focal 0.168  ratio 1.61 (1.57-1.67)  silent density ratio 0.94 (0.88-0.98)
+  fixed            N/S internal 0.175  focal 0.254  ratio 1.45 (1.37-1.56)  silent density ratio 0.88 (0.69-0.98)
+
+--- mature, without order o__JACPAO01 (21 genomes): genomes 78, genes 52932 (focal 10954)
+  private_rare     N/S internal 0.288  focal 0.356  ratio 1.24 (1.21-1.28)  silent density ratio 0.97 (0.92-1.00)
+  private_common   N/S internal 0.187  focal 0.253  ratio 1.35 (1.30-1.41)  silent density ratio 0.89 (0.85-0.93)
+  shared           N/S internal 0.104  focal 0.160  ratio 1.53 (1.49-1.59)  silent density ratio 0.97 (0.92-1.02)
+  fixed            N/S internal 0.175  focal 0.244  ratio 1.39 (1.32-1.51)  silent density ratio 0.90 (0.71-1.00)
+
+--- mature, order o__JACPAO01 alone: genomes 21, genes 6059 (focal 1100)
+  private_rare     N/S internal 0.240  focal 0.287  ratio 1.19 (1.06-1.27)  silent density ratio 0.96 (0.88-1.04)
+  private_common   N/S internal 0.172  focal 0.222  ratio 1.29 (1.20-1.45)  silent density ratio 0.87 (0.77-1.01)
+  shared           N/S internal 0.098  focal 0.141  ratio 1.44 (1.33-1.56)  silent density ratio 0.89 (0.79-1.03)
+  fixed            N/S internal 0.130  focal 0.213  ratio 1.64 (1.37-1.93)  silent density ratio 0.97 (0.35-1.35)
+
+--- whole, without order o__SW-10-69-26 (3 genomes): genomes 96, genes 58941 (focal 12043)
+  private_rare     N/S internal 0.283  focal 0.361  ratio 1.27 (1.24-1.31)  silent density ratio 0.94 (0.90-0.98)
+  private_common   N/S internal 0.184  focal 0.259  ratio 1.40 (1.35-1.46)  silent density ratio 0.86 (0.83-0.90)
+  shared           N/S internal 0.103  focal 0.166  ratio 1.60 (1.56-1.65)  silent density ratio 0.93 (0.87-0.97)
+  fixed            N/S internal 0.166  focal 0.248  ratio 1.49 (1.41-1.60)  silent density ratio 0.89 (0.72-0.99)
+
+--- mature, without order o__SW-10-69-26 (3 genomes): genomes 96, genes 58941 (focal 12043)
+  private_rare     N/S internal 0.283  focal 0.350  ratio 1.24 (1.21-1.28)  silent density ratio 0.96 (0.92-1.00)
+  private_common   N/S internal 0.184  focal 0.248  ratio 1.35 (1.30-1.40)  silent density ratio 0.88 (0.84-0.92)
+  shared           N/S internal 0.103  focal 0.158  ratio 1.53 (1.49-1.57)  silent density ratio 0.96 (0.90-1.01)
+  fixed            N/S internal 0.166  focal 0.238  ratio 1.43 (1.35-1.54)  silent density ratio 0.91 (0.73-1.02)
+
+=== E. Frequency spectrum (mature protein)
+
+--- minor-allele frequency (largest at the one site for private positions; mean over mixed sites for shared): genomes 99, genes 58991 (focal 12054)
+  private 0.05-0.10 N/S internal 0.334  focal 0.391  ratio 1.17 (1.14-1.22)  silent density ratio 1.01 (0.95-1.06)
+  private 0.10-0.20 N/S internal 0.260  focal 0.330  ratio 1.27 (1.24-1.31)  silent density ratio 0.94 (0.90-0.98)
+  private 0.20-0.30 N/S internal 0.206  focal 0.272  ratio 1.32 (1.27-1.38)  silent density ratio 0.89 (0.85-0.93)
+  private 0.30-0.40 N/S internal 0.169  focal 0.231  ratio 1.37 (1.32-1.43)  silent density ratio 0.88 (0.84-0.92)
+  private 0.40-0.50 N/S internal 0.156  focal 0.214  ratio 1.38 (1.31-1.46)  silent density ratio 0.87 (0.82-0.92)
+  shared 0.05-0.10 N/S internal 0.151  focal 0.203  ratio 1.35 (1.24-1.48)  silent density ratio 1.09 (0.97-1.17)
+  shared 0.10-0.20 N/S internal 0.117  focal 0.171  ratio 1.46 (1.42-1.51)  silent density ratio 1.02 (0.95-1.07)
+  shared 0.20-0.30 N/S internal 0.100  focal 0.155  ratio 1.54 (1.50-1.60)  silent density ratio 0.96 (0.90-1.01)
+  shared 0.30-0.40 N/S internal 0.095  focal 0.150  ratio 1.57 (1.52-1.62)  silent density ratio 0.93 (0.87-0.98)
+  shared 0.40-0.50 N/S internal 0.098  focal 0.151  ratio 1.55 (1.46-1.66)  silent density ratio 0.90 (0.84-0.95)
+
+--- number of sites at which the position is mixed: genomes 99, genes 58991 (focal 12054)
+  1 site           N/S internal 0.236  focal 0.303  ratio 1.29 (1.25-1.34)  silent density ratio 0.93 (0.89-0.96)
+  2 sites          N/S internal 0.115  focal 0.173  ratio 1.50 (1.46-1.55)  silent density ratio 0.93 (0.88-0.97)
+  3-4 sites        N/S internal 0.099  focal 0.152  ratio 1.54 (1.49-1.60)  silent density ratio 0.98 (0.91-1.04)
+  5+ sites         N/S internal 0.082  focal 0.133  ratio 1.63 (1.54-1.71)  silent density ratio 1.01 (0.89-1.11)
+  internal: (N/S common within one site)/(N/S rare) 0.65 (0.61-0.70); (N/S shared)/(N/S rare) 0.37 (0.34-0.40)
+  exported: (N/S common within one site)/(N/S rare) 0.71 (0.66-0.76); (N/S shared)/(N/S rare) 0.45 (0.42-0.49)
+
+=== F. Is the excess spread over genes or concentrated? (mature protein, polymorphic positions)
+  genes with >= 5 silent variants: internal 40496, exported 10476
+    exported/internal ratio of gene-level pN/pS (genome-centred) at quantiles 10%: 1.68, 25%: 1.48, 50%: 1.35, 75%: 1.25, 90%: 1.17
+    exported genes above the 95th percentile of internal genes: 8.5% (5% expected without a shift)
+    intervals (500 genome draws): 10%: 1.63-1.75, 25%: 1.45-1.53, 50%: 1.33-1.38, 75%: 1.23-1.28, 90%: 1.15-1.20
+  genes with >= 10 silent variants: internal 32492, exported 8604
+    exported/internal ratio of gene-level pN/pS (genome-centred) at quantiles 10%: 1.67, 25%: 1.49, 50%: 1.35, 75%: 1.26, 90%: 1.20
+    exported genes above the 95th percentile of internal genes: 9.7% (5% expected without a shift)
+    intervals (500 genome draws): 10%: 1.61-1.74, 25%: 1.44-1.53, 50%: 1.33-1.39, 75%: 1.24-1.29, 90%: 1.17-1.23
+  top 1% of exported genes (121) by excess protein-changing variants hold 14% of the net excess (52819 variants over 168604 expected)
+  top 5% of exported genes (603) by excess protein-changing variants hold 40% of the net excess (52819 variants over 168604 expected)
+  top 10% of exported genes (1205) by excess protein-changing variants hold 62% of the net excess (52819 variants over 168604 expected)
+  top 25% of exported genes (3014) by excess protein-changing variants hold 102% of the net excess (52819 variants over 168604 expected)
+  share of all positive gene deviations held by the top 5% of genes: exported 30%, internal 38%
+  top  0% of genes by pN/pS removed in each class: exported/internal N/S all polymorphic 1.34, rare 1.24, common or shared 1.42
+  top  5% of genes by pN/pS removed in each class: exported/internal N/S all polymorphic 1.36, rare 1.25, common or shared 1.44
+  top 10% of genes by pN/pS removed in each class: exported/internal N/S all polymorphic 1.38, rare 1.27, common or shared 1.47
+  top 25% of genes by pN/pS removed in each class: exported/internal N/S all polymorphic 1.44, rare 1.32, common or shared 1.53
+  genes in which N/S of common or shared variants exceeds N/S of rare variants (one-sided Fisher test P<0.05):
+    internal: 147 of 29827 genes (0.5%)
+    exported: 37 of 8451 genes (0.4%)
