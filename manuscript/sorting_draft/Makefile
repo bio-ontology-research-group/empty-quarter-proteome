@@ -21,6 +21,7 @@ FIG_INPUT  ?= $(INPUT)
 # exported-repertoire result tables (public package, reproducibility/); the repertoire figure is skipped if unset
 REPRO_ROOT ?=
 PAPER_OUT  ?= paper-build
+PAPER      ?= sorting_draft
 
 .PHONY: all tests summaries figures checks paper cluster siteboot nulls planted permutation mapping atlas clean-paper
 all: tests summaries figures checks paper
@@ -78,10 +79,13 @@ checks:
 # ---------------------------------------------------------------- manuscript
 paper:
 	mkdir -p $(PAPER_OUT)
-	cd .. && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=$(abspath $(PAPER_OUT)) sorting_draft.tex > $(abspath $(PAPER_OUT))/latexmk.out 2>&1 \
+	cd .. && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=$(abspath $(PAPER_OUT)) $(PAPER).tex > $(abspath $(PAPER_OUT))/latexmk.out 2>&1 \
 	  || { tail -30 $(abspath $(PAPER_OUT))/latexmk.out; exit 1; }
-	@if grep -E "(Reference|Citation).*undefined|There were undefined" $(PAPER_OUT)/sorting_draft.log; then \
-	  echo "undefined references or citations"; exit 1; else echo "paper: $(PAPER_OUT)/sorting_draft.pdf, no undefined references or citations"; fi
+	@if grep -E "(Reference|Citation).*undefined|There were undefined" $(PAPER_OUT)/$(PAPER).log; then \
+	  echo "undefined references or citations"; exit 1; else echo "paper: $(PAPER_OUT)/$(PAPER).pdf, no undefined references or citations"; fi
+# the version before the rewrite along the storyline "what the desert selects for"
+paper-previous:
+	$(MAKE) paper PAPER=main_v4_sorting_20261202
 clean-paper:
 	rm -rf $(PAPER_OUT)
 

@@ -99,6 +99,31 @@ def recompute(R):
         v['families_ge5_species'] = int(F.at['present in >= 5 species', 'families']); v['families_dark_ge5'] = int(F.at['present in >= 5 species', 'sequence-dark'])
         v['overview_class_assigned_ge20'] = int(F.at['present in >= 20 species', 'assigned function'])
         v['transect_km'] = round(pd.read_csv(f'{R}/overview/sites.tsv', sep='\t').path_km.max())
+    if os.path.exists(f'{R}/marker_biology/marker_function_groups.tsv'):
+        # Table 2: named functions by habitat direction, recomputed from the candidate table with the shipped patterns
+        G = pd.read_csv(f'{R}/marker_biology/marker_function_groups.tsv', sep='\t').fillna('')
+        C = pd.read_csv(f'{R}/habitat_marker_candidates.tsv.gz', sep='\t')
+        C = C[(C.rp_q < 0.05) & (np.sign(C.rp_t) == np.sign(C.screen_t))].copy()
+        mm = {('RS', '+'): 'root-adjacent', ('RD', '+'): 'root-adjacent', ('RS', '-'): 'away from roots', ('RD', '-'): 'away from roots',
+              ('DS', '+'): 'subsurface', ('DS', '-'): 'surface', ('km', '+'): 'east', ('km', '-'): 'west'}
+        C['g'] = [mm[(a_, b_)] for a_, b_ in zip(C.variable, C.direction)]
+        C['txt'] = C.pfam.fillna('') + ' | ' + C.desc.fillna('')
+        U = C.drop_duplicates(['family', 'g'])
+        for _, r in G.iterrows():
+            x = U if r['pattern'] == '' else U[U.txt.str.contains(r['pattern'])]
+            for g in ['root-adjacent', 'away from roots', 'east', 'west', 'subsurface', 'surface']:
+                n = int((x.g == g).sum())
+                if n != int(r[g]): raise SystemExit(f"marker_function_groups.tsv disagrees with the candidate table: {r['function']} {g} {n} != {r[g]}")
+        for fn, g in [('all markers', 'east'), ('all markers', 'root-adjacent'), ('all markers', 'west'), ('all markers', 'away from roots'),
+                      ('Flagellum and motor', 'root-adjacent'), ('RND efflux pump components', 'root-adjacent'),
+                      ('Mrp antiporter and complex I membrane subunits', 'east'), ('Sodium:proton exchangers', 'east'),
+                      ('Sodium:calcium exchangers', 'east'), ('BCCT transporters of compatible solutes', 'east'), ('Mechanosensitive channels', 'east')]:
+            v[f'table2_{fn}_{g}'] = int(G.set_index('function').at[fn, g])
+        Tf = pd.read_csv(f'{R}/marker_biology/marker_taxa_family.tsv', sep='\t')
+        v['table2_top10_families_main_carrier'] = int(Tf.markers_main_carrier.head(10).sum())
+        v['table2_Pseudonocardiaceae'] = int(Tf.markers_main_carrier.iloc[0])
+        Tg = pd.read_csv(f'{R}/marker_biology/marker_taxa_genus.tsv', sep='\t')
+        v['genus_Streptomyces'] = int(Tg.markers_main_carrier.iloc[0]); v['genus_Steroidobacter'] = int(Tg.markers_main_carrier.iloc[1])
     return v
 
 

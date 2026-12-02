@@ -11,11 +11,12 @@ checksum; `results/README.txt` describes every result table.
 ```
 conda env create -f environment.yml && conda activate eq-sorting-draft
 make checks                      # recompute the quoted numbers from results/ and check every table (seconds)
-make figures                     # Figs 1, 3 and 5 from results/ (seconds)
-make figures FIG_INPUT=<dir> REPRO_ROOT=<public package>/reproducibility   # also Figs 2 and 4 and the supplementary figure
+make figures                     # Figs 1, 3 and 4 from results/ (seconds)
+make figures FIG_INPUT=<dir> REPRO_ROOT=<public package>/reproducibility   # also Figs 2 and 5 and the supplementary figures
 make tests INPUT=<dir>           # screen and tree test from the six input files (about 15 minutes, one core)
 make summaries INPUT=<dir>       # summary tables of Fig. 1 and Fig. 3
 make paper                       # typeset ../sorting_draft.tex into paper-build/; fails on undefined references
+make paper-previous              # the same for ../main_v4_sorting_20261202.tex, the version before the storyline rewrite
 make cluster                     # print the Slurm commands of the cluster-scale steps
 ```
 
@@ -36,8 +37,8 @@ screen and the tree test to `results/tests/`; `make checks` then compares them w
 | Candidate table (habitat_marker_candidates.tsv.gz) | marker_candidates.py | habitat_tests_by_family, og_by_species, taxonomy, rp_real | `python3 marker_candidates.py results/habitat_tests_by_family.tsv.gz INPUT/og_by_species.tsv.gz INPUT/taxonomy_r232.tsv results/rp_real.tsv.gz none out.tsv.gz` |
 | Fig. 1 (survey and family classes; overview/) | overview_tables.py, make_overview_figure.py | design.tsv, site_coordinates.tsv, og_by_species, og_annot, catalogue counts | `make summaries`, `make figures` |
 | Fig. 3 (habitat markers; marker_figure_counts.tsv) | make_marker_figure.py | habitat_tests_by_family, habitat_marker_candidates, marker_intersections, site_resample_intervals, lineage_replication | `make figures` |
-| Fig. 2 (species sorting) and Fig. 4 (evidence for unassigned families) | make_figures.py | q4_species_pref.tsv, bc_by_pairtype.json, hydro_by_genome.tsv, neighbour_calls_by_family | `make figures FIG_INPUT=<dir>` |
-| Fig. 5 (gene neighbourhoods; loci_figure_consensus.tsv, loci_figure_arrangements.tsv) | make_loci_figure.py | loci_figure_families.tsv, loci_figure_names.tsv, loci_three_families_genes, shortlist/shortlist_loci_genes, loci_figure_occurrences | `make figures` |
+| Fig. 2 (species sorting) and Fig. 5 (evidence for unassigned families) | make_figures.py | q4_species_pref.tsv, bc_by_pairtype.json, hydro_by_genome.tsv, neighbour_calls_by_family | `make figures FIG_INPUT=<dir>` |
+| Fig. 4 (gene neighbourhoods; loci_figure_consensus.tsv, loci_figure_arrangements.tsv) | make_loci_figure.py | loci_figure_families.tsv, loci_figure_names.tsv, loci_three_families_genes, shortlist/shortlist_loci_genes, loci_figure_occurrences | `make figures` |
 | Supplementary table of individual loci (loci_figure_examples.tsv, loci_examples_table.tex) | loci_examples.py --families, loci_table_tex.py | gene tables, taxonomy, loci_figure_crosswalk_rows | `make summaries INPUT=<dir>` |
 | Gene neighbourhoods of the three families (loci_three_families_genes.tsv.gz) | loci.py | master gene tables (cluster) | see the docstring of loci.py |
 | Example loci and joint arrangements (loci_examples.tsv, loci_occurrences.tsv.gz, loci_combinations.tsv) | loci_examples.py | loci table, taxonomy, gene crosswalk rows | `make loci CROSSWALK=<file>` |
@@ -46,7 +47,7 @@ screen and the tree test to `results/tests/`; `make checks` then compares them w
 | Annotation join and release classes | audit_join.py, audit_family_class.py, release_classes.py | master tables, crosswalk (cluster) | see docstrings |
 | Batch checks (batch_*.tsv) | batch_checks.py, batch_marker_overlap.py | abundance matrix, design.tsv, laboratory batch records | see docstrings |
 | Within-species comparisons (power_by_genome.tsv, power_alleles_*) | power_inject.py, power_alleles.py, spectrum_by_compartment.py | inStrain profiles (cluster) | `make mapping` |
-| Hydrophilic proteins (Fig. 4c, d; Results) | hydrophilic_by_genome.py, hydrophilic_by_source.py, hydrophilic_within_lineage.py, composition_by_genome.py | protein shards, SPIRE genomes (cluster) | see docstrings |
+| Hydrophilic proteins (Fig. 5c, d; Results) | hydrophilic_by_genome.py, hydrophilic_by_source.py, hydrophilic_within_lineage.py, composition_by_genome.py | protein shards, SPIRE genomes (cluster) | see docstrings |
 | DNA repair families (Supplementary Note S3) | desert_traits_by_site.py, trait_genes_by_genome.py, ribosomal_proteins.py | microTrait and KOfam results (cluster) | see docstrings |
 | Missed-homologue model (missed_homologue_*.tsv) | validate_missed_homologue.py, validate_missed_homologue_calibration.py, c_unknown_fast.py, stats_utils.py | per-gene pN/pS and UniRef50 hits (cluster) | see docstrings |
 | Thermoplasmatota anchoring and sorting signals (thermo_localisation/) | sbatch_02_search.sh, 02_features.py, 03_combine.py | external-validation folder (cluster) | see thermo_localisation/README.txt |

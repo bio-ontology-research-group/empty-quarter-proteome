@@ -1,6 +1,6 @@
 # Rub’ al-Khali proteome: reproducibility package
 
-The manuscript is `manuscript/sorting_draft.tex`, *Species sorting between adjacent desert soil habitats identifies habitat-associated protein families of unknown function*. It asks whether habitat preferences of species, measured between adjacent soil compartments at 59 sites of the Rub' al-Khali, identify protein families that follow habitat beyond shared ancestry. Its code, input tables and result tables are in `manuscript/sorting_draft/`; `manuscript/sorting_draft/README.md` maps every result and figure to its script, inputs and command.
+The manuscript is `manuscript/sorting_draft.tex`, *Species sorting across a desert sand sea links protein families of unknown function to the physiology of their habitat*. `manuscript/main_v4_sorting_20261202.tex` is the previous version of the same results in a method-first order (`make -C manuscript/sorting_draft paper-previous` builds it). It asks whether habitat preferences of species, measured between adjacent soil compartments at 59 sites of the Rub' al-Khali, identify protein families that follow habitat beyond shared ancestry. Its code, input tables and result tables are in `manuscript/sorting_draft/`; `manuscript/sorting_draft/README.md` maps every result and figure to its script, inputs and command.
 
 ## Rebuild the result tables, figures and manuscript
 
