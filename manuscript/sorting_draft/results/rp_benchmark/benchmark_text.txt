@@ -1,0 +1,40 @@
+== table rows: planted, share, then returned / planted % / recovered % for both, rp, rp_both
+0 & 1 & 0 & -- & -- & 2 & -- & -- & 0 & -- & -- \\   % simulations 10
+0 & 0.5 & 2 & -- & -- & 0 & -- & -- & 0 & -- & -- \\   % simulations 10
+0 & 0 & 0 & -- & -- & 0 & -- & -- & 0 & -- & -- \\   % simulations 10
+30 & 1 & 339.5 & 9 & 46 & 831.5 & 6 & 63 & 141.5 & 24 & 43 \\   % simulations 10
+30 & 0.5 & 13 & 29 & 6 & 5 & 88 & 5 & 4 & 100 & 4 \\   % simulations 10
+30 & 0 & 1 & 88 & 1 & 1.5 & 100 & 1 & 0 & 100 & 0 \\   % simulations 10
+100 & 1 & 425.5 & 20 & 33 & 818.5 & 14 & 45 & 217.5 & 34 & 32 \\   % simulations 10
+100 & 0.5 & 107 & 16 & 7 & 14.5 & 84 & 5 & 12 & 86 & 4 \\   % simulations 10
+100 & 0 & 13.5 & 46 & 2 & 4.5 & 83 & 2 & 4 & 100 & 1 \\   % simulations 10
+300 & 1 & 938.5 & 16 & 20 & 1011 & 17 & 23 & 492 & 27 & 17 \\   % simulations 10
+300 & 0.5 & 211 & 22 & 6 & 42.5 & 65 & 4 & 36.5 & 70 & 4 \\   % simulations 10
+300 & 0 & 57.5 & 29 & 2 & 43 & 41 & 2 & 17.5 & 67 & 2 \\   % simulations 10
+
+== without planted families, largest number returned in a benchmark simulation (summed over the variables)
+screen	11492
+tree	4071
+both	4
+rp	9
+rp_both	1
+rpash	13
+rpash_both	1
+two-test rule, null simulations of shares 0, 0.5 and 1 (90 simulations): largest 26 (shares 0.9 and 0.95: nulls/habitat_null_summary.tsv)
+two-test rule, largest over both sets: 26 = 2.0% of the 1307 observed families
+
+== planted families, background following the tree (share 1)
+both: planted share 9 to 20%, recovery 20 to 46%
+rp: planted share 6 to 17%, recovery 23 to 63%
+rp_both: planted share 24 to 34%, recovery 17 to 43%
+
+== purer of the two (two-test rule against permutation test) per setting with planted families
+30	1	both 9	rp 6	rp_both 24
+30	0.5	both 29	rp 88	rp_both 100
+30	0	both 88	rp 100	rp_both 100
+100	1	both 20	rp 14	rp_both 34
+100	0.5	both 16	rp 84	rp_both 86
+100	0	both 46	rp 83	rp_both 100
+300	1	both 16	rp 17	rp_both 27
+300	0.5	both 22	rp 65	rp_both 70
+300	0	both 29	rp 41	rp_both 67

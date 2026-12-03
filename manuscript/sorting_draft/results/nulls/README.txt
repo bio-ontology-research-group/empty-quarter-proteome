@@ -12,6 +12,3 @@ recounts.txt, recounts_null_experiments.tsv, recounts_cooccurrence_groups.tsv.gz
         simulation experiments, BH pooled over the four variables, Jaccard co-occurrence groups of the 871 / 155 markers
 tree_calibration.tsv   tree_calibration.py: tree test under independent habitat (share 0), OLS, HC0 standard errors, lambda 0
         added to the grid; 3 simulations x 4 variables, all families in >= 20 species
-Note (3 December 2026): part (a) of recounts.txt and recounts_null_experiments.tsv list the benchmark simulations finished when
-        the tables were written (16 of 120); ../rp_benchmark/sim_summary_*.tsv are still those of the run before the trees
-        were pruned. Both are replaced when the benchmark rerun ends.
