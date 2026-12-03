@@ -1,19 +1,22 @@
-Validation of robust_permutration.py against the released R code (rewritten 2 December 2026)
+Validation of robust_permutration.py against the released R code (rerun on the pruned trees, 3 December 2026)
 
 Upstream code: repermulize, https://github.com/pbradleylab/repermulize, commit e97d17948f01b44f8709a62a5df39c2ce0940150
-(17 Nov 2026). The clone used for the published run (24 Nov 2026) is at this commit, and it was still the head of
-main on 2 Dec 2026, so the test code has not changed. R runs: R 4.4.0 (Shaheen III module cray-R/4.4.0), repermulize
-0.0.1.1, ape 5.8.1, castor 1.8.8, phylolm 2.6.5, MASS 7.3-60.2, dplyr 1.2.1, purrr 1.2.2, tibble 3.3.1, future 1.82.0,
-pbapply 1.7.5 (the synthetic check of 24 Nov used R 4.5.0, castor 1.8.8 and ashr 2.2). Python: robust_permutration.py
-(md5 bb5eb94a822b591bafd61fa263daa8a6, the file run on 24 Nov), numpy, scipy, pandas, Biopython (conda environment
-"mapping"). Scripts, inputs and commands: ../rp_validation/ (README.txt). Tables: rp_validation/.
+(17 Nov 2026). R runs of 3 Dec 2026: R 4.4.0 (Shaheen III module cray-R/4.4.0), repermulize 0.0.1.1 installed from
+that commit, ape 5.8-1, castor 1.8.8, phylolm 2.6.5, MASS 7.3-66, dplyr 1.2.1, purrr 1.2.2, tibble 3.3.1, future
+1.82.0, pbapply 1.7-5 (the synthetic check of 24 Nov used R 4.5.0, castor 1.8.8 and ashr 2.2). Python:
+robust_permutration.py, numpy, scipy, pandas, Biopython (conda environment "mapping"). Scripts, inputs and commands:
+../rp_validation/ (README.txt). Tables: rp_validation/.
 
-Shrinkage setting of the published values. The robust-permutation values behind the 867 families supported by all
+Trees. All runs use the pruned trees of inputs/ (each species genome a tip of one tree; prune_duplicate_tips.py). The
+five genomes that were tips of both trees before pruning are listed in rp_validation/duplicate_tips.tsv.
+
+Shrinkage setting of the published values. The robust-permutation values behind the 871 families supported by all
 three tests (and in habitat_marker_candidates.tsv.gz) come from rp_real.tsv.gz: no adaptive shrinkage, for all four
 habitat variables (rp_real_info.tsv, ashr = False). The run with ashr shrinkage (rp_benchmark/out/rpash_real.tsv.gz)
 applied it to the three compartment contrasts only; transect position (km) was run without shrinkage in both. With
-shrinkage, 871 of the 1,295 candidate markers (973 family-variable pairs) are supported; 842 families in both
-settings, 896 in either.
+shrinkage, 877 of the 1,307 two-test candidates (981 family-variable pairs) are supported; 845 families in both
+settings, 903 in either. A second run without shrinkage (seed 18, rp_benchmark/out/rp_seed18.tsv.gz) supports 881
+(990 pairs), 853 of them among the 871; 899 in either (marker_text_counts.txt).
 
 1. Synthetic data (24 Nov 2026; Python side rerun 2 Dec): 300 species on a random tree, 200 families, 10 with a
    planted effect (../rp_validation/synthetic_20261124/). MASS::rlm t through the origin identical to 7 digits; ashr
@@ -21,41 +24,35 @@ settings, 896 in either.
    -0.0899 (R). Correlation of -log10 P, Python vs R: 0.992 with Python seeds 17 and 18 (0.990 on 24 Nov), the same as
    Python seed 17 vs 18 (0.992); P < 0.05: 25 families in each; the 10 planted families have P < 0.004 in both.
 
-2. Real data (2 Dec 2026). Subset per habitat variable: the families with published q between 0.01 and 0.2 (at most
-   3,000 at random: RS 3,000 of 3,755, RD 3,000 of 4,556, DS all 1,164, km all 2,197), 500 random families with
-   q < 0.01 (all 348 for RS, all 52 for DS), 500 random with q > 0.5, and every candidate marker of that variable:
-   12,934 family-variable pairs, including all 1,453 pairs of the 1,295 candidate markers. Settings as published:
-   1,000 null phenotypes, permutration with 10 parent-depth bins, early stopping a = 10, p = 0.1, tip extension from
-   the site-resampling standard errors (species_pref_se.tsv.gz), no shrinkage. The released R code takes one tree,
-   so the bacterial and archaeal trees were joined under a new root by branches of length 10 (the domain-to-domain
-   contrast is then close to zero); Python was run on the two trees (as published) and on the joined tree. Calls: P
-   at or below the P cutoff of the published run (largest P with q < 0.05 over all tested families: RS 5.38e-4,
-   RD 7.05e-4, DS 1.11e-4, km 3.59e-4).
+2. Real data (3 Dec 2026). Subset per habitat variable: the families with q between 0.01 and 0.2 in the main run (at
+   most 3,000 at random: RS 3,000 of 3,700, RD 3,000 of 4,462, DS all 1,181, km all 2,316), 500 random families with
+   q < 0.01 (all 348 for RS, all 41 for DS, all 439 for km), 500 random with q > 0.5, and every two-test candidate of
+   that variable: 13,073 family-variable pairs, including all 1,465 pairs of the 1,307 two-test candidates. Settings
+   as in the main run: 1,000 null phenotypes, permutation with 10 parent-depth bins, early stopping a = 10, p = 0.1,
+   tip extension from the site-resampling standard errors (rp_validation/species_pref_se.tsv.gz), no shrinkage. The
+   released R code takes one tree, so the bacterial and archaeal trees were joined under a new root by branches of
+   length 10 (the domain-to-domain contrast is then close to zero); Python was run on the two trees (as in the main
+   run) and on the joined tree. Calls: P at or below the P cutoff of the main run (largest P with q < 0.05 over all
+   tested families: RS 5.37e-4, RD 6.88e-4, DS 9.89e-5, km 3.65e-4; rp_validation/pcut.tsv).
 
-   Comparison (12,934 pairs; band = published q 0.01-0.2, 9,361 pairs)  r(t)    r(-log10 P)*  calls agree, all / band
-   Python two trees seed 17 vs published values                        1.0000  1.000         99.97% / 99.96% (rounding)
-   Python two trees, seed 17 vs 18 (Monte Carlo noise)                 1.0000  0.991         96.0% / 94.5%
+   Comparison (13,073 pairs; band = q 0.01-0.2, 9,497 pairs)            r(t)    r(-log10 P)*  calls agree, all / band
+   Python two trees seed 17 vs main run                                1.0000  1.000         99.98% / 99.97% (rounding)
+   Python two trees, seed 17 vs 18 (Monte Carlo noise)                 1.0000  0.991         95.9% / 94.5%
    Python joined tree, seed 17 vs 18                                   1.0000  0.991         96.0% / 94.5%
-   R joined tree, seed 1 vs 2                                          1.0000  0.991         95.6% / 94.0%
-   Python vs R, joined tree, seeds 17 vs 1                             0.9997  0.989         95.8% / 94.2%
+   R joined tree, seed 1 vs 2                                          1.0000  0.991         95.7% / 94.2%
+   Python vs R, joined tree, seeds 17 vs 1                             0.9997  0.989         95.8% / 94.4%
    Python vs R, joined tree, seeds 18 vs 2                             0.9997  0.989         95.6% / 94.0%
-   Published (two trees) vs R (joined tree), seed 1                    0.9996  0.982         94.8% / 92.9%
-   Published vs R, seed 2                                              0.9996  0.981         94.6% / 92.7%
-   * over pairs with P > 1e-15 in both runs. R computes 2 * (1 - pnorm(z)), which is exactly 0 above z of about 8.3
-     (13 and 11 families, all far beyond the cutoff); over all pairs r(-log10 P) is 0.49 for Python vs R for that
-     reason alone. Python and R differ by no more than two seeds of the same implementation.
+   Main run (two trees) vs R (joined tree), seed 1                     0.9997  0.982         94.9% / 93.1%
+   Main run vs R, seed 2                                               0.9997  0.981         94.6% / 92.6%
+   * over pairs with P > 1e-15 in both runs. R computes 2 * (1 - pnorm(z)), which is exactly 0 above z of about 8.3;
+     over all pairs r(-log10 P) is 0.49 for Python vs R for that reason alone. Python and R differ by no more than
+     two seeds of the same implementation.
 
-   Candidate markers (1,295 families, 1,453 pairs; supported = P at or below the cutoff and t with the marker's sign):
-   published 867 families (978 pairs). R seed 1: 882 families, including 846 of the 867. R seed 2: 876, including
-   842. Both R seeds: 861, including 836. Python two trees seed 18 (noise reference): 863, including 844.
-   About 20-25 of the 867 change call between seeds of either implementation; with the official code and the same
-   cutoff the count is 876-882.
+   Two-test candidates (1,307 families, 1,465 pairs; supported = P at or below the cutoff and t with the sign of the
+   screen): main run 871 families (982 pairs). R seed 1: 888 families, including 853 of the 871. R seed 2: 883,
+   including 848. Both R seeds: 868, including 843. Python two trees seed 18 on the subset (noise reference): 878,
+   including 850. About 20 of the 871 change call between seeds of either implementation; with the released code and
+   the same cutoff the count is 883-888.
 
-3. Species in both trees. robust_permutration.py (like tree_markers.py) pools the two trees without checking that
-   their tips are disjoint; five species of sample 48PRr1 are tips of both (rp_validation/
-   duplicate_tips.tsv), so they were counted twice: one species each in RS, RD and DS and four in km.
-   ../robust_permutration_fixed.py keeps each in the tree of its GTDB domain. Two trees, seed 17: 866 candidate
-   families supported (846 of the 867); r(-log10 P) 0.993 against the published values, calls agree 96.6%: within
-   Monte Carlo noise.
-
-Shaheen III jobs of 2 Dec 2026: 16384469 (R, array of 8: four variables x seeds 1, 2) and 16384470 (Python, five runs).
+Shaheen III jobs of 3 Dec 2026: 16419470 (subset), 16419471 (array of 12: R, four variables x seeds 1 and 2; Python,
+two trees and joined tree x seeds 17 and 18), 16419472 (comparison).

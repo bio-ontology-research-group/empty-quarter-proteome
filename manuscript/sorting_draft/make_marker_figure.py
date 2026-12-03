@@ -4,7 +4,7 @@ and all three tests, and their support.
 
 Every plotted number is read from tables in RESULTS (nothing is typed in):
   habitat_tests_by_family.tsv.gz    screen and tree q values and t statistics (panel a, screen and tree bars)
-  habitat_marker_candidates.tsv.gz  the 1,295 two-test markers, one row per family and variable, with the robust
+  habitat_marker_candidates.tsv.gz  the 1,307 two-test markers, one row per family and variable, with the robust
                                     permutation test (rp_t, rp_q), site support and COG category (panels a, b, d)
   marker_intersections.tsv          cross-check of the screen, tree and two-test counts
   site_resample_intervals.tsv       2.5th-97.5th percentiles over 100 draws of sites (marker_summaries.py; panel a)

@@ -27,7 +27,7 @@ Mapping (job 16392851, gspa_map.sbatch; 11 min on one workq node)
   and looked up among the atlas EQ representatives; 1,039,455 paper members carry the id of an atlas EQ representative, but
   only 704,033 (68%) have the identical protein sequence (the genes were called separately on genomes and assemblies); only
   identical pairs are used. The route adds nothing beyond the sequence route for the questions below (16,937 families in
-  >= 5 species against 21,759 by sequence; 0 of the 867 habitat markers).
+  >= 5 species against 21,759 by sequence; 0 of the 867 habitat markers of the run before the trees were pruned).
 
   Families matched (q1_coverage.tsv, sets all_families_ge5sp / all_families_ge20sp):
                                   >= 5 species (542,805)   >= 20 species (125,798)
@@ -65,6 +65,9 @@ Files
                            letter and a KO (92%), the main category of the KO equals the family's category.
   q2_pairs_*.tsv.gz        the compared families with both categories, tier, channel, phylum, size class
   gspa_shortlist_stable_three_test.tsv   shortlist_stable_three_test.tsv with GSPA columns
+                                         (made on 2 December for the 154 stable markers of the run before the trees were
+                                         pruned; the 155th stable marker, a family with a function, has no row; module
+                                         numbers from M95 on are one lower than in ../shortlist/)
   gspa_shortlist_unassigned_40.tex       shortlist_unassigned_40.tex with one added GSPA column
   worked_examples.txt      every atlas statement for the three example families
   q4_thermoplasmatota.tsv  Thermoplasmatota sets: matched, function statements by tier and channel, TMbed classes,

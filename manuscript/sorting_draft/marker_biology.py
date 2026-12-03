@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lineages and functions of the habitat markers (main-text table on the biology of the markers).
 
-Habitat markers = two-test candidates that the robust permutation test supports with the same sign (867 families).
+Habitat markers = two-test candidates that the robust permutation test supports with the same sign (871 families).
 For every marker and habitat variable the carrier species are assigned to GTDB lineages; a lineage is the main carrier
 of a marker when it holds more carrier species than any other lineage of that rank. Output:
   marker_taxa_<rank>.tsv   per lineage: species genomes in the catalogue, markers carried (>= 5 carrier species),

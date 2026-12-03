@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Shortlist of stable three-test habitat markers (reviewer requests Fable 5b-1, Astra 5b-2).
+"""Shortlist of stable three-test habitat markers.
 
-Definition (reproduces 154 families, 40 of them function-unassigned, from the candidates table):
+Definition (reproduces 155 families, 40 of them function-unassigned, from the candidates table):
   rows of habitat_marker_candidates.tsv.gz (already: screen q < 0.05 and tree q < 0.05, same variable and sign)
   with rp_q < 0.05 and sign(rp_t) == sign(screen_t)        (robust permutation test, same variable and sign)
   and site_support >= 0.90                                  (share of 100 site draws in which screen AND tree test

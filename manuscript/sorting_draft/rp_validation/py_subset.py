@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Run the Python robust permutration test (robust_permutration.py, or robust_permutration_fixed.py) on a subset of
+"""Run the Python robust permutration test (robust_permutration.py) on a subset of
 families, either on the two trees as in the paper or on one tree (the joined tree written by prep_subset.py, which is
 what the released R code takes). Null phenotypes depend only on the tree, the phenotype and the seed, not on the
 families, so with the two trees and seed 17 this reproduces the published values (rp_real.tsv.gz) for the subset.
 
 Usage (as run on 2 December 2026, on one 192-core node):
   py_subset.py CODE_DIR MODULE IN SE_TSV SUBSET_TSV OUT [--tree JOINED_TREE] [--seed 17] [--workers 180]
-  CODE_DIR  folder holding MODULE.py (robust_permutration or robust_permutration_fixed)
+  CODE_DIR  folder holding MODULE.py (robust_permutration)
   IN        q4_species_pref.tsv, genome_traits.tsv, og_by_species.tsv.gz, bac120.tree, ar53.tree, taxonomy_r232.tsv
   --tree    use this single tree instead of bac120.tree and ar53.tree
 No adaptive shrinkage (the setting of the published markers), 1,000 null phenotypes, early stopping a=10, p=0.1.

@@ -14,7 +14,7 @@ Command:
   python3 habitat_markers.py INPUT screen_splits --cov completeness,contamination,size --cov-both --perm 1 --splits 30 \
       > results/screen_splits.log
   python3 marker_summaries.py results/site_resample_summary.txt results/screen_splits.log results
-Usage: marker_summaries.py SITE_RESAMPLE_SUMMARY SCREEN_SPLITS_LOG OUTDIR"""
+Usage: marker_summaries.py SITE_RESAMPLE_SUMMARY SCREEN_SPLITS_LOG|none OUTDIR"""
 import re, sys, pandas as pd
 
 VARS = {'root-adjacent vs surface': 'RS', 'root-adjacent vs subsurface': 'RD', 'subsurface vs surface': 'DS', 'position along transect': 'km'}
@@ -59,5 +59,7 @@ def lineage(path):
 if __name__ == '__main__':
     if len(sys.argv) != 4: sys.exit(__doc__)
     S = site_intervals(sys.argv[1]); S.to_csv(f'{sys.argv[3]}/site_resample_intervals.tsv', sep='\t', index=False); print(S.to_string(index=False))
+    if len(S) != 30: sys.exit(f'expected 30 interval rows, got {len(S)}')
+    if sys.argv[2] == 'none': sys.exit(0)             # site intervals only (the lineage table does not depend on the trees)
     L = lineage(sys.argv[2]); L.to_csv(f'{sys.argv[3]}/lineage_replication.tsv', sep='\t', index=False); print(L.to_string(index=False))
-    if len(L) != 4 or len(S) != 30: sys.exit(f'expected 4 lineage rows and 30 interval rows, got {len(L)} and {len(S)}')
+    if len(L) != 4: sys.exit(f'expected 4 lineage rows, got {len(L)}')

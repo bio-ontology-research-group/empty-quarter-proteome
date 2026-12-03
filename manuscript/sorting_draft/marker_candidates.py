@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Downloadable list of the 1,295 candidate habitat markers: per habitat variable for which a family is a marker, the
+"""Downloadable list of the 1,307 candidate habitat markers: per habitat variable for which a family is a marker, the
 direction, screen and tree statistics and q values, support over resampled sites and blocks, carrier counts and
 lineage spread (species, genera, families, phyla carrying it), annotation class, and the result of the robust
 permutration test (Tran et al. 2026) with and without adaptive shrinkage.

@@ -18,7 +18,7 @@ TABLE_DIR/loci_figure_arrangements.tsv (the joint arrangements written under eac
 Command: python3 make_loci_figure.py results/loci_three_families_genes.tsv.gz,results/shortlist/shortlist_loci_genes.tsv.gz \
            results/loci_figure_occurrences.tsv.gz results/loci_figure_families.tsv results/loci_figure_names.tsv ../figures/sorting results
 Usage: make_loci_figure.py LOCI_GENES[,...] OCCURRENCES FAMILIES NAMES FIGDIR TABLE_DIR"""
-import sys, pandas as pd, matplotlib
+import sys, textwrap, pandas as pd, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrow
 
@@ -47,7 +47,7 @@ def main(loci_paths, occ_path, fam_path, names_path, figdir, tabdir):
         ax.set_xlim(-2.6, 3.6); ax.set_ylim(-0.95, 1.0); ax.axis('off'); ax.plot([-2.55, 3.55], [0, 0], color=MUTED, lw=0.8, zorder=0)
         for o in range(-2, 4):
             if o == 0:
-                arch, share, same, col, txt = lab, 1.0, True, ORANGE, lab.replace(' family', '\nfamily') + ('\n(focal)' if ' ' in lab else '\n(focal family)')
+                arch, share, same, col, txt = lab, 1.0, True, ORANGE, (textwrap.fill(lab, 14) if len(lab) > 20 else lab.replace(' family', '\nfamily')) + ('\n(focal)' if ' ' in lab else '\n(focal family)')
             else:
                 x = g[g.o == o]; vc = x[x.pfam != '-'].pfam.value_counts()
                 if not len(vc): continue

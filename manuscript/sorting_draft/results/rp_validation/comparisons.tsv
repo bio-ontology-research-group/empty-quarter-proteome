@@ -1,61 +1,55 @@
 comparison	a	b	scope	families	r_t	r_log10p	r_log10p_above_1e15	calls_a	calls_b	agree	called_by_both	only_a	only_b
-reproduction of the published run (two trees, seed 17)	py2_s17	paper	all	12934	1.0	1.0	1.0	3427	3431	0.9997	3427	0	4
-reproduction of the published run (two trees, seed 17)	py2_s17	paper	band q 0.01-0.2	9361	1.0	1.0	1.0	2026	2030	0.9996	2026	0	4
-reproduction of the published run (two trees, seed 17)	py2_s17	paper	RS	3890	1.0	1.0	1.0	1063	1064	0.9997	1063	0	1
-reproduction of the published run (two trees, seed 17)	py2_s17	paper	RD	4115	1.0	1.0	1.0	1235	1236	0.9998	1235	0	1
-reproduction of the published run (two trees, seed 17)	py2_s17	paper	DS	1768	1.0	1.0	1.0	242	243	0.9994	242	0	1
-reproduction of the published run (two trees, seed 17)	py2_s17	paper	km	3161	1.0	1.0	1.0	887	888	0.9997	887	0	1
-Python two trees: seed 17 vs 18 (Monte Carlo noise of the paper)	py2_s17	py2_s18	all	12934	1.0	0.9917	0.9909	3427	3426	0.9597	3166	261	260
-Python two trees: seed 17 vs 18 (Monte Carlo noise of the paper)	py2_s17	py2_s18	band q 0.01-0.2	9361	1.0	0.9542	0.9542	2026	2027	0.945	1769	257	258
-Python two trees: seed 17 vs 18 (Monte Carlo noise of the paper)	py2_s17	py2_s18	RS	3890	1.0	0.9896	0.9894	1063	1051	0.9589	977	86	74
-Python two trees: seed 17 vs 18 (Monte Carlo noise of the paper)	py2_s17	py2_s18	RD	4115	1.0	0.9911	0.9912	1235	1246	0.9594	1157	78	89
-Python two trees: seed 17 vs 18 (Monte Carlo noise of the paper)	py2_s17	py2_s18	DS	1768	1.0	0.9911	0.9911	242	242	0.9695	215	27	27
-Python two trees: seed 17 vs 18 (Monte Carlo noise of the paper)	py2_s17	py2_s18	km	3161	1.0	0.9932	0.9916	887	887	0.9557	817	70	70
-Python joined tree: seed 17 vs 18 (noise)	pyj_s17	pyj_s18	all	12934	1.0	0.9921	0.9912	3460	3451	0.9596	3194	266	257
-Python joined tree: seed 17 vs 18 (noise)	pyj_s17	pyj_s18	band q 0.01-0.2	9361	1.0	0.9614	0.9614	2057	2055	0.9451	1799	258	256
-Python joined tree: seed 17 vs 18 (noise)	pyj_s17	pyj_s18	RS	3890	1.0	0.9897	0.9895	1059	1051	0.9589	975	84	76
-Python joined tree: seed 17 vs 18 (noise)	pyj_s17	pyj_s18	RD	4115	1.0	0.9911	0.9911	1197	1190	0.9584	1108	89	82
-Python joined tree: seed 17 vs 18 (noise)	pyj_s17	pyj_s18	DS	1768	1.0	0.9903	0.9903	271	278	0.9666	245	26	33
-Python joined tree: seed 17 vs 18 (noise)	pyj_s17	pyj_s18	km	3161	1.0	0.9943	0.9928	933	932	0.9579	866	67	66
-R joined tree: seed 1 vs 2 (noise)	r_s1	r_s2	all	12934	1.0	0.9288	0.9913	3458	3492	0.9564	3193	265	299
-R joined tree: seed 1 vs 2 (noise)	r_s1	r_s2	band q 0.01-0.2	9361	1.0	0.9631	0.9631	2060	2095	0.9403	1798	262	297
-R joined tree: seed 1 vs 2 (noise)	r_s1	r_s2	RS	3890	1.0	0.9894	0.9894	1062	1063	0.9483	962	100	101
-R joined tree: seed 1 vs 2 (noise)	r_s1	r_s2	RD	4115	1.0	0.4328	0.9915	1209	1209	0.9582	1123	86	86
-R joined tree: seed 1 vs 2 (noise)	r_s1	r_s2	DS	1768	1.0	0.9918	0.9918	278	287	0.9689	255	23	32
-R joined tree: seed 1 vs 2 (noise)	r_s1	r_s2	km	3161	1.0	0.9612	0.992	909	933	0.957	853	56	80
-implementation: Python vs R, joined tree (seed 17 vs 1)	pyj_s17	r_s1	all	12934	0.9997	0.4863	0.9889	3460	3458	0.9578	3186	274	272
-implementation: Python vs R, joined tree (seed 17 vs 1)	pyj_s17	r_s1	band q 0.01-0.2	9361	0.9996	0.9444	0.9444	2057	2060	0.9424	1789	268	271
-implementation: Python vs R, joined tree (seed 17 vs 1)	pyj_s17	r_s1	RS	3890	0.9995	0.9851	0.9848	1059	1062	0.9514	966	93	96
-implementation: Python vs R, joined tree (seed 17 vs 1)	pyj_s17	r_s1	RD	4115	0.9995	0.4455	0.9875	1197	1209	0.9553	1111	86	98
-implementation: Python vs R, joined tree (seed 17 vs 1)	pyj_s17	r_s1	DS	1768	1.0	0.9907	0.9907	271	278	0.9644	243	28	35
-implementation: Python vs R, joined tree (seed 17 vs 1)	pyj_s17	r_s1	km	3161	1.0	0.5906	0.9922	933	909	0.9652	866	67	43
-implementation: Python vs R, joined tree (seed 18 vs 2)	pyj_s18	r_s2	all	12934	0.9997	0.4885	0.9893	3451	3492	0.956	3187	264	305
-implementation: Python vs R, joined tree (seed 18 vs 2)	pyj_s18	r_s2	band q 0.01-0.2	9361	0.9996	0.948	0.948	2055	2095	0.94	1794	261	301
-implementation: Python vs R, joined tree (seed 18 vs 2)	pyj_s18	r_s2	RS	3890	0.9995	0.9846	0.9843	1051	1063	0.9486	957	94	106
-implementation: Python vs R, joined tree (seed 18 vs 2)	pyj_s18	r_s2	RD	4115	0.9995	0.9881	0.9881	1190	1209	0.958	1113	77	96
-implementation: Python vs R, joined tree (seed 18 vs 2)	pyj_s18	r_s2	DS	1768	1.0	0.9913	0.9913	278	287	0.97	256	22	31
-implementation: Python vs R, joined tree (seed 18 vs 2)	pyj_s18	r_s2	km	3161	1.0	0.5867	0.9929	932	933	0.9548	861	71	72
-design: two trees vs joined tree (Python, seed 17)	py2_s17	pyj_s17	all	12934	0.9999	0.9852	0.9834	3427	3460	0.9507	3125	302	335
-design: two trees vs joined tree (Python, seed 17)	py2_s17	pyj_s17	band q 0.01-0.2	9361	0.9999	0.9143	0.9143	2026	2057	0.9328	1727	299	330
-design: two trees vs joined tree (Python, seed 17)	py2_s17	pyj_s17	RS	3890	1.0	0.9823	0.982	1063	1059	0.9512	966	97	93
-design: two trees vs joined tree (Python, seed 17)	py2_s17	pyj_s17	RD	4115	1.0	0.9834	0.983	1235	1197	0.9529	1119	116	78
-design: two trees vs joined tree (Python, seed 17)	py2_s17	pyj_s17	DS	1768	1.0	0.9869	0.9869	242	271	0.961	222	20	49
-design: two trees vs joined tree (Python, seed 17)	py2_s17	pyj_s17	km	3161	0.9998	0.9877	0.9837	887	933	0.9418	818	69	115
-paper vs R (two trees seed 17 vs joined tree seed 1)	paper	r_s1	all	12934	0.9996	0.4847	0.9816	3431	3458	0.948	3108	323	350
-paper vs R (two trees seed 17 vs joined tree seed 1)	paper	r_s1	band q 0.01-0.2	9361	0.9995	0.9039	0.9039	2030	2060	0.9291	1713	317	347
-paper vs R (two trees seed 17 vs joined tree seed 1)	paper	r_s1	RS	3890	0.9995	0.9774	0.9771	1064	1062	0.9424	951	113	111
-paper vs R (two trees seed 17 vs joined tree seed 1)	paper	r_s1	RD	4115	0.9995	0.4468	0.9809	1236	1209	0.9507	1121	115	88
-paper vs R (two trees seed 17 vs joined tree seed 1)	paper	r_s1	DS	1768	1.0	0.9862	0.9862	243	278	0.9564	222	21	56
-paper vs R (two trees seed 17 vs joined tree seed 1)	paper	r_s1	km	3161	0.9998	0.5913	0.984	888	909	0.9465	814	74	95
-paper vs R (two trees seed 17 vs joined tree seed 2)	paper	r_s2	all	12934	0.9996	0.4861	0.9811	3431	3492	0.946	3112	319	380
-paper vs R (two trees seed 17 vs joined tree seed 2)	paper	r_s2	band q 0.01-0.2	9361	0.9995	0.9033	0.9033	2030	2095	0.9266	1719	311	376
-paper vs R (two trees seed 17 vs joined tree seed 2)	paper	r_s2	RS	3890	0.9995	0.9755	0.9751	1064	1063	0.9386	944	120	119
-paper vs R (two trees seed 17 vs joined tree seed 2)	paper	r_s2	RD	4115	0.9995	0.9816	0.9815	1236	1209	0.9507	1121	115	88
-paper vs R (two trees seed 17 vs joined tree seed 2)	paper	r_s2	DS	1768	1.0	0.987	0.987	243	287	0.9604	230	13	57
-paper vs R (two trees seed 17 vs joined tree seed 2)	paper	r_s2	km	3161	0.9998	0.5895	0.9835	888	933	0.9408	817	71	116
-paper vs fixed copy (duplicate species removed; seed 17)	paper	pyfix_s17	all	12934	0.9999	0.993	0.9922	3431	3429	0.9663	3212	219	217
-paper vs fixed copy (duplicate species removed; seed 17)	paper	pyfix_s17	band q 0.01-0.2	9361	0.9999	0.9608	0.9608	2030	2028	0.9541	1814	216	214
-paper vs fixed copy (duplicate species removed; seed 17)	paper	pyfix_s17	RS	3890	1.0	0.9963	0.9962	1064	1060	0.9794	1022	42	38
-paper vs fixed copy (duplicate species removed; seed 17)	paper	pyfix_s17	RD	4115	1.0	0.9913	0.9911	1236	1241	0.9614	1159	77	82
-paper vs fixed copy (duplicate species removed; seed 17)	paper	pyfix_s17	DS	1768	1.0	0.9908	0.9908	243	228	0.9689	208	35	20
-paper vs fixed copy (duplicate species removed; seed 17)	paper	pyfix_s17	km	3161	0.9998	0.993	0.9907	888	900	0.9551	823	65	77
+reproduction of the published run (two trees, seed 17)	py2_s17	paper	all	13073	1.0	1.0	1.0	3440	3443	0.9998	3440	0	3
+reproduction of the published run (two trees, seed 17)	py2_s17	paper	band q 0.01-0.2	9497	1.0	1.0	1.0	2044	2047	0.9997	2044	0	3
+reproduction of the published run (two trees, seed 17)	py2_s17	paper	RS	3889	1.0	1.0	1.0	1066	1066	1.0	1066	0	0
+reproduction of the published run (two trees, seed 17)	py2_s17	paper	RD	4113	1.0	1.0	1.0	1256	1257	0.9998	1256	0	1
+reproduction of the published run (two trees, seed 17)	py2_s17	paper	DS	1776	1.0	1.0	1.0	215	216	0.9994	215	0	1
+reproduction of the published run (two trees, seed 17)	py2_s17	paper	km	3295	1.0	1.0	1.0	903	904	0.9997	903	0	1
+Python two trees: seed 17 vs 18 (Monte Carlo noise of the paper)	py2_s17	py2_s18	all	13073	1.0	0.9916	0.9906	3440	3483	0.9592	3195	245	288
+Python two trees: seed 17 vs 18 (Monte Carlo noise of the paper)	py2_s17	py2_s18	band q 0.01-0.2	9497	1.0	0.9523	0.9523	2044	2085	0.9445	1801	243	284
+Python two trees: seed 17 vs 18 (Monte Carlo noise of the paper)	py2_s17	py2_s18	RS	3889	1.0	0.9888	0.9886	1066	1057	0.9565	977	89	80
+Python two trees: seed 17 vs 18 (Monte Carlo noise of the paper)	py2_s17	py2_s18	RD	4113	1.0	0.9911	0.991	1256	1278	0.9616	1188	68	90
+Python two trees: seed 17 vs 18 (Monte Carlo noise of the paper)	py2_s17	py2_s18	DS	1776	1.0	0.9903	0.9903	215	226	0.9702	194	21	32
+Python two trees: seed 17 vs 18 (Monte Carlo noise of the paper)	py2_s17	py2_s18	km	3295	1.0	0.9937	0.9918	903	922	0.9536	836	67	86
+Python joined tree: seed 17 vs 18 (noise)	pyj_s17	pyj_s18	all	13073	1.0	0.992	0.991	3485	3492	0.9597	3225	260	267
+Python joined tree: seed 17 vs 18 (noise)	pyj_s17	pyj_s18	band q 0.01-0.2	9497	1.0	0.9611	0.9611	2086	2096	0.945	1830	256	266
+Python joined tree: seed 17 vs 18 (noise)	pyj_s17	pyj_s18	RS	3889	1.0	0.9894	0.9892	1064	1057	0.9591	981	83	76
+Python joined tree: seed 17 vs 18 (noise)	pyj_s17	pyj_s18	RD	4113	1.0	0.9905	0.9905	1222	1233	0.9579	1141	81	92
+Python joined tree: seed 17 vs 18 (noise)	pyj_s17	pyj_s18	DS	1776	1.0	0.991	0.991	256	261	0.9668	229	27	32
+Python joined tree: seed 17 vs 18 (noise)	pyj_s17	pyj_s18	km	3295	1.0	0.9943	0.9927	943	941	0.9587	874	69	67
+R joined tree: seed 1 vs 2 (noise)	r_s1	r_s2	all	13073	1.0	0.9288	0.9913	3476	3530	0.9575	3225	251	305
+R joined tree: seed 1 vs 2 (noise)	r_s1	r_s2	band q 0.01-0.2	9497	1.0	0.9634	0.9634	2080	2135	0.9422	1833	247	302
+R joined tree: seed 1 vs 2 (noise)	r_s1	r_s2	RS	3889	1.0	0.9897	0.9897	1067	1084	0.9483	975	92	109
+R joined tree: seed 1 vs 2 (noise)	r_s1	r_s2	RD	4113	1.0	0.435	0.9915	1229	1241	0.9611	1155	74	86
+R joined tree: seed 1 vs 2 (noise)	r_s1	r_s2	DS	1776	1.0	0.992	0.992	262	263	0.9679	234	28	29
+R joined tree: seed 1 vs 2 (noise)	r_s1	r_s2	km	3295	1.0	0.9612	0.9918	918	942	0.9581	861	57	81
+implementation: Python vs R, joined tree (seed 17 vs 1)	pyj_s17	r_s1	all	13073	0.9997	0.486	0.989	3485	3476	0.9583	3208	277	268
+implementation: Python vs R, joined tree (seed 17 vs 1)	pyj_s17	r_s1	band q 0.01-0.2	9497	0.9996	0.9454	0.9454	2086	2080	0.9436	1815	271	265
+implementation: Python vs R, joined tree (seed 17 vs 1)	pyj_s17	r_s1	RS	3889	0.9995	0.9854	0.9851	1064	1067	0.9524	973	91	94
+implementation: Python vs R, joined tree (seed 17 vs 1)	pyj_s17	r_s1	RD	4113	0.9994	0.4476	0.9872	1222	1229	0.955	1133	89	96
+implementation: Python vs R, joined tree (seed 17 vs 1)	pyj_s17	r_s1	DS	1776	1.0	0.9907	0.9907	256	262	0.9673	230	26	32
+implementation: Python vs R, joined tree (seed 17 vs 1)	pyj_s17	r_s1	km	3295	1.0	0.5902	0.9923	943	918	0.9645	872	71	46
+implementation: Python vs R, joined tree (seed 18 vs 2)	pyj_s18	r_s2	all	13073	0.9997	0.4877	0.9893	3492	3530	0.9559	3223	269	307
+implementation: Python vs R, joined tree (seed 18 vs 2)	pyj_s18	r_s2	band q 0.01-0.2	9497	0.9996	0.9474	0.9474	2096	2135	0.9397	1829	267	306
+implementation: Python vs R, joined tree (seed 18 vs 2)	pyj_s18	r_s2	RS	3889	0.9995	0.9845	0.9842	1057	1084	0.9478	969	88	115
+implementation: Python vs R, joined tree (seed 18 vs 2)	pyj_s18	r_s2	RD	4113	0.9994	0.9881	0.988	1233	1241	0.9582	1151	82	90
+implementation: Python vs R, joined tree (seed 18 vs 2)	pyj_s18	r_s2	DS	1776	1.0	0.9919	0.9919	261	263	0.9696	235	26	28
+implementation: Python vs R, joined tree (seed 18 vs 2)	pyj_s18	r_s2	km	3295	1.0	0.5867	0.9927	941	942	0.9554	868	73	74
+design: two trees vs joined tree (Python, seed 17)	py2_s17	pyj_s17	all	13073	1.0	0.9853	0.9835	3440	3485	0.95	3136	304	349
+design: two trees vs joined tree (Python, seed 17)	py2_s17	pyj_s17	band q 0.01-0.2	9497	1.0	0.9187	0.9187	2044	2086	0.932	1742	302	344
+design: two trees vs joined tree (Python, seed 17)	py2_s17	pyj_s17	RS	3889	1.0	0.9816	0.9813	1066	1064	0.9511	970	96	94
+design: two trees vs joined tree (Python, seed 17)	py2_s17	pyj_s17	RD	4113	1.0	0.9831	0.9828	1256	1222	0.9489	1134	122	88
+design: two trees vs joined tree (Python, seed 17)	py2_s17	pyj_s17	DS	1776	1.0	0.9865	0.9865	215	256	0.9623	202	13	54
+design: two trees vs joined tree (Python, seed 17)	py2_s17	pyj_s17	km	3295	1.0	0.9886	0.9849	903	943	0.9436	830	73	113
+paper vs R (two trees seed 17 vs joined tree seed 1)	paper	r_s1	all	13073	0.9997	0.4866	0.9821	3443	3476	0.9494	3129	314	347
+paper vs R (two trees seed 17 vs joined tree seed 1)	paper	r_s1	band q 0.01-0.2	9497	0.9996	0.9084	0.9084	2047	2080	0.931	1736	311	344
+paper vs R (two trees seed 17 vs joined tree seed 1)	paper	r_s1	RS	3889	0.9995	0.9778	0.9776	1066	1067	0.9432	956	110	111
+paper vs R (two trees seed 17 vs joined tree seed 1)	paper	r_s1	RD	4113	0.9994	0.4466	0.9817	1257	1229	0.9499	1140	117	89
+paper vs R (two trees seed 17 vs joined tree seed 1)	paper	r_s1	DS	1776	1.0	0.9857	0.9857	216	262	0.9583	202	14	60
+paper vs R (two trees seed 17 vs joined tree seed 1)	paper	r_s1	km	3295	1.0	0.5947	0.9847	904	918	0.9514	831	73	87
+paper vs R (two trees seed 17 vs joined tree seed 2)	paper	r_s2	all	13073	0.9997	0.488	0.9813	3443	3530	0.9459	3133	310	397
+paper vs R (two trees seed 17 vs joined tree seed 2)	paper	r_s2	band q 0.01-0.2	9497	0.9996	0.9054	0.9054	2047	2135	0.9263	1741	306	394
+paper vs R (two trees seed 17 vs joined tree seed 2)	paper	r_s2	RS	3889	0.9995	0.9757	0.9754	1066	1084	0.9373	953	113	131
+paper vs R (two trees seed 17 vs joined tree seed 2)	paper	r_s2	RD	4113	0.9994	0.9811	0.9809	1257	1241	0.948	1142	115	99
+paper vs R (two trees seed 17 vs joined tree seed 2)	paper	r_s2	DS	1776	1.0	0.9864	0.9864	216	263	0.9623	206	10	57
+paper vs R (two trees seed 17 vs joined tree seed 2)	paper	r_s2	km	3295	1.0	0.5921	0.9847	904	942	0.9448	832	72	110

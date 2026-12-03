@@ -23,7 +23,10 @@ log10 scale of the tip extension is bounded to [-8, 8] (a phenotype without phyl
 to overflow; at the bound the tree is a star).
 
 Usage: robust_permutration.py IN OUT_PREFIX [--se SE_TSV] [--ashr] [--vars RS,RD,DS,km] [--workers N] [--seed S]
-IN holds q4_species_pref.tsv, genome_traits.tsv, og_by_species.tsv.gz, bac120.tree, ar53.tree.
+IN holds q4_species_pref.tsv, genome_traits.tsv, og_by_species.tsv.gz, bac120.tree, ar53.tree (and taxonomy_r232.tsv).
+
+A species that is a tip of both trees is kept only in the tree of its GTDB domain (the input trees of 3 Dec 2026 hold no
+such species; see prune_duplicate_tips.py).
 SE_TSV: per-species standard error of each habitat variable (columns mag, se_RS, se_RD, se_DS, se_km)."""
 import sys, os, gzip, argparse, time, numpy as np, pandas as pd, scipy.sparse as sp
 from scipy.stats import norm
@@ -292,6 +295,15 @@ def load_inputs(IN):
         rows += s; cols += [len(ogs)] * len(s); ogs.append(og)
     X = sp.csr_matrix((np.ones(len(rows), dtype=np.float32), (rows, cols)), shape=(len(mags), len(ogs)))
     phylos = [Phylo.read(f'{IN}/{t}', 'newick') for t in ('bac120.tree', 'ar53.tree')]
+    # Fix (2 Dec 2026): a species that is a tip of both trees (five species of sample 48PRr1 in the inputs of the
+    # paper) was counted twice, once in each tree. Keep it only in the tree of its GTDB domain (taxonomy_r232.tsv).
+    names = [set(c.name for c in ph.get_terminals()) for ph in phylos]; dup = names[0] & names[1]
+    if dup:
+        tax = pd.read_csv(f'{IN}/taxonomy_r232.tsv', sep='\t').set_index('genome').iloc[:, -1].str.split(';').str[0]
+        for m in sorted(dup):
+            wrong = 1 if tax.get(m, '') == 'd__Bacteria' else 0
+            phylos[wrong].prune(m); print(f'species {m} ({tax.get(m, "")}) is a tip of both trees: removed from',
+                                          ('bac120', 'ar53')[wrong], flush=True)
     return T, P, X, ogs, mi, phylos
 
 

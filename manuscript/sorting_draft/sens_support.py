@@ -3,7 +3,7 @@
 neighbouring sites drawn with replacement (sens_prefs.py --block B --seed i) or visit-count-matched thinning
 (sens_prefs.py --thin-batch i). The support of a published marker (family and variable) is the share of reruns in
 which the screen and the tree test both returned it for the same variable with the published sign (as the block_ and
-site_ columns of habitat_tests_by_family.tsv.gz). Sets: 1,295 two-test, 867 three-test, 154 stable three-test
+site_ columns of habitat_tests_by_family.tsv.gz). Sets: 1,307 two-test, 871 three-test, 155 stable three-test
 markers (see sens_compare.py). A family counts once (unique) when it reaches the threshold for at least one of its
 marker variables.
 
@@ -16,7 +16,7 @@ V = ['RS', 'RD', 'DS', 'km']; sg = lambda s: np.sign(s.fillna(0)).to_numpy()
 pub = {}
 for k in V:
     p2 = H['habitat_marker_' + k].astype(bool).to_numpy(); s0 = sg(H['t_' + k]); p3 = p2 & (RP0['q_' + k] < .05).to_numpy() & (sg(RP0['t_' + k]) == s0)
-    pub[k] = dict(two=p2, three=p3, stable154=p3 & (H['site_both_' + k] >= .9).to_numpy(), sign=s0)
+    pub[k] = dict(two=p2, three=p3, stable=p3 & (H['site_both_' + k] >= .9).to_numpy(), sign=s0)
 cnt = {k: np.zeros(len(H)) for k in V}; n = 0; per_run = []
 for r in runs:
     try:
@@ -31,10 +31,10 @@ for r in runs:
 rows = []
 for k in V:
     m = pub[k]['two']
-    rows.append(pd.DataFrame({'family': H.index[m], 'variable': k, 'three_test': pub[k]['three'][m].astype(int), 'stable154': pub[k]['stable154'][m].astype(int), f'support_{label}': cnt[k][m] / n}))
+    rows.append(pd.DataFrame({'family': H.index[m], 'variable': k, 'three_test': pub[k]['three'][m].astype(int), 'stable': pub[k]['stable'][m].astype(int), f'support_{label}': cnt[k][m] / n}))
 B = pd.concat(rows); B.to_csv(out + '_by_marker.tsv.gz', sep='\t', index=False, float_format='%.3g')
 S = []
-for setname, flag in [('two-test (1,295)', None), ('three-test (867)', 'three_test'), ('stable three-test (154)', 'stable154')]:
+for setname, flag in [('two-test', None), ('three-test', 'three_test'), ('stable three-test', 'stable')]:
     b = B if flag is None else B[B[flag] == 1]
     for thr in (.5, .9):
         ok = b[f'support_{label}'] >= thr; r = dict(label=label, draws=n, set=setname, threshold=thr, markers=int(b.family.nunique()))

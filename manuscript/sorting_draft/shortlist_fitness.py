@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fitness Browser look-up for desert families (feasibility of reviewer request Fable 5b-4, and the shortlist examples).
+"""Fitness Browser look-up for desert families (requested in review; also used for the shortlist examples).
 
 Inputs
   FEBA_DB   feba.db of the Fitness Browser (https://fit.genomics.lbl.gov/cgi_data/feba.db, SQLite; tables Gene,

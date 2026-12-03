@@ -3,7 +3,7 @@
 
 For each habitat variable the subset holds: the families whose robust-permutration q value in the published run
 (rp_real.tsv.gz, no adaptive shrinkage, seed 17) lies between 0.01 and 0.2 (at most BAND_CAP, drawn at random),
-N_EXTREME random families with q < 0.01 and N_EXTREME with q > 0.5, and every family that is one of the 1,295
+N_EXTREME random families with q < 0.01 and N_EXTREME with q > 0.5, and every family that is one of the 1,307
 candidate habitat markers (habitat_marker_candidates.tsv.gz) for that variable.
 
 It also writes the species of each variable exactly as robust_permutration.run_variable selects them (finite

@@ -1,12 +1,12 @@
-Shortlist of stable three-test habitat markers and related checks (2 December 2026, revision of the proteome paper).
+Shortlist of stable three-test habitat markers and related checks (2 December 2026; tables that depend on the trees rerun on the pruned trees, 3 December 2026).
 Scripts are in sorting_draft/ (names beginning with shortlist_); each has its exact command in its docstring.
 
 Definition of the shortlist (shortlist_table.py)
   Rows of ../habitat_marker_candidates.tsv.gz (screen q < 0.05 and tree q < 0.05, same variable and sign) with
   rp_q < 0.05 and sign(rp_t) = sign(screen_t) (robust permutation test) and site_support >= 0.90 (column site_support =
   site_both_<variable> of ../habitat_tests_by_family.tsv.gz: share of 100 site draws in which both the screen and the tree
-  test returned the family). Three-test set: 978 rows, 867 families, 176 function-unassigned. Shortlist: 164 rows,
-  154 families, 40 function-unassigned (class 'match, no function'; 45 rows).
+  test returned the family). Three-test set: 982 rows, 871 families, 174 function-unassigned. Shortlist: 165 rows,
+  155 families, 40 function-unassigned (class 'match, no function'; 45 rows).
   Variables: RS root-adjacent vs surface, RD root-adjacent vs subsurface, DS subsurface vs surface, km transect position;
   direction + = carriers more frequent in root-adjacent (RS, RD), subsurface (DS) or towards the east (km).
 
@@ -20,7 +20,7 @@ shortlist_stable_three_test.tsv   one row per family and variable: habitat and d
                                   share>=0.7); conserved neighbours at -2..+2 (share >= 20%); three strongest conserved
                                   neighbours (genera with both families within three genes / genera of the family);
                                   cooc_group: families of the shortlist with carrier-set Jaccard >= 0.3, single linkage
-                                  (132 groups for 154 families; 38 groups for the 40 unassigned families)
+                                  (133 groups for 155 families; 38 groups for the 40 unassigned families)
 shortlist_counts.txt              the counts above
 shortlist_context_by_position.tsv most frequent Pfam architecture at positions -5..+5 around each shortlist family
                                   (oriented by the focal strand), share of occurrences, same-strand share
@@ -49,12 +49,16 @@ tracegas_markers_groups.tsv       hydrogenase-annotated habitat marker families 
 levy_enrichment.tsv               root-adjacent markers against the reproducible plant-associated Pfam domains of Levy et
                                   al. 2018 (Supplementary Data 41588_2017_12_MOESM13_ESM.xlsx, sheet a), against 10,000
                                   random sets matched on carrier-number deciles (shortlist_levy.py, seed 20261202)
-shortlist_loci_genes.tsv.gz       every gene within five positions of every occurrence of the 154 shortlist families
+shortlist_loci_genes.tsv.gz       every gene within five positions of every occurrence of the 154 shortlist families of 2 December (the
+                                  155th, a family with a function added by the rerun on the pruned trees, is not included)
                                   (shortlist_loci.py; 18 columns with a complete header; 19.6 MB)
 fitness_summary.txt               function-unassigned families with a neighbour call that have a homologue among the
                                   Fitness Browser proteins (DIAMOND blastp --sensitive, E <= 1e-5, identity >= 30%,
                                   query coverage >= 70%; aaseqs and feba.db of 27 Oct 2026) and whose best homologue has
                                   >= 1 specific phenotype (table SpecificPhenotype)
 fitness_best_hits.tsv.gz          per family: best homologue, identity, specific phenotypes, neighbour call
+fitness_agreement.tsv             neighbour category against the kind of condition of the specific phenotypes, permissive
+                                  and strict rule, with expectation from the margins, Fisher test and bootstrap interval
+                                  (shortlist_fitness_agreement.py)
 fitness_focus.tsv.gz              DUF4212, DUF2271, the three proposed new examples and YCII: specific phenotypes and the
                                   ten strongest fitness values of each homologue (shortlist_fitness.py)

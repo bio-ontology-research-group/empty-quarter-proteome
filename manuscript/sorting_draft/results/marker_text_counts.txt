@@ -1,0 +1,74 @@
+== candidates, markers and stable markers
+RS: two-test 269; three-test 200 (+ 141, - 59); stable 19 (+ 5, - 14); two-test with site support >= 0.9: 19, >= 0.5: 69; three-test >= 0.5: 65
+RD: two-test 414; three-test 318 (+ 179, - 139); stable 25 (+ 7, - 18); two-test with site support >= 0.9: 26, >= 0.5: 177; three-test >= 0.5: 168
+DS: two-test 264; three-test 83 (+ 49, - 34); stable 2 (+ 0, - 2); two-test with site support >= 0.9: 2, >= 0.5: 29; three-test >= 0.5: 23
+km: two-test 518; three-test 381 (+ 287, - 94); stable 119 (+ 102, - 17); two-test with site support >= 0.9: 119, >= 0.5: 325; three-test >= 0.5: 291
+all four variables: two-test families 1307 (rows 1465); marker families 871 (rows 982); stable families 155 (rows 165); marker families with site support >= 0.5: 499
+compartment contrasts RS, RD, DS: two-test families 833 (rows 947); marker families 516 (rows 601); stable families 38 (rows 46); marker families with site support >= 0.5: 224
+root contrasts RS, RD: two-test families 586 (rows 683); marker families 442 (rows 518); stable families 36 (rows 44); marker families with site support >= 0.5: 203
+markers: families supported in blocks of six sites in >= 50% of draws 472, >= 90% 101 of 871
+stable markers: families supported in blocks of six sites in >= 50% of draws 155, >= 90% 90 of 155
+opposite direction in the two tests: 4
+returned by the screen on the genomes that pass the chimerism screen, same variable and direction: 1004 of the 1307 two-test candidates, 715 of the 871 markers
+families of the screen returned on those genomes for the same variable and direction: 6837; families returned on those genomes: 8088
+
+== classes
+match, no function: families of the table 26919, tested in the screen 16273; two-test 247; markers 174 (1.07% of tested); stable 40
+known function: families of the table 97008, tested in the screen 70163; two-test 1059; markers 697 (0.99% of tested); stable 115
+no database match: families of the table 645, tested in the screen 124; two-test 1; markers 0 (0.00% of tested); stable 0
+release class of the function-unassigned markers: {'unassigned': 171, 'assigned': 3}
+function-unassigned families with a permissive neighbour call 10623; or marker 10783; and marker 14
+function-unassigned families with a strict neighbour call 1372; or marker 1546; and marker 0
+
+== markers of the defence category (COG V)
+families 21; root contrasts 13, of them more frequent beside roots 11
+                                        family variable direction cog                            pfam                                                                             desc  site_support
+       F4Dr2__single_SemiBin_0::F4Dr2_578573_2       RD         -   V                   ABC_tran,FtsX                         ATPases associated with a variety of cellular activities          0.68
+      F2Dr1__self_SemiBin_404::F2Dr1_1244377_4       RS         +   V                        ABC_tran                         ATPases associated with a variety of cellular activities          0.40
+      F2Dr1__self_SemiBin_404::F2Dr1_1244377_4       RD         +   V                        ABC_tran                         ATPases associated with a variety of cellular activities          0.74
+ F1PRr3__single_SemiBin_106::F1PRr3_3198943_23       km         -   V                        ABC_tran                                                                  ABC transporter          0.27
+ S25PRr1__self_SemiBin_319::S25PRr1_787757_253       RD         +   V                ABC_tran,DUF4162                                                                  ABC transporter          0.83
+ 60PRr1__single_SemiBin_159::60PRr1_819254_121       RD         +   V                        ACR_tran                                                                      MMPL family          0.28
+    64Dr3__single_SemiBin_142::64Dr3_603346_15       RS         +   V                        ACR_tran                                                 Efflux pump membrane transporter          0.48
+    64Dr3__single_SemiBin_142::64Dr3_603346_15       RD         +   V                        ACR_tran                                                 Efflux pump membrane transporter          0.51
+  S30PRr1__self_SemiBin_242::S30PRr1_283223_10       RS         +   V                        ACR_tran       Belongs to the resistance-nodulation-cell division (RND) (TC 2.A.6) family          0.17
+       48Sr2__self_SemiBin_997::48Sr2_932570_8       RS         +   V                        ACR_tran                                                 Efflux pump membrane transporter          0.89
+       48Sr2__self_SemiBin_997::48Sr2_932570_8       RD         +   V                        ACR_tran                                                 Efflux pump membrane transporter          0.99
+    F21Sr2__single_SemiBin_6::F21Sr2_567907_10       RD         +   V Biotin_lipoyl_2,HlyD_3,HlyD_D23                                                               Biotin-lipoyl like          0.48
+    F21Sr2__single_SemiBin_6::F21Sr2_567907_10       km         -   V Biotin_lipoyl_2,HlyD_3,HlyD_D23                                                               Biotin-lipoyl like          0.96
+S49PRr1__self_SemiBin_1230::S49PRr1_181370_278       RS         +   V                        ABC_tran                                                                  ABC transporter          0.15
+    49Dr2__single_SemiBin_36::49Dr2_1547579_11       RD         +   V                        ACR_tran                                                            AcrB/AcrD/AcrF family          0.10
+F35PRr1__single_SemiBin_153::F35PRr1_1456631_5       km         +   V                            BacA Catalyzes the dephosphorylation of undecaprenyl diphosphate (UPP). Confers resis          0.70
+    F13PRr3__self_SemiBin_34::F13PRr3_971551_5       DS         -   V                        ABC_tran                                                                  abc transporter          0.52
+   T5PRr3__self_SemiBin_1426::T5PRr3_562799_14       RD         +   V                   ABC2_membrane                                                 ABC-2 family transporter protein          0.63
+  F39PRr2__single_SemiBin_3::F39PRr2_190259_11       DS         +   V                             CPT                                                                  chloramphenicol          0.45
+   V58PRr1__self_SemiBin_430::V58PRr1_667408_3       DS         +   V                        ABC_tran                    COG1131 ABC-type multidrug transport system, ATPase component          0.14
+  F27Dr1__single_SemiBin_21::F27Dr1_1128730_13       DS         +   V                   FtsX,MacB_PCD                                        efflux transmembrane transporter activity          0.31
+   V12Dr3__single_SemiBin_89::V12Dr3_1006990_3       RD         -   V                        ABC_tran                                             ABC transporter, ATP-binding protein          0.57
+   V12Dr3__single_SemiBin_89::V12Dr3_1006990_3       DS         +   V                        ABC_tran                                             ABC transporter, ATP-binding protein          0.36
+ V11Sr2__single_SemiBin_112::V11Sr2_304907_112       RD         +   V                        ACR_tran       Belongs to the resistance-nodulation-cell division (RND) (TC 2.A.6) family          0.12
+ 41PRr3__self_SemiBin_2358::41PRr3_1297198_285       km         +   V                        ACR_tran       Belongs to the resistance-nodulation-cell division (RND) (TC 2.A.6) family          0.53
+      V45Dr1__self_SemiBin_22::V45Dr1_517772_1       km         +   V           ABC_membrane,ABC_tran                                             ABC transporter transmembrane region          0.73
+
+== families of the loci figure
+DUF4212
+variable direction  screen_t  tree_t  rp_t     rp_q  site_support  block_support  species  phyla  three  stable
+      km         +     8.405   5.503 5.281 0.000106           1.0           0.92      267     15   True    True
+DUF7990
+variable direction  screen_t  tree_t  rp_t     rp_q  site_support  block_support  species  phyla  three  stable
+      km         +     5.618   5.985 5.888 0.000011          0.97           0.83      152      6   True    True
+Family without known domain
+variable direction  screen_t  tree_t  rp_t     rp_q  site_support  block_support  species  phyla  three  stable
+      km         -    -6.444  -5.694 -5.43 0.000091          0.97           0.77      354      7   True    True
+stable markers of transect position with CstA, ArsA or zinc alcohol dehydrogenase domains
+                                        family direction          pfam  site_support  species
+       F2Dr1__self_SemiBin_77::F2Dr1_2432081_2         - CstA,CstA_5TM          1.00      542
+   37PRr2__self_SemiBin_130::37PRr2_1365545_24         +   ArsA_ATPase          0.97       91
+F28PRr2__single_SemiBin_115::F28PRr2_282506_29         + CstA,CstA_5TM          0.95       84
+ V35PRr2__self_SemiBin_3833::V35PRr2_73335_733         + CstA,CstA_5TM          1.00      331
+
+== permutation test
+families returned by the permutation test: {'RS': 1221, 'RD': 1591, 'DS': 216, 'km': 904} any 3348
+second seed: supports 881 of the 1307 two-test candidates (990 rows); 853 of them among the 871 markers; markers returned for the same variable 853; either 899
+  (adaptive shrinkage: km taken from the main run)
+adaptive shrinkage: supports 877 of the 1307 two-test candidates (981 rows); 845 of them among the 871 markers; markers returned for the same variable 845; either 903

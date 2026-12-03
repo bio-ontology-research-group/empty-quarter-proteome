@@ -1,4 +1,5 @@
-Validation of robust_permutration.py against the released R code (2 December 2026)
+Validation of the Python permutation test against the released R code (2 December 2026; rerun on 3 December 2026
+with the input trees in which every genome is a tip of the tree of its domain only)
 
 Upstream: repermulize, https://github.com/pbradleylab/repermulize, commit e97d17948f01b44f8709a62a5df39c2ce0940150
 (17 Nov 2026, "added roxygen2 documentation"). The clone used on 24 Nov 2026 is at this commit, and on 2 Dec 2026 it was
@@ -30,9 +31,8 @@ bac120.tree, ar53.tree, taxonomy_r232.tsv; SE = species_pref_se.tsv from ../spec
   python3 py_subset.py .. robust_permutration IN SE prep/subset.tsv out/py2_s18.tsv --seed 18 --workers 180
   python3 py_subset.py .. robust_permutration IN SE prep/subset.tsv out/pyj_s17.tsv --tree prep/joined.tree --seed 17 --workers 180
   python3 py_subset.py .. robust_permutration IN SE prep/subset.tsv out/pyj_s18.tsv --tree prep/joined.tree --seed 18 --workers 180
-  python3 py_subset.py .. robust_permutration_fixed IN SE prep/subset.tsv out/pyfix_s17.tsv --seed 17 --workers 180
   python3 compare_rp.py prep ../results/rp_validation py2_s17=out/py2_s17.tsv py2_s18=out/py2_s18.tsv \
-      pyj_s17=out/pyj_s17.tsv pyj_s18=out/pyj_s18.tsv pyfix_s17=out/pyfix_s17.tsv \
+      pyj_s17=out/pyj_s17.tsv pyj_s18=out/pyj_s18.tsv \
       r_s1=out/r_RS_s1.tsv,out/r_RD_s1.tsv,out/r_DS_s1.tsv,out/r_km_s1.tsv r_s2=out/r_RS_s2.tsv,out/r_RD_s2.tsv,out/r_DS_s2.tsv,out/r_km_s2.tsv
   # synthetic check
   Rscript synthetic_20261124/rep_cmp.R RLIB synthetic_20261124/mini2 rep_r.tsv

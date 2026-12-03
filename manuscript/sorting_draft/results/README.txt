@@ -1,4 +1,5 @@
-Result tables of the sorting draft (23 November 2026)
+Result tables of the sorting draft (23 November 2026). Every table that depends on the trees was rerun on the pruned
+trees of inputs/ on 3 December 2026 (each species genome a tip of one tree; ../prune_duplicate_tips.py).
 habitat_tests_by_family.tsv.gz    one row per protein family present in at least 20 species: t and q of the screen
                                   (t_RS ... q_km), within genera (_genus), on genomes passing the chimerism screen
                                   (_pass), on the tree (_tree); stability over lineages (stab_); habitat marker flags
@@ -31,7 +32,7 @@ rp_sim_summary.tsv, rp_sim_by_simulation.tsv.gz
                                   families returned, planted among them (purity) and planted recovered, per rule: screen, tree,
                                   both (the two-test rule), rp and rpash alone, and each intersected with the screen (_screen)
                                   or with both tests (_both); nplant 0 = no planted families
-habitat_marker_candidates.tsv.gz  the 1,295 candidate habitat markers, one row per family and habitat variable: direction, screen,
+habitat_marker_candidates.tsv.gz  the 1,307 two-test candidates, one row per family and habitat variable: direction, screen,
                                   within-genus and tree statistics, q values, support over resampled sites and site blocks,
                                   carriers (species, genera, families, phyla, main phylum), annotation, robust permutration t and q
 neighbour_heldout_summary.tsv, neighbour_heldout_splits.tsv, neighbour_heldout_precision_by_category.tsv, neighbour_heldout.log
@@ -59,7 +60,7 @@ missed_homologue_thermoplasmatota_model_unexplained_genes.tsv  long, constrained
 
 Figure and check tables (rebuilt by `make summaries` and `make figures`)
 loci_figure_families.tsv          families of the loci figure (panel, family, label, joint arrangements counted); since the
-                                  revision DUF4212, DUF7990 and the 196-residue family without a domain
+                                  revision DUF4212, DUF7990 and the family without a known domain
 loci_figure_names.tsv             labels drawn for each Pfam architecture in the loci figure
 loci_figure_consensus.tsv         the values drawn in the loci figure (../make_loci_figure.py); loci_consensus.tsv keeps the
                                   values of the first version (DUF4212, DUF485, DUF2271)
@@ -70,7 +71,7 @@ loci_figure_occurrences.tsv.gz, loci_figure_examples.tsv, loci_figure_combinatio
                                   shortlist/shortlist_loci_genes.tsv.gz)
 loci_figure_crosswalk_rows.tsv.gz rows of the gene-level crosswalk of the data paper for the example genes (release locus tag
                                   and Bakta product); extracted on Shaheen from catalog/gene-crosswalk-20261123/crosswalk/
-loci_examples_shortlist.tsv       example loci of DUF7990 and the 196-residue family (subset of loci_figure_examples.tsv)
+loci_examples_shortlist.tsv       example loci of DUF7990 and the family without a known domain (subset of loci_figure_examples.tsv)
 loci_examples_table.tex           LaTeX body of the supplementary table of individual loci (../loci_table_tex.py)
 site_resample_summary.txt         printed summary of the 209 site-resampling draws (../site_resample_collect.py on Shaheen)
 site_resample_intervals.tsv       from it: per variable and rule (screen, tree, both), the count with all sites and the 2.5th
@@ -88,3 +89,6 @@ overview/                         input tables of the overview figure (../overvi
 tests/                            (only after `make tests`) screen and tree test rerun from the six inputs
 gspa/                             comparison with the GSPA function atlas v1 (release 27 November 2026); see gspa/README.txt
 marker_biology/                   main carrier lineages of the habitat markers per taxonomic rank, functional categories and named functions by habitat direction (../marker_biology.py, ../marker_function_groups.py; Table 2)
+
+Added 3 December 2026
+marker_text_counts.txt            counts quoted in the text that no other script prints (../marker_text_counts.py)

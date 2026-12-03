@@ -67,6 +67,13 @@ def recompute(R):
     v['three_test_site50'] = int((f3.s >= .5).sum()); v['three_test_site90'] = int((f3.s >= .9).sum())
     v['three_test_unassigned_site90'] = int(((f3.s >= .9) & (f3.c == 'match, no function')).sum())
     v['km_two_test_site90'] = int(((C.variable == 'km') & (C.site_support >= .9)).sum()); v['DS_two_test_site90'] = int(((C.variable == 'DS') & (C.site_support >= .9)).sum())
+    St = C[C.three & (C.site_support >= .9)]
+    for k in K: v[f'stable_{k}'] = int((St.variable == k).sum())
+    v['stable_east'] = int(((St.variable == 'km') & (St.direction == '+')).sum()); v['stable_west'] = int(((St.variable == 'km') & (St.direction == '-')).sum())
+    cc = C.variable.isin(['RS', 'RD', 'DS'])
+    v['two_test_compartment_contrasts'] = C[cc].family.nunique(); v['markers_compartment_contrasts'] = C[cc & C.three].family.nunique()
+    v['stable_compartment_contrasts'] = St[St.variable != 'km'].family.nunique(); v['markers_root_contrasts'] = C[C.variable.isin(['RS', 'RD']) & C.three].family.nunique()
+    v['three_test_unassigned_release_unassigned'] = int((M.loc[f3.index[f3.c == 'match, no function'], 'class_release'] == 'unassigned').sum())
     RP = pd.read_csv(f'{R}/rp_real.tsv.gz', sep='\t').set_index('og')
     v['robust_test_any'] = int((RP[['q_' + k for k in K]] < .05).any(axis=1).sum())
     N = pd.read_csv(f'{R}/neighbour_calls_by_family.tsv.gz', sep='\t')
@@ -76,6 +83,7 @@ def recompute(R):
         v[f'neighbour_{nm}_unassigned'] = int((B.cls == 'match but no function').sum()); v[f'neighbour_{nm}_dark'] = int((B.cls == 'unknown (no database match)').sum())
         U = set(B.loc[B.cls == 'match but no function', 'og']); H = set(M.index[both.any(axis=1) & un])
         v[f'neighbour_{nm}_or_marker_unassigned'] = len(U | H); v[f'neighbour_{nm}_and_marker_unassigned'] = len(U & H)
+        H3 = set(f3.index[f3.c == 'match, no function']); v[f'neighbour_{nm}_or_habitat_marker_unassigned'] = len(U | H3)
     T = pd.read_csv(f'{R}/missed_homologue_thermoplasmatota_model_unexplained_genes.tsv', sep='\t')
     S = T[(T.length >= 600) & (T.eb_pNpS <= T.genome_mean_pNpS) & (T.prob_detection_failure < .2)]
     v['thermo_selected_genes'] = len(S); v['thermo_selected_exported'] = int(S.exported.sum())

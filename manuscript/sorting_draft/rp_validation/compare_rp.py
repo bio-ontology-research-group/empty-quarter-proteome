@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """Compare the robust permutration runs on the family subset: Python (robust_permutration.py, two trees as in the
-paper or the joined tree; robust_permutration_fixed.py) against the released R code (r_subset.R, joined tree), each
+paper or the joined tree) against the released R code (r_subset.R, joined tree), each
 with two seeds so that implementation differences can be told from Monte Carlo noise.
 
 A call is P <= the P cutoff of the paper for that habitat variable (the largest P with BH q < 0.05 over all tested
 families in the published run, pcut.tsv); BH itself is not recomputed because the subset is not the whole family set.
 A candidate marker keeps its robust-permutation support when its P is at or below the cutoff and its t has the sign
-of the marker. Every one of the 1,295 candidate markers (1,453 family-variable pairs) is in the subset.
+of the marker. Every one of the 1,307 two-test candidates (1,465 family-variable pairs) is in the subset.
 
 Usage (2 Dec 2026):
   compare_rp.py PREP_DIR OUT_DIR name=PATH [name=PATH ...]
   PREP_DIR  output of prep_subset.py (subset.tsv, pcut.tsv)
   name=PATH Python outputs (py_subset.py: t_<VAR>, p_<VAR>, nnull_<VAR>) or R outputs (r_subset.R, one file per
             variable; several paths for one name joined with commas). Names used: py2_s17 py2_s18 (two trees),
-            pyj_s17 pyj_s18 (joined tree), pyfix_s17 (fixed copy, two trees), r_s1 r_s2 (R, joined tree).
+            pyj_s17 pyj_s18 (joined tree), r_s1 r_s2 (R, joined tree).
 R's normal_estimate_pval computes 2 * (1 - pnorm(z)), which is exactly 0 for z above about 8.3 (Python uses the
 survival function); r_log10p_above_1e15 is the correlation over families with P > 1e-15 in both runs.
 Writes OUT_DIR/per_family.tsv.gz, comparisons.tsv, markers.tsv and prints them."""
@@ -50,8 +50,7 @@ pairs = [('py2_s17', 'paper', 'reproduction of the published run (two trees, see
          ('pyj_s18', 'r_s2', 'implementation: Python vs R, joined tree (seed 18 vs 2)'),
          ('py2_s17', 'pyj_s17', 'design: two trees vs joined tree (Python, seed 17)'),
          ('paper', 'r_s1', 'paper vs R (two trees seed 17 vs joined tree seed 1)'),
-         ('paper', 'r_s2', 'paper vs R (two trees seed 17 vs joined tree seed 2)'),
-         ('paper', 'pyfix_s17', 'paper vs fixed copy (duplicate species removed; seed 17)')]
+         ('paper', 'r_s2', 'paper vs R (two trees seed 17 vs joined tree seed 2)')]
 D['t_paper'] = D.t_paper; D['p_paper'] = D.p_paper
 rows = []
 for a, b, lab in pairs:

@@ -4,8 +4,8 @@ the screen and the single randomisation of the tree test in Table 1).
 
 The two tests are reimplemented here exactly as in habitat_markers.py (options of the paper: --cov
 completeness,contamination,size --cov-both) and tree_markers.py (default lambda grid), and the unpermuted run is checked
-against the published counts (screen 3,919 / 4,816 / 2,423 / 2,642; tree 1,320 / 1,457 / 493 / 978; both 269 / 414 /
-263 / 507; 1,295 unique families).
+against the published counts (screen 3,919 / 4,816 / 2,423 / 2,642; tree 1,321 / 1,457 / 494 / 996; both 269 / 414 /
+264 / 518; 1,307 unique families).
 
 Nulls, per habitat variable, permutation i = 1..NPERM:
   screen_i     habitat permuted among the species of each taxonomic family (stratum), screen rerun. One generator,
