@@ -1,0 +1,137 @@
+/project/k10018/sw/envs/mapping/bin/python -m unittest -v test_revision.py
+test_library_selection_and_repeated_sites (test_revision.GeographyTests.test_library_selection_and_repeated_sites) ... ok
+test_signed_log_weights_rejected (test_revision.GeographyTests.test_signed_log_weights_rejected) ... ok
+test_visit_weights_change_geographical_estimate (test_revision.GeographyTests.test_visit_weights_change_geographical_estimate) ... ok
+test_missing_family_rejected (test_revision.VerificationTests.test_missing_family_rejected) ... ok
+test_nan_replacement_rejected (test_revision.VerificationTests.test_nan_replacement_rejected) ... ok
+test_same_count_different_calls_rejected (test_revision.VerificationTests.test_same_count_different_calls_rejected) ... ok
+test_stored_precision_allowed (test_revision.VerificationTests.test_stored_precision_allowed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.026s
+
+OK
+fixture: 3 families, values and call identities agree
+mkdir -p results/tests
+/project/k10018/sw/envs/mapping/bin/python habitat_markers.py inputs results/tests/screen --cov completeness,contamination,size --cov-both --perm 100 --splits 30 \
+  > results/tests/screen.log
+/project/k10018/sw/envs/mapping/bin/python tree_markers.py inputs inputs/bac120.tree inputs/ar53.tree results/tests/screen.tsv.gz results/tests/tree \
+  > results/tests/tree.log
+cp results/tests/screen.log results/screen_splits.log
+/project/k10018/sw/envs/mapping/bin/python verify_tests.py results/habitat_tests_by_family.tsv.gz results/tests/screen.tsv.gz results/tests/tree.tsv.gz
+screen: 125798 families, values and call identities agree
+tree: 125798 families, values and call identities agree
+mkdir -p results/composition
+/project/k10018/sw/envs/mapping/bin/python hydrophilic_by_source.py inputs/composition_by_genome.tsv inputs/excluded_genomes.txt > results/composition/by_source.txt
+/project/k10018/sw/envs/mapping/bin/python hydrophilic_within_lineage.py inputs/composition_by_genome.tsv inputs/excluded_genomes.txt > results/composition/within_lineage.txt
+mkdir -p results/repair results/mutation
+/project/k10018/sw/envs/mapping/bin/python repair_rebuild.py inputs/repair_genome_counts.tsv results/repair
+REPAIR_REBUILD_COMPLETE 6436 genomes; excluded 1
+/project/k10018/sw/envs/mapping/bin/python population_summary.py inputs/population_gene_power.tsv results
+contrast  genomes  comparisons  gene_tests  observed     null  power_2fold  inferred_share   ci_low  ci_high
+     all       65          118      317939  0.049780 0.044103     0.916761        0.006506 0.004229 0.008698
+  D_vs_S       49           49      134839  0.046708 0.043682     0.892782        0.003564 0.001039 0.006178
+ PR_vs_D       34           34       96620  0.051594 0.045498     0.940432        0.006812 0.003044 0.010578
+ PR_vs_S       35           35       86480  0.052544 0.043201     0.927704        0.010563 0.005906 0.015661
+6-8 sites 57
+>=10 sites 54 29 142154
+/project/k10018/sw/envs/mapping/bin/python mutation_summary.py inputs results/mutation
+contrast                  metric  genomes  sites  mean_comp1  mean_comp2  difference    ci_low       ci_high
+ PR_vs_S          dipyr_ct_share      125     37    0.328157    0.317893    0.010264  0.006011  1.481528e-02
+ PR_vs_S dipyr_nondipyr_ct_ratio      125     37    1.054502    1.030258    0.024244  0.008522  4.116833e-02
+ PR_vs_S        tandem_cctt_rate      125     37    0.000773    0.000725    0.000048  0.000002  9.496452e-05
+  S_vs_D          dipyr_ct_share      125     27    0.318575    0.323594   -0.005018 -0.008121 -2.186975e-03
+  S_vs_D dipyr_nondipyr_ct_ratio      125     27    1.099170    1.114088   -0.014918 -0.028562 -2.385470e-03
+  S_vs_D        tandem_cctt_rate      125     27    0.000433    0.000481   -0.000048 -0.000110  3.692328e-07
+profiles 6267 species 295 rare variants 152926794.0
+/project/k10018/sw/envs/mapping/bin/python spectrum_by_compartment.py inputs/mutation_spectrum.tsv.gz > results/mutation/six_classes.txt
+/project/k10018/sw/envs/mapping/bin/python publish_tables.py results > results/publication_tables.log
+panel                                                                    quantity                  variable     value
+    a                                  screen 2.5-97.5 percentile over site draws                        RS 2018-4025
+    a                                  screen 2.5-97.5 percentile over site draws                        RD 1756-5824
+    a                                  screen 2.5-97.5 percentile over site draws                        DS  835-2687
+    a                                  screen 2.5-97.5 percentile over site draws                        km 1558-3619
+    a                                            Screen within taxonomic families                        RS      3968
+    a                                            Screen within taxonomic families                        RD      4869
+    a                                            Screen within taxonomic families                        DS      2448
+    a                                            Screen within taxonomic families                        km      2630
+    a                                    tree 2.5-97.5 percentile over site draws                        RS  218-1186
+    a                                    tree 2.5-97.5 percentile over site draws                        RD  392-1984
+    a                                    tree 2.5-97.5 percentile over site draws                        DS   118-851
+    a                                    tree 2.5-97.5 percentile over site draws                        km  709-1293
+    a                                               Test on the phylogenetic tree                        RS      1334
+    a                                               Test on the phylogenetic tree                        RD      1461
+    a                                               Test on the phylogenetic tree                        DS       499
+    a                                               Test on the phylogenetic tree                        km       996
+    a                                    both 2.5-97.5 percentile over site draws                        RS   149-504
+    a                                    both 2.5-97.5 percentile over site draws                        RD   224-938
+    a                                    both 2.5-97.5 percentile over site draws                        DS    68-424
+    a                                    both 2.5-97.5 percentile over site draws                        km   339-643
+    a                                                   Two tests, same direction                        RS       273
+    a                                                   Two tests, same direction                        RD       415
+    a                                                   Two tests, same direction                        DS       263
+    a                                                   Two tests, same direction                        km       517
+    a                                                 Three tests, same direction                        RS       207
+    a                                                 Three tests, same direction                        RD       317
+    a                                                 Three tests, same direction                        DS        81
+    a                                                 Three tests, same direction                        km       381
+    a                                                     screen, unique families                       any     10564
+    a                                                       tree, unique families                       any      3584
+    a                                                  two tests, unique families                       any      1313
+    a                                                three tests, unique families                       any       875
+    b                                                         three-test families                       any       875
+    b                            of them function-unassigned (none sequence-dark)                       any       176
+    b                                three-test families with site support >= 90%                       any       154
+    b                                                     ... function-unassigned                       any        40
+    b                                three-test families with site support >= 50%                       any       496
+    b                                                     ... function-unassigned                       any        97
+    b                                  histogram bin 0-10% (assigned, unassigned)                       any    51, 15
+    b                                 histogram bin 10-20% (assigned, unassigned)                       any    58, 13
+    b                                 histogram bin 20-30% (assigned, unassigned)                       any    56, 16
+    b                                 histogram bin 30-40% (assigned, unassigned)                       any    63, 19
+    b                                 histogram bin 40-50% (assigned, unassigned)                       any    72, 16
+    b                                 histogram bin 50-60% (assigned, unassigned)                       any    72, 18
+    b                                 histogram bin 60-70% (assigned, unassigned)                       any    82, 14
+    b                                 histogram bin 70-80% (assigned, unassigned)                       any    78, 13
+    b                                 histogram bin 80-90% (assigned, unassigned)                       any    53, 12
+    b                                histogram bin 90-100% (assigned, unassigned)                       any   114, 40
+    b                      two-test families with site support >= 90% (old panel)                       any       154
+    b                      two-test families with site support >= 50% (old panel)                       any       539
+    c                                  same direction in other half (%), n strong                        RS   69, 358
+    c                                  same direction in other half (%), n strong                        RD   73, 448
+    c                                  same direction in other half (%), n strong                        DS   70, 203
+    c                                  same direction in other half (%), n strong                        km   76, 359
+    d three-test root contrast markers: more frequent near roots, away from roots         Energy production    14, 15
+    d three-test root contrast markers: more frequent near roots, away from roots     Amino acid metabolism     9, 14
+    d three-test root contrast markers: more frequent near roots, away from roots     Nucleotide metabolism      3, 2
+    d three-test root contrast markers: more frequent near roots, away from roots   Carbohydrate metabolism     6, 23
+    d three-test root contrast markers: more frequent near roots, away from roots       Coenzyme metabolism      6, 3
+    d three-test root contrast markers: more frequent near roots, away from roots          Lipid metabolism     10, 4
+    d three-test root contrast markers: more frequent near roots, away from roots             Transcription    30, 15
+    d three-test root contrast markers: more frequent near roots, away from roots    Replication and repair      6, 7
+    d three-test root contrast markers: more frequent near roots, away from roots             Cell envelope     13, 4
+    d three-test root contrast markers: more frequent near roots, away from roots             Cell motility     18, 1
+    d three-test root contrast markers: more frequent near roots, away from roots          Protein turnover      6, 7
+    d three-test root contrast markers: more frequent near roots, away from roots   Inorganic ion transport     29, 8
+    d three-test root contrast markers: more frequent near roots, away from roots     Secondary metabolites      7, 7
+    d three-test root contrast markers: more frequent near roots, away from roots       Signal transduction      9, 7
+    d three-test root contrast markers: more frequent near roots, away from roots Intracellular trafficking      5, 1
+    d three-test root contrast markers: more frequent near roots, away from roots                   Defence     10, 2
+/project/k10018/sw/envs/mapping/bin/python checks.py results expected_numbers.tsv
+[ok] row width equals header width in 176 tables
+[ok] identifier columns of habitat_tests_by_family.tsv.gz
+[ok] identifier columns of habitat_marker_candidates.tsv.gz
+[ok] identifier columns of rp_real.tsv.gz
+[ok] identifier columns of neighbour_calls_by_family.tsv.gz
+[ok] identifier columns of loci_three_families_genes.tsv.gz
+[ok] identifier columns of loci_occurrences.tsv.gz
+[ok] identifier columns of loci_figure_occurrences.tsv.gz
+[ok] identifier columns of loci_figure_examples.tsv
+[ok] identifier columns of loci_examples.tsv
+[ok] identifier columns of overview/sites.tsv
+[ok] identifier columns of site_resample_intervals.tsv
+[ok] identifier columns of missed_homologue_thermoplasmatota_model_unexplained_genes.tsv
+screen: 125798 families, values and call identities agree
+tree: 125798 families, values and call identities agree
+[ok] 144 of 144 quoted numbers reproduced from results
+FINAL_CHECK_PASSED

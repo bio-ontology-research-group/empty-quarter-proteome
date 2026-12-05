@@ -1,0 +1,117 @@
+rm -rf paper-build
+rm -rf results/tests results/overview
+rm -f results/composition_by_class.tsv results/site_resample_intervals.tsv results/lineage_replication.tsv results/screen_splits.log results/loci_figure_occurrences.tsv.gz
+/project/k10018/sw/envs/mapping/bin/python -m unittest -v test_revision.py
+test_library_selection_and_repeated_sites (test_revision.GeographyTests.test_library_selection_and_repeated_sites) ... ok
+test_signed_log_weights_rejected (test_revision.GeographyTests.test_signed_log_weights_rejected) ... ok
+test_visit_weights_change_geographical_estimate (test_revision.GeographyTests.test_visit_weights_change_geographical_estimate) ... ok
+test_missing_family_rejected (test_revision.VerificationTests.test_missing_family_rejected) ... ok
+test_nan_replacement_rejected (test_revision.VerificationTests.test_nan_replacement_rejected) ... ok
+test_same_count_different_calls_rejected (test_revision.VerificationTests.test_same_count_different_calls_rejected) ... ok
+test_stored_precision_allowed (test_revision.VerificationTests.test_stored_precision_allowed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+OK
+fixture: 3 families, values and call identities agree
+mkdir -p results/tests
+/project/k10018/sw/envs/mapping/bin/python habitat_markers.py inputs results/tests/screen --cov completeness,contamination,size --cov-both --perm 100 --splits 30 \
+  > results/tests/screen.log
+/project/k10018/sw/envs/mapping/bin/python tree_markers.py inputs inputs/bac120.tree inputs/ar53.tree results/tests/screen.tsv.gz results/tests/tree \
+  > results/tests/tree.log
+cp results/tests/screen.log results/screen_splits.log
+/project/k10018/sw/envs/mapping/bin/python composition_summary.py inputs results/composition_by_class.tsv
+                                n_prot  n_hydrophilin_like  share_pct
+class                                                                
+known function                11037403               23395   0.211961
+match, no function             3513758               47612   1.355016
+no database match               563193               19064   3.384985
+single-genus, not classified   5337632               66437   1.244691
+/project/k10018/sw/envs/mapping/bin/python marker_summaries.py results/site_resample_summary.txt results/screen_splits.log results
+   resampling variable   rule  all_sites  lo_2_5  median  hi_97_5
+        sites       RS screen       3968    2018    3064     4025
+        sites       RS   tree       1334     218     489     1186
+        sites       RS   both        273     149     279      504
+        sites       RD screen       4869    1756    3786     5824
+        sites       RD   tree       1461     392     838     1984
+        sites       RD   both        415     224     518      938
+        sites       DS screen       2448     835    1565     2687
+        sites       DS   tree        499     118     351      851
+        sites       DS   both        263      68     161      424
+        sites       km screen       2630    1558    2399     3619
+        sites       km   tree        996     709     958     1293
+        sites       km   both        517     339     481      643
+        sites      any screen      10564    6319    8685    11189
+        sites      any   tree       3584    1784    2372     3875
+        sites      any   both       1313     919    1304     1873
+blocks_of_six       RS screen       3968    1650    3162     4196
+blocks_of_six       RS   tree       1334     256     558     1481
+blocks_of_six       RS   both        273     189     305      520
+blocks_of_six       RD screen       4869    2397    3934     5935
+blocks_of_six       RD   tree       1461     447     929     1719
+blocks_of_six       RD   both        415     231     531      898
+blocks_of_six       DS screen       2448     804    1713     2719
+blocks_of_six       DS   tree        499     119     353      864
+blocks_of_six       DS   both        263      59     167      363
+blocks_of_six       km screen       2630     994    2415     4128
+blocks_of_six       km   tree        996     696     947     1337
+blocks_of_six       km   both        517     277     501      699
+blocks_of_six      any screen      10564    6204    9107    11505
+blocks_of_six      any   tree       3584    1896    2659     3723
+blocks_of_six      any   both       1313    1009    1358     1748
+variable  divisions  strong_median  same_sign  same_sign_min  same_sign_max  same_sign_t2
+      RS         30            358       0.69           0.63           0.76          0.23
+      RD         30            448       0.73           0.66           0.79          0.28
+      DS         30            203       0.70           0.54           0.82          0.21
+      km         30            359       0.76           0.69           0.89          0.33
+mkdir -p results/overview
+/project/k10018/sw/envs/mapping/bin/python overview_tables.py inputs/design.tsv inputs/site_coordinates.tsv inputs/og_by_species.tsv.gz \
+  inputs/og_annot.tsv.gz inputs/catalogue_counts.tsv results/overview
+  compartment  samples  sites  site_visits
+      surface      116     45           95
+   subsurface      164     51          119
+root-adjacent      266     59          196
+          all      546     59          215
+              family_set  families  assigned function  function-unassigned  sequence-dark  not classified  database match, class not computed
+            all families   6043585                NaN                  NaN         419748             NaN                             5623837
+ present in >= 5 species    542805           331052.0             155621.0           8370         47762.0                                   0
+present in >= 20 species    125798            97008.0              26919.0            645          1226.0                                   0
+sites 59 summed great-circle length (km) 1043.2 transect_km span 1014.3
+/project/k10018/sw/envs/mapping/bin/python loci_examples.py results/loci_three_families_genes.tsv.gz,results/shortlist/shortlist_loci_genes.tsv.gz inputs/taxonomy_r232.tsv results/loci_figure results/loci_figure_crosswalk_rows.tsv.gz \
+  --families results/loci_figure_families.tsv > results/loci_figure_examples.log
+/project/k10018/sw/envs/mapping/bin/python loci_table_tex.py results/loci_figure_examples.tsv results/loci_examples_table.tex results/loci_examples_shortlist.tsv > /dev/null
+/project/k10018/sw/envs/mapping/bin/python verify_tests.py results/habitat_tests_by_family.tsv.gz results/tests/screen.tsv.gz results/tests/tree.tsv.gz
+screen: 125798 families, values and call identities agree
+tree: 125798 families, values and call identities agree
+mkdir -p ../figures/sorting
+/project/k10018/sw/envs/mapping/bin/python make_overview_figure.py results/overview ../figures/sorting
+/project/k10018/sw/envs/mapping/bin/python make_marker_figure.py results ../figures/sorting > /dev/null
+/project/k10018/sw/envs/mapping/bin/python make_loci_figure.py results/loci_three_families_genes.tsv.gz,results/shortlist/shortlist_loci_genes.tsv.gz results/loci_figure_occurrences.tsv.gz results/loci_figure_families.tsv results/loci_figure_names.tsv ../figures/sorting results > /dev/null
+/project/k10018/sw/envs/mapping/bin/python make_figures.py inputs results ../figures/sorting
+neighbour calls (unassigned, dark, accuracy %): [(10623, 417, 62), (1372, 69, 78)]
+/project/k10018/sw/envs/mapping/bin/python make_repertoire_figure.py ../../reproducibility ../figures/sorting
+/project/k10018/sw/envs/mapping/bin/python ../../reproducibility/reframed_20261108/plot_proteome_reframed.py --out ../figures/sorting/.. --panel-dir results/credibility_panels --comp-res ../../reproducibility/reframed_20261108/inputs/compute_results --repro-dm ../../reproducibility/darkmatter --arch-res ../../reproducibility/integration_20261108/results --only-credibility
+/scratch/project/k10018/work/revision-20261205/proteome/package/manuscript/sorting_draft/../../reproducibility/reframed_20261108/plot_proteome_reframed.py:310: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  bp1 = ax.boxplot(data_all, positions=y_base - 0.16, vert=False, widths=0.26, showfliers=False, patch_artist=True)
+/scratch/project/k10018/work/revision-20261205/proteome/package/manuscript/sorting_draft/../../reproducibility/reframed_20261108/plot_proteome_reframed.py:311: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  bp2 = ax.boxplot(data_c100, positions=y_base + 0.16, vert=False, widths=0.26, showfliers=False, patch_artist=True)
+/project/k10018/sw/envs/mapping/bin/python checks.py results expected_numbers.tsv
+[ok] row width equals header width in 166 tables
+[ok] identifier columns of habitat_tests_by_family.tsv.gz
+[ok] identifier columns of habitat_marker_candidates.tsv.gz
+[ok] identifier columns of rp_real.tsv.gz
+[ok] identifier columns of neighbour_calls_by_family.tsv.gz
+[ok] identifier columns of loci_three_families_genes.tsv.gz
+[ok] identifier columns of loci_occurrences.tsv.gz
+[ok] identifier columns of loci_figure_occurrences.tsv.gz
+[ok] identifier columns of loci_figure_examples.tsv
+[ok] identifier columns of loci_examples.tsv
+[ok] identifier columns of overview/sites.tsv
+[ok] identifier columns of site_resample_intervals.tsv
+[ok] identifier columns of missed_homologue_thermoplasmatota_model_unexplained_genes.tsv
+screen: 125798 families, values and call identities agree
+tree: 125798 families, values and call identities agree
+[ok] 128 of 128 quoted numbers reproduced from results
+    recomputed but not in the expected file: families_ge5_species=542805, overview_class_assigned_ge20=97008, sites_root-adjacent=59, sites_subsurface=51, sites_surface=45
+CLEAN_REBUILD_PASSED
