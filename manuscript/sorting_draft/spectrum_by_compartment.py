@@ -7,9 +7,11 @@ replicates averaged, visits averaged per site, then sites averaged per genome. T
 genomes; also the share of sites with a positive mean difference.
 Usage: spectrum_by_compartment.py u1_sbs6_spectrum.tsv.gz [min rare variants, default 500]"""
 import sys, pandas as pd, numpy as np
+from pathlib import Path
 from scipy.stats import wilcoxon
 d = pd.read_csv(sys.argv[1], sep='\t'); MINV = int(sys.argv[2]) if len(sys.argv) > 2 else 500
-d = d[d.region.isin(['S', 'I'])]
+excluded = set((Path(__file__).parent / 'inputs/excluded_genomes.txt').read_text().split())
+d = d[d.region.isin(['S', 'I']) & ~d.genome.isin(excluded)]
 k = ['sample', 'trip', 'site', 'compartment', 'genome']
 g = d.groupby(k + ['sbs6'], as_index=False)[['variant_count', 'opportunity_count']].sum()
 g['rate'] = g.variant_count / g.opportunity_count

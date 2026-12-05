@@ -1,18 +1,15 @@
-# Software for the scripts of sorting_draft/. Versions are those with which `make checks` and `make figures`
-# were run and the figures rebuilt bit-identically (Debian 13 workstation, 2 Dec 2026). The original analyses ran
-# on Shaheen III in a conda environment with Python 3.11.9, numpy 2.4.6, pandas 3.0.6, scipy 1.17.1,
-# matplotlib 3.11.2 and biopython 1.88, and pyhmmer 0.12.3 (Python 3.12) for ribosomal_proteins.py and
-# trait_genes_by_genome.py. LaTeX (latexmk, pdflatex, bibtex; TeX Live 2025) is needed for `make paper`.
+# Analysis and figure environment used on Shaheen III for this revision.
+# latexmk, pdflatex and bibtex (TeX Live 2025) are required separately for make paper.
 name: eq-sorting-draft
 channels:
   - conda-forge
   - bioconda
 dependencies:
-  - python=3.13.5
-  - numpy=2.2.4
-  - pandas=3.0.3
-  - scipy=1.15.3
-  - matplotlib=3.10.1
-  - biopython=1.85        # tree_markers.py and the scripts that call it (tree parsing)
-  - pyhmmer=0.12.3        # ribosomal_proteins.py, trait_genes_by_genome.py (cluster steps only)
+  - python=3.11.9
+  - numpy=2.4.6
+  - pandas=3.0.6
+  - scipy=1.17.1
+  - matplotlib=3.11.2
+  - biopython=1.88
   - make
+# Optional upstream annotation: PyHMMER 0.12.3 in its separate Python 3.12 environment.

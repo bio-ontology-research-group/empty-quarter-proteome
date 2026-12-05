@@ -7,8 +7,9 @@ import gzip
 import os
 
 here = os.path.dirname(os.path.abspath(__file__))
-ours = os.environ["TAIL_EVIDENCE"]
-his = os.environ["PROTEIN_EVIDENCE"]
+ours = os.path.join(here, "..", "..", "surface_screen", "results", "r3_anchored.tsv.gz")
+his = ("/ibex/user/velazqal/eq_weekend_inputs/scratch/project/k10018/eq-protein-external-20261110/"
+       "analysis3_localisation/results/eq_protein_evidence.tsv.gz")
 tail = set()
 with gzip.open(ours, "rt") as fh:
     for r in csv.DictReader(fh, delimiter="\t"):

@@ -55,6 +55,8 @@ if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     eq = load_eq_samples(VIEW); genes = load_complete_genes(VIEW, min_length=300)
     g2g = {str(g): d['gene'].to_numpy(dtype=str) for g, d in genes.groupby('genome', sort=True)}
+    excluded = set((Path(__file__).parent / 'inputs/excluded_genomes.txt').read_text().split())
+    g2g = {g: genes for g, genes in g2g.items() if g not in excluded}
     samples = sorted(eq['sample'].unique())
     with Pool(min(NP, 64)) as p: res = p.map(_read_sample_rc, [(s, VIEW, g2g) for s in samples])
     per = {g: {} for g in g2g}

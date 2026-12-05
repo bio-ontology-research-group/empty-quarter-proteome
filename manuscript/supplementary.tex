@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+
+% Rub' al-Khali proteome manuscript. Figures: figures/sorting/, built by the scripts in sorting_draft/
+% (see sorting_draft/README.md). Extra references: sorting_draft/sorting_refs.bib.
+
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\setlength{\LTcapwidth}{\textwidth}
+\usepackage{array}
+\usepackage{authblk}
+\renewcommand{\Authfont}{\normalsize}
+\renewcommand{\Affilfont}{\small}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xr-hyper}
+\usepackage{hyperref}
+\usepackage[textsize=small]{todonotes}
+\setlength{\marginparwidth}{2cm}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=teal!60!black,urlcolor=blue!50!black}
+\setlength{\emergencystretch}{2em}
+
+\externaldocument[main-]{sorting_draft}
+\newcommand{\mainref}[1]{\ref{main-#1}}
+\title{\textbf{Supplementary information: Species sorting across a desert sand sea links protein families of unknown function to the physiology of their habitat}}
+\input{authors}
+\date{}
+\makeatletter\let\inputtable\@@input\makeatother
+\begin{document}
+\listoftodos
+\maketitle
+\input{supplementary_notes}
+\clearpage
+\bibliographystyle{unsrtnat}
+\bibliography{references,sorting_draft/sorting_refs}
+\end{document}

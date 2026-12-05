@@ -98,7 +98,7 @@ def main(R, O):
     a.bar(range(4), rep, 0.6, color=BLUE); a.axhline(50, color=MUTED, lw=0.8, ls=(0, (4, 3)))
     for i in range(4):
         a.text(i, rep[i] + 1.5, f'{rep[i]}%\n(n={nrep[i]})', ha='center', fontsize=6.3); note('c', 'same direction in other half (%), n strong', KS[i], f'{rep[i]}, {nrep[i]}')
-    a.set_xticks(range(4)); a.set_xticklabels(CN, fontsize=6.3); a.set_ylim(0, 105); a.set_ylabel('Same direction in the other\nhalf of the lineages (%)'); grid(a); lab(a, 'c')
+    a.set_xticks(range(4)); a.set_xticklabels(['Root vs\nsurface', 'Root vs\nshallow\nsubsurface', 'Shallow\nsubsurface vs\nsurface', 'Transect\nposition'], fontsize=6.3); a.set_ylim(0, 105); a.set_ylabel('Same direction in the other\nhalf of the lineages (%)'); grid(a); lab(a, 'c')
     # d: annotated three-test markers of the root contrasts by COG category and direction
     a = ax[3]; T = C[C.three & (C['class'] == 'known function') & (C.cog.astype(str).str.len() == 1) & C.variable.isin(['RS', 'RD'])]
     rows = []
@@ -112,7 +112,7 @@ def main(R, O):
     for yy, r in zip(y, rows): a.text(r[1] + mx * 0.02, yy, str(r[1]), va='center', fontsize=6.5); a.text(-r[2] - mx * 0.02, yy, str(r[2]), va='center', ha='right', fontsize=6.5)
     a.text(-mx * 1.27, len(rows) - 0.2, 'more frequent in species\naway from roots', fontsize=7, color=INK, va='top'); a.text(mx * 1.27, 2.2, 'more frequent in\nroot-adjacent species', fontsize=7, color=INK, ha='right', va='top')
     a.axvline(0, color=MUTED, lw=0.6); a.set_yticks(y); a.set_yticklabels([r[0] for r in rows], fontsize=7)
-    a.set_xlabel('Three-test markers of root-adjacent against surface or subsurface soil (families)')
+    a.set_xlabel('Three-test markers of root-adjacent against surface or shallow subsurface soil (families)')
     step = 5 if mx <= 30 else 10; t = np.arange(0, mx + 1, step); tt = np.concatenate([-t[:0:-1], t]); a.set_xticks(tt); a.set_xticklabels([str(abs(int(v))) for v in tt]); grid(a, 'x'); lab(a, 'd', -0.3)
     fig.tight_layout(w_pad=1.5, h_pad=1.3); fig.savefig(f'{O}/fig_sorting_markers.pdf'); fig.savefig(f'{O}/fig_sorting_markers.png', dpi=200); plt.close(fig)
     out = pd.DataFrame(counts); out.to_csv(f'{R}/marker_figure_counts.tsv', sep='\t', index=False); print(out.to_string(index=False))

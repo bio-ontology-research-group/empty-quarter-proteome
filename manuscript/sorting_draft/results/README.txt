@@ -1,5 +1,18 @@
-Result tables of the sorting draft (23 November 2026). Every table that depends on the trees was rerun on the pruned
-trees of inputs/ on 3 December 2026 (each species genome a tip of one tree; ../prune_duplicate_tips.py).
+Current primary soil results exclude the data-paper laboratory contaminant. Catalogue resource summaries and
+explicitly labelled historical simulations retain the full catalogue. See ../README.md and ../INPUTS.md for the
+rebuild boundary and source provenance. Results generated during the December review are:
+  effects/             within-family differences and 95% intervals for 986 associations and functional groups
+  generated/           publication table bodies, sensitivity counts, checked values and old/new receipt
+  sensitivity/revision_* complete marker membership and block/campaign/batch/mapping comparisons
+  composition/         source-study and lineage resampling with the soil exclusion
+  repair/              baseline reconstruction and contaminant-excluded per-site comparisons
+  mutation/            contaminant-excluded mutation counts, paired metrics and six-class comparisons
+  population_gene_summary.tsv   gene-coverage power and inferred differentiated share over 65 species
+  topology/            DUF7990 sequence and direct TMbed prediction
+  literature/          DOI resolution audit; four companion identifiers remain pending
+  tests/               regenerated primary screen/tree statistics compared strictly against published tables
+
+Historical and unchanged source-table descriptions follow:
 habitat_tests_by_family.tsv.gz    one row per protein family present in at least 20 species: t and q of the screen
                                   (t_RS ... q_km), within genera (_genus), on genomes passing the chimerism screen
                                   (_pass), on the tree (_tree); stability over lineages (stab_); habitat marker flags

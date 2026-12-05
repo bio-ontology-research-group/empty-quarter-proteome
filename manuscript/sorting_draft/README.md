@@ -27,7 +27,7 @@ builds use the dependencies in `environment.yml`; latexmk and a complete TeX ins
 Set `TMPDIR` to a writable project-local work directory.
 
 The default build starts from the committed habitat-test inputs and retained upstream result tables. It
-regenerates screen and tree statistics, overview and composition summaries, figures and PDFs, then compares
+regenerates screen and tree statistics, overview summaries, composition bootstraps, DNA-repair comparisons, population and mutation summaries, publication tables, figures and PDFs, then compares
 family identifiers, missing values, statistics and significance calls against the reported primary tables.
 A clean build deliberately retains expensive upstream products: robust-permutation, bootstrap, simulations,
 read profiles, sequence searches and gene-context extraction. Their scripts and exact input requirements are
@@ -36,7 +36,7 @@ source data intact. Missing inputs or incomplete resampling draws fail the build
 
 The abundance matrix, sample design, laboratory batches and genome exclusion list are supplied for preference
 and resampling analyses. `excluded_genomes.txt` removes the laboratory-contaminant genome from soil association
-phenotypes and comparative composition analyses; the full catalogue remains the reference for resource counts.
+phenotypes, comparative composition, DNA repair and population analyses; the full catalogue remains the reference for resource counts.
 `revision_sensitivity.py` recomputes transect preferences under abundance transformations, root-only samples,
 balanced visits and campaign omissions. Stringent mapping additionally requires the data-paper coverage
 profiles. Published genome sequences and the gene-level release crosswalk supply the upstream locus extraction.
@@ -81,7 +81,7 @@ profiles. Published genome sequences and the gene-level release crosswalk supply
 | Null calibration: habitat simulated at phylogenetic share 0.9 and 0.95, gene families simulated on the trees, 100 permutations of each test, pooled correction, co-occurrence groups (nulls/) | null_sim.py, gene_null_sim.py, perm_nulls.py, null_recounts.py, null_summaries.py, tree_calibration.py | six inputs | cluster; commands in the docstrings and in results/nulls/README.txt |
 | Sensitivity of the markers: genomes passing the chimerism screen (all three tests), laboratory batch and thinning control, block sizes, log-ratio and stringent-mapping abundances, growth rate (sensitivity/) | sens_prefs.py, sens_compare.py, sens_support.py, sens_tree_markers_cov.py | six inputs, abundance matrix, design.tsv, batch records | cluster; results/sensitivity/README.txt |
 | Comparison of the permutation test with the released R code (rp_validation/, robust_permutration_validation.txt) | rp_validation/ | six inputs, repermulize commit e97d179 | rp_validation/README.txt |
-| Stable markers, literature status of the 40 unassigned ones, hydrogenase groups, plant-associated domains (shortlist/; Supplementary Table S2) | shortlist_*.py | candidate tables, og_by_species, og_annot, og_neighbours, master gene tables | results/shortlist/README.txt |
+| Stable markers, literature status of the 40 unassigned ones, hydrogenase groups, plant-associated domains (shortlist/; Supplementary Table S5) | shortlist_*.py | candidate tables, og_by_species, og_annot, og_neighbours, master gene tables | results/shortlist/README.txt |
 | Carriers and functions of the habitat markers (Table 2; marker_biology/) | marker_biology.py, marker_function_groups.py | habitat_marker_candidates, og_by_species, taxonomy | `python3 marker_biology.py results/habitat_marker_candidates.tsv.gz inputs/og_by_species.tsv.gz inputs/taxonomy_r232.tsv results/marker_biology` (about a minute, 2 GB); `python3 marker_function_groups.py results/habitat_marker_candidates.tsv.gz results/marker_biology/marker_function_groups.tsv` |
 | Historical unused comparison with the GSPA function atlas v1: mapping of families to atlas families, agreement of neighbour categories with atlas statements, shortlist, Thermoplasmatota families (gspa/) | gspa_prepare_queries.py, gspa_best_hits.py, gspa_member_route.py, gspa_resolve.py, gspa_analyse.py, gspa_map.sbatch, gspa_analyse.sbatch | family representatives, atlas on the cluster, candidate and neighbour tables | cluster; `make atlas`, results/gspa/README.txt |
 | Constraint of exported and internal Thermoplasmatota proteins, frequency spectrum, external cohorts, final selection of constrained sequence-dark genes (thermo_constraint/) | thermo_constraint/ | inStrain profiles (cluster), external export package | results/thermo_constraint/README.txt |
@@ -96,8 +96,36 @@ UniRef50 search and the Thermoplasmatota searches ran on Shaheen III (Slurm, one
 
 ## Software
 
-Python 3 with numpy, pandas, scipy, matplotlib and biopython; versions in `environment.yml` (Python 3.13.5,
-numpy 2.2.4, pandas 3.0.3, scipy 1.15.3, matplotlib 3.10.1, biopython 1.85 for the rebuild; the cluster runs used
-Python 3.11.9, numpy 2.4.6, pandas 3.0.6, scipy 1.17.1). Seeds are fixed in the scripts (habitat_markers.py 7,
+Python 3.11.9, numpy 2.4.6, pandas 3.0.6, scipy 1.17.1, matplotlib 3.11.2 and Biopython 1.88
+were used on Shaheen III; `environment.yml` pins these versions. Seeds are fixed in the scripts (habitat_markers.py 7,
 site halves 1, simulations as stated in null_sim.py and plant_sim.py). External tools and their versions are named
 in the Methods of the manuscript.
+
+## Revision evidence and scope
+
+The primary soil pool contains 5,437 genomes; the catalogue has 5,438. The primary table contains
+125,798 widespread families and 875 three-test markers, of which 154 have site support of at least 90%.
+`results/generated/number_changes.tsv` records changes from the reviewed build. `results/effects/` supplies
+within-taxonomic-family differences and 2,000-draw intervals. `results/sensitivity/revision_membership.tsv.gz`
+is the complete primary-marker membership table for every sensitivity setting; its generated summaries
+separate compartments and the transect. The 100 draws of blocks of 3, 6 and 10 sites are retained as summaries
+and per-family supports. No unpublished atlas result is used in the active manuscript.
+
+`make supporting-analyses` rebuilds the comparative composition, repair, within-species gene-power and
+mutation summaries from the supplied per-genome/per-site inputs. The raw read mapping, 200-draw preference
+uncertainty, robust permutations, simulation benchmark, neighbour inference and structure prediction are
+retained upstream products. Recomputing those requires the resources in INPUTS.md and Slurm; the default
+build verifies their reported derived counts and membership but does not remap reads or train protein models.
+The immutable full-catalogue simulation and R-implementation benchmarks are explicitly distinguished from
+the contaminant-excluded soil cohort. Archived manuscript versions and atlas tables are historical material.
+
+A clean-output rebuild on Shaheen reproduced the exact screen/tree significance identities and numerical
+statistics for every one of the 125,798 families. Seven regression tests cover missing identifiers, changed
+missingness, changed significance with unchanged counts, repeated-site sampling and geographical weighting.
+The main and standalone supplementary PDFs are built in an isolated output directory to avoid stale BibTeX
+files; the standalone supplement imports references to the main paper from its auxiliary file.
+
+Publication tables are generated by `make publication-tables`. Hand edits to table bodies will be overwritten.
+The environmental versions are pinned in environment.yml. `inputs/SHA256SUMS` is the authoritative checksum
+inventory. Keep TMPDIR within a work directory, and submit all analysis targets to Slurm. Only text, git, brief
+unit tests and LaTeX builds were executed on the local machine during this revision.

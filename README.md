@@ -18,13 +18,12 @@ The six input tables of the habitat tests are in `manuscript/sorting_draft/input
 
 ## Archived archaeal manuscript
 
-`manuscript/main.tex` and `manuscript/supplementary_notes.tex` (*Widespread desert archaea harbour an export-enriched unknown protein repertoire*) are an earlier manuscript whose Thermoplasmatota results are part of the current one. Its figure generator and tests remain runnable:
-
-```bash
-bash reproducibility/reframed_20261108/run_reframed.sh
-```
-
-See [`reproducibility/reframed_20261108/README.md`](reproducibility/reframed_20261108/README.md) for its manifest.
+Historical `main.tex` and `main_v*.tex` files remain unchanged. The matching pre-sorting main text,
+supplement, authors and bibliography are preserved in `reproducibility/legacy/manuscript-before-sorting/`.
+The active `supplementary_notes.tex` is shared by the current paper and standalone supplement.
+Historical numerical evidence can be checked with `python3 reproducibility/darkmatter/check_round7_registered.py`.
+Old prose-presence guards target archived manuscripts; they are not the current manuscript's build gate.
+The current gate is `make`, including strict input-to-output tests and manuscript number checks.
 
 ## Retain and run historical catalogue verifiers
 

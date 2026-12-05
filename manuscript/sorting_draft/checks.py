@@ -132,6 +132,34 @@ def recompute(R):
         v['table2_Pseudonocardiaceae'] = int(Tf.markers_main_carrier.iloc[0])
         Tg = pd.read_csv(f'{R}/marker_biology/marker_taxa_genus.tsv', sep='\t')
         v['genus_Streptomyces'] = int(Tg.markers_main_carrier.iloc[0]); v['genus_Steroidobacter'] = int(Tg.markers_main_carrier.iloc[1])
+    # New results must have complete membership and independent numerical coverage.
+    E = pd.read_csv(f'{R}/effects/marker_effects.tsv', sep='\t')
+    pairs = set(zip(C.family, C.variable))
+    if set(zip(E.family, E.variable)) != pairs or E.duplicated(['family','variable']).any():
+        raise ValueError('Effect estimates do not cover the three-test set exactly')
+    Q = pd.read_csv(f'{R}/shortlist/shortlist_stable_three_test.tsv', sep='\t')
+    stable_pairs = set(zip(C.loc[C.site_support>=.9,'family'],C.loc[C.site_support>=.9,'variable']))
+    if set(zip(Q.family,Q.variable)) != stable_pairs or Q.duplicated(['family','variable']).any():
+        raise ValueError('Shortlist does not cover stable associations exactly')
+    v['stable_cooccurrence_groups'] = Q.cooc_group.nunique()
+    v['effect_estimates'] = len(E)
+    v['unassigned_stable_associations'] = int((Q['class']=='match, no function').sum())
+    A = pd.read_csv(f'{R}/sensitivity/revision_membership.tsv.gz', sep='\t')
+    for setting,g in A.groupby('setting'):
+        if set(zip(g.family,g.variable)) != pairs or g.duplicated(['family','variable']).any():
+            raise ValueError('Incomplete sensitivity membership: '+setting)
+    v['sensitivity_settings'] = A.setting.nunique()
+    W = pd.read_csv(f'{R}/power_by_genome.tsv',sep='\t')
+    if 'V42PRr2__single_SemiBin_33' in set(W.genome):
+        raise ValueError('Contaminant remains in the population comparison')
+    v['population_gene_tests'] = int(W.n_genes.sum())
+    v['population_genomes'] = W.genome.nunique()
+    U = pd.read_csv(f'{R}/mutation/mutation_counts.tsv',sep='\t').iloc[0]
+    for key in ['profiles','species','rare_variants']:v['mutation_'+key] = int(U[key])
+    D = pd.read_csv(f'{R}/repair/soil_summary.tsv',sep='\t')
+    row = D[(D.trait=='KEGG repair: all classes')&(D.comparison=='all')].iloc[0]
+    v['repair_eq_genomes'] = int(row.eq_genomes)
+    v['repair_eq_mean'] = round(float(row.eq_raw),1)
     return v
 
 

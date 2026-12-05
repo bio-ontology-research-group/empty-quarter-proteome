@@ -23,15 +23,17 @@ REPRO_ROOT ?= ../../reproducibility
 PAPER_OUT  ?= paper-build
 PAPER      ?= sorting_draft
 
-.PHONY: all tests summaries figures checks paper cluster siteboot nulls planted permutation mapping atlas clean-paper
+.PHONY: all publication-tables tests summaries figures checks paper cluster siteboot nulls planted permutation mapping atlas clean-paper verify-tests
 all: quick-tests tests
 	$(MAKE) summaries
 	$(MAKE) verify-tests
 	$(MAKE) figures
+	$(MAKE) supporting-analyses
+	$(MAKE) publication-tables
 	$(MAKE) checks
 	$(MAKE) paper
 
-# ---------------------------------------------------------------- habitat tests (local, about 15 minutes)
+# ---------------------------------------------------------------- habitat tests (Slurm compute node)
 tests: $(RESULTS)/tests/screen.tsv.gz $(RESULTS)/tests/tree.tsv.gz $(RESULTS)/screen_splits.log
 $(RESULTS)/tests/screen.tsv.gz: habitat_markers.py $(wildcard $(INPUT)/*)
 	mkdir -p $(RESULTS)/tests
@@ -80,6 +82,9 @@ verify-tests: tests
 checks:
 	$(PYTHON) checks.py $(RESULTS) expected_numbers.tsv
 
+publication-tables:
+	$(PYTHON) publish_tables.py $(RESULTS) > $(RESULTS)/publication_tables.log
+
 # ---------------------------------------------------------------- manuscript
 paper:
 	mkdir -p $(PAPER_OUT)
@@ -87,6 +92,7 @@ paper:
 	  || { tail -30 $(abspath $(PAPER_OUT))/latexmk.out; exit 1; }
 	@if grep -E "(Reference|Citation).*undefined|There were undefined" $(PAPER_OUT)/$(PAPER).log; then \
 	  echo "undefined references or citations"; exit 1; else echo "paper: $(PAPER_OUT)/$(PAPER).pdf, no undefined references or citations"; fi
+	@if [ "$(PAPER)" = sorting_draft ]; then $(MAKE) paper PAPER=supplementary; fi
 # the version before the rewrite along the storyline "what the desert selects for"
 paper-previous:
 	$(MAKE) paper PAPER=main_v4_sorting_20261202
@@ -130,3 +136,11 @@ composition:
 clean: clean-paper
 	rm -rf $(RESULTS)/tests $(RESULTS)/overview
 	rm -f $(RESULTS)/composition_by_class.tsv $(RESULTS)/site_resample_intervals.tsv $(RESULTS)/lineage_replication.tsv $(RESULTS)/screen_splits.log $(RESULTS)/loci_figure_occurrences.tsv.gz
+
+.PHONY: supporting-analyses
+supporting-analyses: composition
+	mkdir -p $(RESULTS)/repair $(RESULTS)/mutation
+	$(PYTHON) repair_rebuild.py $(INPUT)/repair_genome_counts.tsv $(RESULTS)/repair
+	$(PYTHON) population_summary.py $(INPUT)/population_gene_power.tsv $(RESULTS)
+	$(PYTHON) mutation_summary.py $(INPUT) $(RESULTS)/mutation
+	$(PYTHON) spectrum_by_compartment.py $(INPUT)/mutation_spectrum.tsv.gz > $(RESULTS)/mutation/six_classes.txt
