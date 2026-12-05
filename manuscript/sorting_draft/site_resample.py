@@ -53,6 +53,11 @@ kms = D.groupby('site').transect_km.mean()
 M = np.array([X[D.index[D.site == s]].mean(0) for s in draw]); kk = np.array([kms[s] for s in draw])
 out['km_all'] = (M * kk[:, None]).sum(0) / np.maximum(M.sum(0), 1e-30); out['km_all_nsite'] = (M > 0).sum(0)
 out.loc[out.km_all_nsite == 0, 'km_all'] = np.nan
+exfile = f'{IN}/excluded_genomes.txt'
+if os.path.exists(exfile):
+    excluded = {x.strip() for x in open(exfile) if x.strip()}
+    for k in ['RS', 'RD', 'DS', 'km']:
+        out.loc[out.mag.isin(excluded), f'{k}_all'] = np.nan
 os.makedirs(f'{W}/in', exist_ok=True); out.to_csv(f'{W}/in/q4_species_pref.tsv', sep='\t', index=False, float_format='%.6g')
 for f in ['og_by_species.tsv.gz', 'genome_traits.tsv', 'taxonomy_r232.tsv']:
     if not os.path.exists(f'{W}/in/{f}'): os.symlink(os.path.abspath(f'{IN}/{f}'), f'{W}/in/{f}')

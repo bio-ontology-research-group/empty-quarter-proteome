@@ -17,7 +17,7 @@ print('all sites (draw 0): ' + '; '.join(f'{k} main {S0[k,"main"].sum()} tree {S
 for a in ['main', 'tree', 'both']: print(f'  any variable, {a}: {np.any([S0[k, a] for k in K], 0).sum()}')
 for name, rngd in [('sites with replacement', range(1, 101)), ('blocks of six sites', range(101, 201))]:
     ds = [d for d in rngd if os.path.exists(f'{OUT}/d{d:03d}/tree.tsv.gz')]
-    if not ds: continue
+    if len(ds) != 100: raise ValueError(f'{name}: expected 100 complete draws, found {len(ds)}')
     cnt = {(k, a): [] for k in K for a in ['main', 'tree', 'both']}; anyc = {a: [] for a in ['main', 'tree', 'both']}
     keep = {(k, a): np.zeros(len(m0)) for k in K for a in ['main', 'tree', 'both']}; sgn = {(k, a): np.zeros(len(m0)) for k in K for a in ['main', 'tree']}
     cors = {k: [] for k in K}

@@ -146,22 +146,14 @@ def main(R, E):
         with opener(p) as f: h = f.readline().rstrip('\n').split('\t')
         miss = [c for c in cols if c not in h]
         print(f'[{"FAIL" if miss else "ok"}] identifier columns of {t}' + (f': missing {miss}' if miss else '')); fail += bool(miss)
-    if os.path.exists(f'{R}/tests/screen.tsv.gz'):                 # output of `make tests`: compare with the shipped table
-        M = pd.read_csv(f'{R}/habitat_tests_by_family.tsv.gz', sep='\t', low_memory=False).set_index('family')
-        S = pd.read_csv(f'{R}/tests/screen.tsv.gz', sep='\t', low_memory=False).set_index('og').reindex(M.index)
-        cols = [(f't_{k}', f't_{k}') for k in K]
-        if os.path.exists(f'{R}/tests/tree.tsv.gz'):
-            Tr = pd.read_csv(f'{R}/tests/tree.tsv.gz', sep='\t', index_col=0).reindex(M.index)
-            for k in K: S[f't_{k}_tree'] = Tr[f't_{k}']; S[f'q_{k}_tree'] = Tr[f'q_{k}']
-            cols += [(f't_{k}_tree', f't_{k}_tree') for k in K]
-        bad = []
-        for a, b in cols:
-            q = 'q_' + a[2:]; x, y = M[a], S[b]; ok = x.notna() & y.notna()
-            if (M[q] < .05).sum() != (S[q] < .05).sum() or (ok.sum() and np.abs(x[ok] - y[ok]).max() > 1e-3 * max(1, np.abs(x[ok]).max())):
-                bad.append(f'{a}: shipped {(M[q] < .05).sum()} significant, rerun {(S[q] < .05).sum()}, largest |t| difference {np.abs(x[ok] - y[ok]).max():.3g}')
-        print(f'[{"FAIL" if bad else "ok"}] rerun of the tests in {R}/tests agrees with habitat_tests_by_family.tsv.gz ({len(cols)} statistics)')
-        for b in bad: print('   ', b)
-        fail += bool(bad)
+    if os.path.exists(f'{R}/tests/screen.tsv.gz') or os.path.exists(f'{R}/tests/tree.tsv.gz'):
+        from verify_tests import verify
+        try:
+            verify(f'{R}/habitat_tests_by_family.tsv.gz', f'{R}/tests/screen.tsv.gz', f'{R}/tests/tree.tsv.gz')
+        except (ValueError, KeyError, FileNotFoundError) as error:
+            print(f'[FAIL] {error}'); fail += 1
+    else:
+        print('[frozen outputs only] no rerun tables; make verify-tests performs the input-to-output comparison')
     v = recompute(R); X = pd.read_csv(E, sep='\t', dtype=str, comment='#')
     nbad = 0
     for _, r in X.iterrows():

@@ -31,7 +31,10 @@ Options
   --shift C                add C to every compartment preference (check of invariance)
   --exclude FILE           genome ids whose preferences are set to missing (they then enter no test)
   --published              start from the published q4_species_pref.tsv of IN (for --exclude and --shift only)
-  --keep-km                keep the published transect position (default for all options except --block)
+  --root-only              estimate transect position from root-adjacent libraries only
+  --balance-visits         give visits equal weight within each site for transect position
+  --drop-trip N            omit campaign N from all preferences
+  --keep-km                explicitly retain the input transect position (diagnostic only)
   --denominators FILE      write, per species and variable, the number of sites and visits behind the preference
 Seeds: thinning rng(500000 + SEED); blocks rng(700000 + 1000 * B + SEED).
 Commands used: see sensitivity/README.txt."""
@@ -43,6 +46,7 @@ ap.add_argument('--batches'); ap.add_argument('--within-batch', action='store_tr
 ap.add_argument('--thin-batch', type=int); ap.add_argument('--block', type=int); ap.add_argument('--seed', type=int, default=0)
 ap.add_argument('--transform', default='log', choices=['log', 'clr', 'clrdet']); ap.add_argument('--refined'); ap.add_argument('--gate', type=float, default=0.1)
 ap.add_argument('--renorm', action='store_true'); ap.add_argument('--shift', type=float, default=0.0); ap.add_argument('--exclude')
+ap.add_argument('--root-only', action='store_true'); ap.add_argument('--balance-visits', action='store_true'); ap.add_argument('--drop-trip', type=int, choices=range(1,6))
 ap.add_argument('--keep-km', action='store_true'); ap.add_argument('--published', action='store_true'); ap.add_argument('--denominators'); ap.add_argument('--pseudocount', type=float, default=1e-6)
 a = ap.parse_args()
 IN, OUT = a.IN, a.OUT; os.makedirs(OUT, exist_ok=True)
@@ -67,6 +71,8 @@ if a.batches:
     D[['ext', 'lib', 'run']] = D[['ext', 'lib', 'run']].fillna('not recorded'); D['batch'] = D.ext + ' | ' + D.lib + ' | run ' + D.run
 if not a.refined: X = X[D.sample_index.values]
 D = D.reset_index(drop=True)
+if a.drop_trip:
+    keep = (D.trip != f'trip{a.drop_trip}').to_numpy(); X = X[keep]; D = D.loc[keep].reset_index(drop=True)
 if a.renorm: X = X / np.maximum(X.sum(1, keepdims=True), 1e-30)
 ps = a.pseudocount; Lg = np.log10(X + ps)
 if a.transform == 'clr': Lg = Lg - Lg.mean(1, keepdims=True)
@@ -132,11 +138,16 @@ for c1, c2 in [('RootAdjacent', 'Surface'), ('RootAdjacent', 'Deep'), ('Deep', '
     out[f'{k}_all'] = p; out[f'{k}_all_n'] = n
     den.append(pd.DataFrame({'mag': mags, 'variable': k, 'sites': n, 'visits': nv, 'sites_with_both_compartments': nsite}))
 Q = pd.read_csv(f'{IN}/q4_species_pref.tsv', sep='\t').set_index('mag').reindex(mags)
-if a.block and not a.keep_km:
-    kms = D.groupby('site').transect_km.mean()
-    M = np.array([X[D.index[D.site == s]].mean(0) for s in draw]); kk = np.array([kms[s] for s in draw])
-    out['km_all'] = (M * kk[:, None]).sum(0) / np.maximum(M.sum(0), 1e-30); out['km_all_nsite'] = (M > 0).sum(0)
-    out.loc[out.km_all_nsite == 0, 'km_all'] = np.nan
+if not (a.keep_km or a.published):
+    from preference_helpers import transect_preference
+    kd = D[D.compartment == 'RootAdjacent'] if a.root_only else D
+    if a.drop_unknown_kit:
+        kd = kd[kd.ext != 'not recorded']
+    # CLR is a signed log ratio. Exponentiate it to obtain positive geographic
+    # weights; retain original detection and never create detections with a pseudocount.
+    weights = X if a.transform == 'log' else np.where(X > 0, 10.0 ** Lg, 0.0)
+    pos, nsites = transect_preference(weights, X > 0, kd, draw, a.balance_visits)
+    out['km_all'] = pos; out['km_all_nsite'] = nsites
 else:
     out['km_all'] = Q['km_all'].values; out['km_all_nsite'] = Q['km_all_nsite'].values
 if a.denominators:                                               # visits at which the species was detected, per site-visit unit
@@ -144,12 +155,13 @@ if a.denominators:                                               # visits at whi
     for s in sites:
         for t, u in units[s].items():
             ix = np.concatenate([g.index.values for g in u.values()]); det_v += (X[ix] > 0).any(0)
-    den.append(pd.DataFrame({'mag': mags, 'variable': 'km', 'sites': Q['km_all_nsite'].values, 'visits': det_v, 'sites_with_both_compartments': np.nan}))
+    den.append(pd.DataFrame({'mag': mags, 'variable': 'km', 'sites': out['km_all_nsite'].values, 'visits': det_v, 'sites_with_both_compartments': np.nan}))
     pd.concat(den).to_csv(a.denominators, sep='\t', index=False)
 if a.published:
     for k in ['RS', 'RD', 'DS']: out[f'{k}_all'] = Q[f'{k}_all'].values + a.shift; out[f'{k}_all_n'] = Q[f'{k}_all_n'].values
-if a.exclude:
-    ex = set(x.strip() for x in open(a.exclude) if x.strip()); m = out.mag.isin(ex)
+exfiles = [x for x in [f'{IN}/excluded_genomes.txt', a.exclude] if x and os.path.exists(x)]
+if exfiles:
+    ex = {x.strip() for f in exfiles for x in open(f) if x.strip()}; m = out.mag.isin(ex)
     for k in ['RS', 'RD', 'DS', 'km']: out.loc[m, f'{k}_all'] = np.nan
     print('preferences set to missing for', int(m.sum()), 'genomes')
 out.to_csv(f'{OUT}/q4_species_pref.tsv', sep='\t', index=False, float_format='%.6g')
