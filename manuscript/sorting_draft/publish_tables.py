@@ -6,10 +6,14 @@ R=Path(sys.argv[1]);O=R/'generated';O.mkdir(exist_ok=True)
 def esc(s): return str(s).replace('_',r'\_').replace('&',r'\&').replace('%',r'\%')
 def write(name,rows): (O/name).write_text('\n'.join('{' + str(r[0]) + '} & ' + ' & '.join(map(str,r[1:]))+r' \\' for r in rows)+'\n')
 J=json.loads((R/'revision_counts.json').read_text());I=pd.read_csv(R/'site_resample_intervals.tsv',sep='\t');print('INTERVALS',I.to_string(index=False))
+species_labels={'RS':'root-adjacent vs surface','RD':'root-adjacent vs subsurface','DS':'subsurface vs surface','km':'position along transect'}
+species_counts={label:int(n) for label,n in re.findall(r'^== (.+): species (\d+),', (R/'tests/screen.log').read_text(), re.M)}
+if set(species_counts) != set(species_labels.values()):
+ raise ValueError('Primary screen log lacks the complete phenotype cohort counts')
 rows=[]
 for k,label in [('RS','Root-adjacent vs surface'),('RD','Root-adjacent vs shallow subsurface'),('DS','Shallow subsurface vs surface'),('km','Position along transect'),('any','At least one variable')]:
  z=I[(I.resampling=='sites')&(I.variable==k)&(I.rule=='both')].iloc[0]
- species={'RS':2494,'RD':2858,'DS':2107,'km':3581}.get(k)
+ species=species_counts[species_labels[k]] if k in species_labels else None
  vals=[label,f'{species:,}' if species else '',f"{J['tested'][k]:,}",f"{J['screen'][k]:,}",f"{J['tree'][k]:,}",f"{J['two']['families' if k=='any' else k]:,} ({int(z.lo_2_5):,}--{int(z.hi_97_5):,})",J['three']['families' if k=='any' else k],J['stable']['families' if k=='any' else k]]
  rows.append(vals)
 write('primary_rows.tex',rows)
