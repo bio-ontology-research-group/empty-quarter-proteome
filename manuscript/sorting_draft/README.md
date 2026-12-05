@@ -123,8 +123,10 @@ The immutable full-catalogue simulation and R-implementation benchmarks are expl
 the contaminant-excluded soil cohort. Archived manuscript versions and atlas tables are historical material.
 
 A clean-output rebuild on Shaheen reproduced the exact screen/tree significance identities and numerical
-statistics for every one of the 125,798 families. Seven regression tests cover missing identifiers, changed
-missingness, changed significance with unchanged counts, repeated-site sampling and geographical weighting.
+statistics for every one of the 125,798 families. Ten regression tests cover missing identifiers, changed
+missingness, changed significance with unchanged counts, repeated-site sampling, geographical weighting,
+taxonomic fallback, contaminant identity and domain-label preservation. The complete analysis build also
+checks the unclassified-family membership and the semantics of the generated sensitivity and shortlist tables.
 The main and standalone supplementary PDFs are built in an isolated output directory to avoid stale BibTeX
 files; the standalone supplement imports references to the main paper from its auxiliary file.
 
