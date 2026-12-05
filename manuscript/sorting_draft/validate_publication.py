@@ -2,6 +2,7 @@
 """Fail if manuscript scalar claims or generated publication tables have drifted."""
 import hashlib,json,re,sys
 from pathlib import Path
+from publication_helpers import format_claim
 R=Path(sys.argv[1]);M=Path(__file__).resolve().parent.parent
 values=json.loads((R/'generated/manuscript_numbers.json').read_text())
 used=set()
@@ -12,7 +13,7 @@ missing=used-set(values)
 if missing:raise ValueError('Unresolved numerical claims: '+str(sorted(missing)))
 defs=dict(re.findall(r'\\csname Result@([^\\]+)\\endcsname\{([^}]+)\}',(R/'generated/manuscript_numbers.tex').read_text()))
 for key in used:
- v=values[key];expected=f'{v:,}' if isinstance(v,int) else str(v)
+ v=values[key];expected=format_claim(key,v)
  if defs.get(key)!=expected:raise ValueError('Stale typeset value for '+key)
 for line in Path('expected_publication_tables.sha256').read_text().splitlines():
  sha,filename=line.split(None,1);p=R/'generated'/filename.strip()

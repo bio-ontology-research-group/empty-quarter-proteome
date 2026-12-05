@@ -23,11 +23,13 @@ for (n,lam),g in B.groupby(['nplant','lam'],sort=True):
  rows.append((n,lam,row))
 write('benchmark',[r for _,_,r in sorted(rows,key=lambda x:(x[0],-x[1]))])
 A=read('generated/sensitivity_counts.tsv');rows=[]
-settings=[('renorm','Renormalised abundances'),('clr','Centred log-ratios'),('clrdet','Centred log-ratios, paired detections'),('refined',r'Mapping at a minimum identity of 95\%'),('root_only','Root-adjacent libraries'),('visit_balanced','Visits weighted equally within sites'),('root_visit_balanced','Root-adjacent libraries, visits weighted equally'),('campaign','One campaign omitted'),('within_batch','Matched batch for compartments; largest batch for transect'),('known_batch','Batch restriction with recorded extraction kit'),('pass','Passing the chimerism screen'),('pass90',r'Passing and at least 90\% complete')]
+settings=[('renorm','Renormalised abundances'),('clr','Centred log-ratios'),('clrdet','Centred log-ratios (detected-species reference)'),('refined',r'Mapping at a minimum identity of 95\%'),('root_only','Root-adjacent libraries'),('visit_balanced','Visits weighted equally within sites'),('root_visit_balanced','Root-adjacent libraries, visits weighted equally'),('campaign','One campaign omitted'),('within_batch','Matched batch for compartments; largest batch for transect'),('known_batch','Batch restriction with recorded extraction kit'),('pass','Passing the chimerism screen'),('pass90',r'Passing and at least 90\% complete')]
 for key,label in settings:
  row=[label]
  for group in ['compartment','transect']:
-  if key=='campaign':
+  if group=='compartment' and key in ('root_only','visit_balanced','root_visit_balanced'):
+   row += ['--']
+  elif key=='campaign':
    x=A[(A.setting.str.startswith('leave_campaign_'))&(A.group==group)]
    def ran(c):return f'{x[c].min()}--{x[c].max()}'
    row += [ran('markers')+' ('+ran('stable')+')']
@@ -72,7 +74,7 @@ C=read('missed_homologue_calibration.tsv');V={'bacteria':read('missed_homologue_
 for b in range(1,11):
  row=[b]
  for s,t in cols:
-  r=C[(C['set']==s)&(C.T2==t)&(C['bin']==b)].iloc[0];row += [f'{100*r.predicted:.2f}' if s=='bacteria' and t==150 and b==6 else f'{100*r.predicted:.1f}',f'{100*r.observed:.1f}']
+  r=C[(C['set']==s)&(C.T2==t)&(C['bin']==b)].iloc[0];row += [f'{100*r.predicted:.1f}',f'{100*r.observed:.1f}']
  rows.append(row)
 rows.append(['All genes']+[f'{100*V[s].set_index("T2").loc[t,c]:.1f}' for s,t in cols for c in ['predicted_share','observed_share']])
 rows.append(['AUC']+[r'\multicolumn{2}{c}{'+f'{V[s].set_index("T2").loc[t,"auc"]:.2f}'+'}' for s,t in cols])
@@ -83,6 +85,5 @@ rows.append(['ECE']+[r'\multicolumn{2}{c}{'+f'{100*v:.1f}'+'}' for v in ece]);wr
 # The public locus tags identify each example without internal assembly aliases.
 s='\n'.join((R/'loci_examples_table.tex').read_text().splitlines()[3:])+'\n';s=re.sub(r'; genome .*?\}\}',r'}}',s)
 s=s.replace('Family without known domain','Alcohol-dehydrogenase neighbour')
-s=s.replace(r'\multicolumn{5}{l}',r'\multicolumn{5}{p{15.6cm}}')
 (O/'loci_rows.tex').write_text(s)
 print('Generated all supplementary table bodies')

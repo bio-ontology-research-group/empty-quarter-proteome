@@ -61,4 +61,11 @@ class AlleleIdentityTests(unittest.TestCase):
         self.assertEqual(int(kept.n_pos.sum()),100)
         with self.assertRaises(ValueError):soil_comparisons(T,M.iloc[:1],{'contaminant'})
 
+class PublicationTests(unittest.TestCase):
+    def test_domain_architectures_keep_all_names(self):
+        from publication_helpers import domain_names
+        self.assertEqual(domain_names('TIGR03647 TIGR03647, DUF4212 PF13937'), 'TIGR03647, DUF4212')
+        self.assertEqual(domain_names('AAA PF00004, AAA_2 PF07724, TIGR00100 TIGR00100'), 'AAA, AAA_2, TIGR00100')
+        self.assertEqual(domain_names('none (E<=1e-3)'), 'none (E<=1e-3)')
+
 if __name__=='__main__': unittest.main()

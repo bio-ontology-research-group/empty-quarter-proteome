@@ -54,6 +54,17 @@ mono=pd.read_csv(REPRO/'exported_repertoire_20261111/structures/results/per_fami
 mono=mono[mono.in_981.astype(bool)]
 n['structure_total']=len(mono)
 n['structure_modelled']=int(mono.modelled.sum())
+unmodelled=mono.loc[~mono.modelled, 'not_modelled_reason']
+if not unmodelled.eq('no_usable_representative_T5_partial_ORF').all():
+ raise ValueError('Unmodelled structure families have an unexpected exclusion reason')
+n['structure_partial_orf']=len(unmodelled)
+# Count retained primary markers directly from per-marker sensitivity membership.
+a=pd.read_csv(R/'sensitivity/revision_membership.tsv.gz',sep='\t')
+a=a[a.setting=='within_batch']
+for group,ks in [('compartment',['RS','RD','DS']),('transect',['km'])]:
+ x=a[a.variable.isin(ks) & a.returned_two]
+ n['matched_batch_'+group]=int(x.family.nunique())
+ n['matched_batch_'+group+'_stable']=int(x.loc[x.stable,'family'].nunique())
 n['structure_short']=int((mono.modelled & (mono.n_res<100)).sum())
 n['structure_below_confidence']=int((mono.modelled & (mono.n_res>=100) & (mono.mean_plddt<.70)).sum())
 n['structure_confident']=int(mono.qualified.sum())

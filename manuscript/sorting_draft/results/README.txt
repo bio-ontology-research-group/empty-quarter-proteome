@@ -45,7 +45,7 @@ rp_sim_summary.tsv, rp_sim_by_simulation.tsv.gz
                                   families returned, planted among them (purity) and planted recovered, per rule: screen, tree,
                                   both (the two-test rule), rp and rpash alone, and each intersected with the screen (_screen)
                                   or with both tests (_both); nplant 0 = no planted families
-habitat_marker_candidates.tsv.gz  the 1,307 two-test candidates, one row per family and habitat variable: direction, screen,
+habitat_marker_candidates.tsv.gz  the 1,313 two-test candidates, one row per family and habitat variable: direction, screen,
                                   within-genus and tree statistics, q values, support over resampled sites and site blocks,
                                   carriers (species, genera, families, phyla, main phylum), annotation, robust permutration t and q
 neighbour_heldout_summary.tsv, neighbour_heldout_splits.tsv, neighbour_heldout_precision_by_category.tsv, neighbour_heldout.log

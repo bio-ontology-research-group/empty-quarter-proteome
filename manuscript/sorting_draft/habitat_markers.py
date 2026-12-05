@@ -3,8 +3,8 @@
 Usage: habitat_markers.py <dir with og_by_species.tsv.gz, q4_species_pref.tsv, genome_traits.tsv, taxonomy_r232.tsv> <out prefix>
        [--stratum family|genus] [--cov completeness[,size,contamination]] [--cov-both] [--min-compl X]
        [--exclude file with genome ids] [--perm N] [--splits N] [--seed N]
-Command used in the paper (screen of Table 1; 3,919 / 4,816 / 2,423 / 2,642 families, 10,489 for at least one variable):
-    python3 habitat_markers.py <input dir> <out> --cov completeness,contamination,size --cov-both --perm 3 --splits 0
+Command used in the paper (screen counts are generated in results/generated/primary_rows.tex):
+    python3 habitat_markers.py <input dir> <out> --cov completeness,contamination,size --cov-both --perm 100 --splits 30
 i.e. completeness, contamination and log estimated genome size as covariates, removed from both the habitat variable
 and family presence (--cov-both). The defaults (--cov completeness, without --cov-both) do NOT reproduce the paper.
 The GTDB R232 classification (taxonomy_r232.tsv in the input directory) defines the strata and is required.

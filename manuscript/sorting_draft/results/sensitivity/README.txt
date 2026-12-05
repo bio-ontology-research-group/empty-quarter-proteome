@@ -1,9 +1,9 @@
-Sensitivity analyses of the habitat markers (rerun on the pruned trees, 3 December 2026)
+Sensitivity analyses of the habitat markers (soil cohort on the pruned trees)
 
 Published sets (from ../habitat_tests_by_family.tsv.gz and ../rp_real.tsv.gz): two-test markers (screen and tree test,
-q < 0.05, same variable and sign; 1,307 families, 1,465 family-variable rows), three-test markers (in addition the robust
-permutration test with the same sign; 871 families: RS 200, RD 318, DS 83, km 381), stable three-test markers (three-test
-and site_support >= 0.9; 155 families). "Returned again" always means: same habitat variable and same sign as published.
+q < 0.05, same variable and sign; 1,313 families, 1,468 family-variable rows), three-test markers (in addition the robust
+permutration test with the same sign; 875 families: RS 207, RD 317, DS 81, km 381), stable three-test markers (three-test
+and site_support >= 0.9; 154 families). "Returned again" always means: same habitat variable and same sign as published.
 RS root-adjacent vs surface, RD root-adjacent vs subsurface, DS subsurface vs surface, km transect position.
 
 Scripts (in ..): sens_prefs.py (preferences under each variant), sens_tree_markers_cov.py (tree test with extra covariate

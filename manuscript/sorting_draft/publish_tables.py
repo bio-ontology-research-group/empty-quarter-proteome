@@ -2,12 +2,13 @@
 import sys,json,re
 from pathlib import Path
 import pandas as pd,numpy as np
+from publication_helpers import domain_names
 R=Path(sys.argv[1]);O=R/'generated';O.mkdir(exist_ok=True)
 def esc(s): return str(s).replace('_',r'\_').replace('&',r'\&').replace('%',r'\%')
 def math_numbers(value):
  return re.sub(r'(?<![A-Za-z0-9])-(?=\d)', r'\\ensuremath{-}', str(value))
 def domain_label(value):
- return esc(re.sub(r' (?:PF|TIGR)\d+.*','',str(value))).replace('none (E<=1e-3)',r'unassigned ($E \le 10^{-3}$)')
+ return esc(domain_names(value)).replace('none (E<=1e-3)',r'unassigned ($E \le 10^{-3}$)')
 def write(name,rows): (O/name).write_text('\n'.join('{' + str(r[0]) + '} & ' + ' & '.join(map(str,r[1:]))+r' \\' for r in rows)+'\n')
 J=json.loads((R/'revision_counts.json').read_text());I=pd.read_csv(R/'site_resample_intervals.tsv',sep='\t');print('INTERVALS',I.to_string(index=False))
 species_labels={'RS':'root-adjacent vs surface','RD':'root-adjacent vs subsurface','DS':'subsurface vs surface','km':'position along transect'}
@@ -30,7 +31,7 @@ U=S[S['class']=='match, no function'];print('SHORTLIST',len(U),U.family.nunique(
 D=L.set_index('family');rows=[]
 for _,r in U.iterrows():
  lit=D.loc[r.family];cat=str(lit.lit_class)
- rows.append([{'RS':'R/S','RD':'R/D','DS':'D/S','km':'Transect'}[r.variable]+' ('+({'RS':{'+' :'R','-':'S'},'RD':{'+':'R','-':'D'},'DS':{'+':'D','-':'S'},'km':{'+':'east','-':'west'}}[r.variable][r.direction])+')',*[math_numbers(f'{r[k]:.1f}') for k in ['screen_t','tree_t','rp_t']],f'{100*r.site_support:.0f}'+r'\%',f'{r.species} ({r.phyla})',domain_label(lit.pfam_tigrfam_2026)+' ('+cat+')'])
+ rows.append([{'RS':'R/S','RD':'R/D','DS':'D/S','km':'Transect'}[r.variable]+' ('+({'RS':{'+' :'R','-':'S'},'RD':{'+':'R','-':'D'},'DS':{'+':'D','-':'S'},'km':{'+':'east','-':'west'}}[r.variable][r.direction])+')',*[math_numbers(f'{r[k]:.1f}') for k in ['screen_t','tree_t','rp_t']],f'{100*r.site_support:.0f}'+r'\%',f'{r.species:,} ({r.phyla})',domain_label(lit.pfam_tigrfam_2026)+' ('+cat+')'])
 write('shortlist_rows.tex',rows)
 E=pd.read_csv(R/'effects/function_effects.tsv',sep='\t');rows=[]
 for _,r in E.iterrows():

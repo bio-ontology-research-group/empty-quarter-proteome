@@ -86,7 +86,7 @@ def recompute(R):
         v[f'neighbour_{nm}_or_marker_unassigned'] = len(U | H); v[f'neighbour_{nm}_and_marker_unassigned'] = len(U & H)
         H3 = set(f3.index[f3.c == 'match, no function']); v[f'neighbour_{nm}_or_habitat_marker_unassigned'] = len(U | H3)
     T = pd.read_csv(f'{R}/missed_homologue_thermoplasmatota_model_unexplained_genes.tsv', sep='\t')
-    S = T[(T.length >= 600) & (T.eb_pNpS <= T.genome_mean_pNpS) & (T.prob_detection_failure < .2)]
+    S = T[(T.length >= 600) & (T.eb_pNpS <= T.genome_mean_pNpS) & (T.prob_detection_failure < .1)]
     v['thermo_selected_genes'] = len(S); v['thermo_selected_exported'] = int(S.exported.sum())
     L = pd.read_csv(f'{R}/loci_consensus.tsv', sep='\t')
     for _, r in L[L.position != 0].iterrows():

@@ -4,6 +4,7 @@ import sys,json,re
 from pathlib import Path
 import pandas as pd
 import checks
+from publication_helpers import format_claim
 R=Path(sys.argv[1]); values=checks.recompute(str(R))
 values.update(json.loads((R/'second_pass/numbers.json').read_text()))
 values.update(json.loads((R/'allele_numbers.json').read_text()))
@@ -19,12 +20,9 @@ for label,f in [('duf4212','V57PRr2__single_SemiBin_158_sub::V57PRr2_527776_33')
   values['adh_west']=round(-r.median_difference);values['adh_west_low']=round(-r.ci_high);values['adh_west_high']=round(-r.ci_low)
 # Companion evidence is frozen from the cited manuscripts; its source and commit are recorded beside it.
 values.update(json.loads((R/'second_pass/companion_numbers.json').read_text())['values'])
-def fmt(value):
- if isinstance(value,int):return f'{value:,}'
- return str(value)
 lines=[r'\newcommand{\Result}[1]{\ifcsname Result@#1\endcsname\csname Result@#1\endcsname\else\errmessage{Unknown numerical claim: #1}\fi}']
 for key,value in sorted(values.items()):
- lines.append(r'\expandafter\def\csname Result@'+key+r'\endcsname{'+fmt(value)+'}')
+ lines.append(r'\expandafter\def\csname Result@'+key+r'\endcsname{'+format_claim(key,value)+'}')
 # Short aliases used at the review's changed passages.
 for name,key in {'TransectBatchLibraries':'transect_batch_libraries','TransectBatchSites':'transect_batch_sites','ViromeDefenceSlope':'virome_defence_slope','ViromeDefenceLow':'virome_defence_low','ViromeDefenceHigh':'virome_defence_high','PhotolyaseDifference':'photolyase_difference'}.items():
  lines.append('\\newcommand{\\'+name+'}{\\Result{'+key+'}}')
