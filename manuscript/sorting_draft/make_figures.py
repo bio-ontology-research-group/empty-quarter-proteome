@@ -11,11 +11,11 @@ Inputs
                                  (hydrophilic_by_genome.py)
   RESULTS/neighbour_calls_by_family.tsv.gz  functional category called from gene neighbours (panels a, b)
 Panel c of fig_sorting_unknown (share of hydrophilic, glycine-rich proteins by annotation class: 0.21, 1.36, 3.38%)
-uses the values printed by q1b_q3b.py (hypothesis-tests-20261112/TEST-RESULTS-EXPLORE6-20261119.txt); the
-per-protein table behind them is not part of this folder.
+uses composition_by_class.tsv, rebuilt from the family composition and annotation inputs.
 Neighbour rules: permissive f >= 1 and share >= 0.7; strict f >= 2 and share >= 0.9 (as in the Methods).
 Command: python3 make_figures.py INPUT results ../figures/sorting
 Usage: make_figures.py INPUT RESULTS OUTDIR"""
+from pathlib import Path
 import sys, json, numpy as np, pandas as pd, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 if len(sys.argv) != 4: sys.exit(__doc__)
@@ -29,8 +29,10 @@ def grid(ax, axis='y'): ax.grid(axis=axis, color=GRID, lw=0.6); ax.set_axisbelow
 
 # ---------- Figure 2: species sort
 P = pd.read_csv(f'{D}/q4_species_pref.tsv', sep='\t'); bc = json.load(open(f'{D}/bc_by_pairtype.json'))
+excluded=set(Path(D,'excluded_genomes.txt').read_text().split())
+P=P[~P.mag.isin(excluded)]
 fig, ax = plt.subplots(2, 2, figsize=(7.0, 6.4)); ax = ax.ravel()
-for a, k, t, l in zip(ax, ['RS', 'RD', 'DS'], ['Root-adjacent vs surface', 'Root-adjacent vs subsurface', 'Subsurface vs surface'], 'abc'):
+for a, k, t, l in zip(ax, ['RS', 'RD', 'DS'], ['Root-adjacent vs surface', 'Root-adjacent vs shallow subsurface', 'Shallow subsurface vs surface'], 'abc'):
     ok = (P[f'{k}_A_n'] >= 5) & (P[f'{k}_B_n'] >= 5); x, y = P.loc[ok, f'{k}_A'], P.loc[ok, f'{k}_B']
     a.hexbin(x, y, gridsize=38, extent=(-4, 4, -4, 4), cmap='Blues', mincnt=1, bins='log', linewidths=0)
     a.axhline(0, color=MUTED, lw=0.4); a.axvline(0, color=MUTED, lw=0.4); a.set_xlim(-4, 4); a.set_ylim(-4, 4); a.set_aspect('equal')
@@ -60,10 +62,10 @@ a.bar(x - w / 2, [c[0] for c in calls], w, color=ORANGE, label='Database match, 
 for i, (u, v, _) in enumerate(calls): a.text(i - w / 2, u * 1.15, f'{u:,}', ha='center', fontsize=6.5); a.text(i + w / 2, v * 1.15, f'{v:,}', ha='center', fontsize=6.5)
 a.set_yscale('log'); a.set_ylim(10, 200000); a.set_xticks(x); a.set_xticklabels([f'Permissive rule\n({calls[0][2]}% correct)', f'Strict rule\n({calls[1][2]}% correct)'], fontsize=6.5); a.set_ylabel('Families with a category call'); a.legend(frameon=False, fontsize=6.3, loc='upper right'); grid(a); lab(a, 'b')
 print('neighbour calls (unassigned, dark, accuracy %):', calls)
-a = ax[2]; v = [0.21, 1.36, 3.38]; a.bar(range(3), v, 0.6, color=[BLUE, ORANGE, AQUA])
+a = ax[2]; v = pd.read_csv(f'{RES}/composition_by_class.tsv',sep='\t').set_index('class').loc[['known function','match, no function','no database match'],'share_pct'].to_numpy(); a.bar(range(3), v, 0.6, color=[BLUE, ORANGE, AQUA])
 for i in range(3): a.text(i, v[i] + 0.08, f'{v[i]:.2f}%', ha='center', fontsize=6.5)
 a.set_xticks(range(3)); a.set_xticklabels(['Known\nfunction', 'Match, no\nfunction', 'No\nmatch'], fontsize=6.5); a.set_ylabel('Hydrophilic, glycine-rich\nproteins (%)'); a.set_ylim(0, 4); grid(a); lab(a, 'c')
-H = pd.read_csv(f'{D}/hydro_by_genome.tsv', sep='\t'); H['n'] = H.n_lt100 + H.n_100_199 + H.n_ge200; H = H[H.n >= 500]; H['share'] = 100 * (H.h_lt100 + H.h_100_199 + H.h_ge200) / H.n
+H = pd.read_csv(f'{D}/hydro_by_genome.tsv', sep='\t'); H = H[~H.genome.isin(excluded)].copy(); H['n'] = H.n_lt100 + H.n_100_199 + H.n_ge200; H = H[H.n >= 500]; H['share'] = 100 * (H.h_lt100 + H.h_100_199 + H.h_ge200) / H.n
 a = ax[3]; sets = ['eq_soil', 'spire_hot_desert_soil', 'spire_cold_soil_polar', 'spire_other_soil']
 a.boxplot([H.loc[H.set == k, 'share'] for k in sets], widths=0.55, patch_artist=True, showfliers=False, medianprops={'color': INK, 'lw': 1.2},
           boxprops={'facecolor': '#9ec5f4', 'edgecolor': BLUE, 'lw': 0.7}, whiskerprops={'color': BLUE, 'lw': 0.7}, capprops={'color': BLUE, 'lw': 0.7})

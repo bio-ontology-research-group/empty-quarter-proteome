@@ -73,9 +73,13 @@ if not a.refined: X = X[D.sample_index.values]
 D = D.reset_index(drop=True)
 if a.drop_trip:
     keep = (D.trip != f'trip{a.drop_trip}').to_numpy(); X = X[keep]; D = D.loc[keep].reset_index(drop=True)
-if a.renorm: X = X / np.maximum(X.sum(1, keepdims=True), 1e-30)
+exfiles = [x for x in [f'{IN}/excluded_genomes.txt', a.exclude] if x and os.path.exists(x)]
+excluded = {x.strip() for f in exfiles for x in open(f) if x.strip()}
+soil_columns = ~np.isin(mags, list(excluded))
+X[:, ~soil_columns] = 0
+if a.renorm or a.refined: X = X / np.maximum(X.sum(1, keepdims=True), 1e-30)
 ps = a.pseudocount; Lg = np.log10(X + ps)
-if a.transform == 'clr': Lg = Lg - Lg.mean(1, keepdims=True)
+if a.transform == 'clr': Lg = Lg - Lg[:, soil_columns].mean(1, keepdims=True)
 elif a.transform == 'clrdet':
     det = X > 0; ref = (np.where(det, Lg, 0).sum(1) / np.maximum(det.sum(1), 1))[:, None]; Lg = Lg - ref
 sites = np.array(sorted(D.site.unique()))
@@ -143,6 +147,11 @@ if not (a.keep_km or a.published):
     kd = D[D.compartment == 'RootAdjacent'] if a.root_only else D
     if a.drop_unknown_kit:
         kd = kd[kd.ext != 'not recorded']
+    if a.within_batch:
+        counts=kd.groupby('batch').size()
+        chosen=sorted(counts.index, key=lambda x: (-counts[x], x))[0]
+        kd=kd[kd.batch==chosen]
+        print('transect batch',chosen,'libraries',len(kd),'sites',kd.site.nunique(),flush=True)
     # CLR is a signed log ratio. Exponentiate it to obtain positive geographic
     # weights; retain original detection and never create detections with a pseudocount.
     weights = X if a.transform == 'log' else np.where(X > 0, 10.0 ** Lg, 0.0)

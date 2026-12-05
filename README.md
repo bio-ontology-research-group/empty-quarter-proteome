@@ -50,13 +50,13 @@ The visit-matched Thermoplasmatota analysis and historical atlas figures are in
 
 - ENA umbrella study: `PRJEB107792` (children `PRJEB106069`, `PRJEB111735`, `PRJEB125153`; see `notes/ENA_DEPOSIT.md`)
 - ENA 16S rRNA V3--V4 amplicon BioProject: `PRJEB106069` (`1,186` deduplicated analytical profiles)
-- ENA shotgun metagenome and MAG BioProject: `PRJEB125153` (`ERP204894`; `554` runs across `551` samples; `5,437` MAGs `ERZ29258846`--`ERZ29264282` plus boundary representative `48Dr2__self_SemiBin_25` at `10.0%` contamination under `ERZ29258845`; public release scheduled for `25 November 2026`)
-- Released Knowledge Graph v3.0.1 Zenodo archive: `10.5281/zenodo.23134168`
-- Bulk MAG/genome Zenodo archive: pending (`[PENDING:BULK-MAG-ZENODO-DOI]`)
+- ENA shotgun metagenome and MAG BioProject: `PRJEB125153` (`ERP204894`; `554` runs across `551` samples; `5,437` MAGs `ERZ29258846`--`ERZ29264282` plus boundary representative `48Dr2__self_SemiBin_25` at `10.0%` contamination under `ERZ29258845`; reads public from `3 December 2026`)
+- Released Knowledge Graph v3.1.0 Zenodo archive: `10.5281/zenodo.24823583`
+- Bulk MAG/genome Zenodo archive: reserved DOI `10.5281/zenodo.24824084`; public resolution returned HTTP 404 on 5 December 2026, so author publication/verification is pending
 - Bulk protein/structure archive (`51,929,855` assembly proteins, `28,159,496` clusters, `106,042` dark-family sequences/alignments/models): pending (`[PENDING:PROTEIN-STRUCTURE-BULK-RELEASE]`)
 
-## Integrated evidence, 10 November 2026
+## Current scientific scope
 
-The manuscript incorporates the full microTrait profiles, metabolic-model sensitivity and masking controls, archaeal virus–host candidates, and conserved surface-associated gene pairs. The strongest family-level evidence identifies conserved modules and fold-level hypotheses; no new biochemical function is established. Independent soil proteogenomic data lack adequate coverage to validate the two focal leads. Harmonised external export comparisons remain pending.
+The active manuscript tests protein-family associations with paired soil-compartment preferences and geographical distributions. Three phylogenetic tests, site and spatial-block resampling, growth and genome-quality controls, conserved gene context, and published mutant phenotypes support the interpretation. The Thermoplasmatota section characterises a lineage-specific exported repertoire. The function-atlas tables are retained as historical, unused outputs; they are not validation evidence for the active manuscript. Earlier metabolic models, virus-host claims and preliminary protein screens are archived analyses outside this paper's current claims.
 
-Reproduce the new evidence with `reproducibility/mechanism_20261109/run_tests.sh`, `reproducibility/expression_20261110/verify_expression_20261110.py`, and the commands in `reproducibility/integration_20261110/surface_figure/README.md`. Full microTrait matrices, provenance and the ecology sensitivity are maintained in the companion data foundation package. Bulk inputs remain on institutional storage.
+The reproducible entry point is `manuscript/sorting_draft/Makefile`. The active main manuscript includes its supplement, and `manuscript/supplementary.tex` builds the same supplemental material separately. Assembly, gene prediction, mapping and database-search products remain linked to the data-paper inputs and institutional archives. Public release actions require the author's approval.

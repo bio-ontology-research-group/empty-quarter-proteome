@@ -9,27 +9,44 @@ checksum; `results/README.txt` describes every result table.
 ## How to rebuild
 
 ```
-conda env create -f environment.yml && conda activate eq-sorting-draft
-make checks                      # recompute the quoted numbers from results/ and check every table (seconds)
-make figures                     # Figs 1, 3 and 4 from results/ (seconds)
-make figures FIG_INPUT=<dir> REPRO_ROOT=<public package>/reproducibility   # also Figs 2 and 5 and the supplementary figures
-make tests INPUT=<dir>           # screen and tree test from the six input files (about 15 minutes, one core)
-make summaries INPUT=<dir>       # summary tables of Fig. 1 and Fig. 3
-make paper                       # typeset ../sorting_draft.tex into paper-build/; fails on undefined references
-make paper-previous              # the same for ../main_v4_sorting_20261202.tex, the version before the storyline rewrite
-make cluster                     # print the Slurm commands of the cluster-scale steps
+conda env create -f environment.yml
+conda activate eq-sorting-draft
+make                         # quick tests, screen/tree, summaries, figures, strict checks and PDF
+make clean && make           # exercise the complete downstream rebuild from committed inputs
+make checks                  # inspect frozen result tables and every registered manuscript number
+make verify-tests            # require regenerated screen/tree tables to match the reported results
+make paper                   # main paper with supplement, and standalone supplement
+make composition             # per-study and per-lineage composition bootstraps
+make cluster                 # print upstream Slurm commands
 ```
 
-`INPUT` is a folder holding the six inputs of the habitat tests (`og_by_species.tsv.gz`, `q4_species_pref.tsv`,
-`genome_traits.tsv`, `taxonomy_r232.tsv`, `bac120.tree`, `ar53.tree`; 48 MB together). `make tests` writes the
-screen and the tree test to `results/tests/`; `make checks` then compares them with `habitat_tests_by_family.tsv.gz`.
+Run analyses under a Slurm allocation on a compute cluster. The demonstrated revision used Shaheen III,
+account k10018, partition workq, with the mapping environment under `/project/k10018/sw` mounted by
+`/project/k10018/sw/sqsh/with-sqsh`. The environment versions are recorded in the run receipts. Figure and TeX
+builds use the dependencies in `environment.yml`; latexmk and a complete TeX installation are also required.
+Set `TMPDIR` to a writable project-local work directory.
+
+The default build starts from the committed habitat-test inputs and retained upstream result tables. It
+regenerates screen and tree statistics, overview and composition summaries, figures and PDFs, then compares
+family identifiers, missing values, statistics and significance calls against the reported primary tables.
+A clean build deliberately retains expensive upstream products: robust-permutation, bootstrap, simulations,
+read profiles, sequence searches and gene-context extraction. Their scripts and exact input requirements are
+listed below. `make clean` removes only downstream products with complete recipes and leaves scientific
+source data intact. Missing inputs or incomplete resampling draws fail the build.
+
+The abundance matrix, sample design, laboratory batches and genome exclusion list are supplied for preference
+and resampling analyses. `excluded_genomes.txt` removes the laboratory-contaminant genome from soil association
+phenotypes and comparative composition analyses; the full catalogue remains the reference for resource counts.
+`revision_sensitivity.py` recomputes transect preferences under abundance transformations, root-only samples,
+balanced visits and campaign omissions. Stringent mapping additionally requires the data-paper coverage
+profiles. Published genome sequences and the gene-level release crosswalk supply the upstream locus extraction.
 
 ## Results and figures, the scripts that make them and their inputs
 
 | Result or figure | Script | Inputs | Command |
 |---|---|---|---|
-| Screen within taxonomic families (Table 1, `t_*`, `q_*` of habitat_tests_by_family) | habitat_markers.py | six inputs | `python3 habitat_markers.py INPUT out --cov completeness,contamination,size --cov-both --perm 3 --splits 0` |
-| Replication across halves of the lineages (Fig. 3c; lineage_replication.tsv) | habitat_markers.py, marker_summaries.py | six inputs | `--perm 1 --splits 30` instead of `--perm 3 --splits 0`, then `make summaries` |
+| Screen within taxonomic families (Table 1, `t_*`, `q_*` of habitat_tests_by_family) | habitat_markers.py | six inputs | `python3 habitat_markers.py INPUT out --cov completeness,contamination,size --cov-both --perm 100 --splits 30` |
+| Replication across halves of the lineages (Fig. 3c; lineage_replication.tsv) | habitat_markers.py, marker_summaries.py | six inputs | `--perm 1 --splits 30` instead of `--perm 100 --splits 30`, then `make summaries` |
 | Test on the phylogenetic tree (`*_tree`) | tree_markers.py | six inputs, screen output | `python3 tree_markers.py INPUT INPUT/bac120.tree INPUT/ar53.tree out.tsv.gz tree` |
 | Input trees with every genome in the tree of its own domain (inputs/bac120.tree, inputs/ar53.tree) | prune_duplicate_tips.py | the two FastTree trees, taxonomy | `python3 prune_duplicate_tips.py bac120.tree ar53.tree INPUT/taxonomy_r232.tsv out` |
 | Robust permutation test (rp_real.tsv.gz) | robust_permutration.py | six inputs | cluster; `make permutation` prints it |
@@ -66,7 +83,7 @@ screen and the tree test to `results/tests/`; `make checks` then compares them w
 | Comparison of the permutation test with the released R code (rp_validation/, robust_permutration_validation.txt) | rp_validation/ | six inputs, repermulize commit e97d179 | rp_validation/README.txt |
 | Stable markers, literature status of the 40 unassigned ones, hydrogenase groups, plant-associated domains (shortlist/; Supplementary Table S2) | shortlist_*.py | candidate tables, og_by_species, og_annot, og_neighbours, master gene tables | results/shortlist/README.txt |
 | Carriers and functions of the habitat markers (Table 2; marker_biology/) | marker_biology.py, marker_function_groups.py | habitat_marker_candidates, og_by_species, taxonomy | `python3 marker_biology.py results/habitat_marker_candidates.tsv.gz inputs/og_by_species.tsv.gz inputs/taxonomy_r232.tsv results/marker_biology` (about a minute, 2 GB); `python3 marker_function_groups.py results/habitat_marker_candidates.tsv.gz results/marker_biology/marker_function_groups.tsv` |
-| Comparison with the GSPA function atlas v1: mapping of families to atlas families, agreement of neighbour categories with atlas statements, shortlist, Thermoplasmatota families (gspa/) | gspa_prepare_queries.py, gspa_best_hits.py, gspa_member_route.py, gspa_resolve.py, gspa_analyse.py, gspa_map.sbatch, gspa_analyse.sbatch | family representatives, atlas on the cluster, candidate and neighbour tables | cluster; `make atlas`, results/gspa/README.txt |
+| Historical unused comparison with the GSPA function atlas v1: mapping of families to atlas families, agreement of neighbour categories with atlas statements, shortlist, Thermoplasmatota families (gspa/) | gspa_prepare_queries.py, gspa_best_hits.py, gspa_member_route.py, gspa_resolve.py, gspa_analyse.py, gspa_map.sbatch, gspa_analyse.sbatch | family representatives, atlas on the cluster, candidate and neighbour tables | cluster; `make atlas`, results/gspa/README.txt |
 | Constraint of exported and internal Thermoplasmatota proteins, frequency spectrum, external cohorts, final selection of constrained sequence-dark genes (thermo_constraint/) | thermo_constraint/ | inStrain profiles (cluster), external export package | results/thermo_constraint/README.txt |
 
 ## What needs the cluster
@@ -75,8 +92,7 @@ Assembly, binning, gene calling, family clustering, database searches, read mapp
 products of the data paper. Within this folder, the site resampling (209 draws), the null and planted simulations,
 the robust permutation test with 1,000 null phenotypes, the within-species power analyses, the member-level
 UniRef50 search and the Thermoplasmatota searches ran on Shaheen III (Slurm, one 192-core node each, 1 to 8 hours).
-`make cluster` prints their commands; the sbatch files take every path from environment variables. Everything
-else, including both habitat tests, runs on one core of a workstation.
+`make cluster` prints their commands; the sbatch files take every path from environment variables. The default rebuild was also tested on a Shaheen compute node; none of the revision analyses ran on the laptop.
 
 ## Software
 

@@ -2,8 +2,13 @@
 """Hydrophilic, glycine-rich proteins in hot-desert against other soil genomes within taxonomic families (model of
 hydrophilic_within_lineage.py), with uncertainty from the source studies and sampling locations of the genomes:
 bootstrap over studies, bootstrap over locations (coordinates rounded to 0.1 degree), and each study left out."""
+import sys
+from pathlib import Path
 import pandas as pd, numpy as np
-D = pd.read_csv('../for-alejandra-20261123/hydrophilic_by_genome_taxonomy_gc.tsv', sep='\t', low_memory=False)
+D = pd.read_csv(sys.argv[1], sep='\t', low_memory=False)
+if len(sys.argv)>2:
+    excluded=set(Path(sys.argv[2]).read_text().split())
+    D=D[~D.genome.isin(excluded)].copy()
 S = D[D.set.isin(['eq_soil', 'spire_hot_desert_soil', 'spire_cold_soil_polar', 'spire_other_soil']) & (D.n_proteins >= 500)].copy()
 S['desert'] = S.set.isin(['eq_soil', 'spire_hot_desert_soil']).astype(float)
 S['y'] = np.log((S.n_hydrophilic_gly + .5) / (S.n_proteins - S.n_hydrophilic_gly + .5)); S['gc'] = S.gc_pct / 100; S['gc2'] = S.gc ** 2; S['ls'] = np.log10(S.size_bp)

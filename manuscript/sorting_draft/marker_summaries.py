@@ -16,6 +16,8 @@ Command:
   python3 marker_summaries.py results/site_resample_summary.txt results/screen_splits.log results
 Usage: marker_summaries.py SITE_RESAMPLE_SUMMARY SCREEN_SPLITS_LOG|none OUTDIR"""
 import re, sys, pandas as pd
+from pathlib import Path
+import numpy as np
 
 VARS = {'root-adjacent vs surface': 'RS', 'root-adjacent vs subsurface': 'RD', 'subsurface vs surface': 'DS', 'position along transect': 'km'}
 RULE = {'main': 'screen', 'tree': 'tree', 'both': 'both'}
@@ -58,7 +60,17 @@ def lineage(path):
 
 if __name__ == '__main__':
     if len(sys.argv) != 4: sys.exit(__doc__)
-    S = site_intervals(sys.argv[1]); S.to_csv(f'{sys.argv[3]}/site_resample_intervals.tsv', sep='\t', index=False); print(S.to_string(index=False))
+    S = site_intervals(sys.argv[1])
+    # The published point estimate comes from the primary tests. Bootstrap draw 0
+    # reconstructs rounded preferences and can move a boundary call.
+    primary = Path(sys.argv[3]) / 'habitat_tests_by_family.tsv.gz'
+    H = pd.read_csv(primary, sep='\t', index_col=0)
+    screen = pd.DataFrame({k: H['q_'+k] < .05 for k in ['RS','RD','DS','km']})
+    tree = pd.DataFrame({k: H['q_'+k+'_tree'] < .05 for k in screen})
+    both = screen & tree & pd.DataFrame({k: np.sign(H['t_'+k]) == np.sign(H['t_'+k+'_tree']) for k in screen})
+    masks = {'screen': screen, 'tree': tree, 'both': both}
+    S['all_sites'] = [int(masks[r].any(axis=1).sum() if k == 'any' else masks[r][k].sum()) for k,r in zip(S.variable,S.rule)]
+    S.to_csv(f'{sys.argv[3]}/site_resample_intervals.tsv', sep='\t', index=False); print(S.to_string(index=False))
     if len(S) != 30: sys.exit(f'expected 30 interval rows, got {len(S)}')
     if sys.argv[2] == 'none': sys.exit(0)             # site intervals only (the lineage table does not depend on the trees)
     L = lineage(sys.argv[2]); L.to_csv(f'{sys.argv[3]}/lineage_replication.tsv', sep='\t', index=False); print(L.to_string(index=False))

@@ -24,7 +24,7 @@ PAPER_OUT  ?= paper-build
 PAPER      ?= sorting_draft
 
 .PHONY: all tests summaries figures checks paper cluster siteboot nulls planted permutation mapping atlas clean-paper
-all: tests
+all: quick-tests tests
 	$(MAKE) summaries
 	$(MAKE) verify-tests
 	$(MAKE) figures
@@ -35,19 +35,17 @@ all: tests
 tests: $(RESULTS)/tests/screen.tsv.gz $(RESULTS)/tests/tree.tsv.gz $(RESULTS)/screen_splits.log
 $(RESULTS)/tests/screen.tsv.gz: habitat_markers.py $(wildcard $(INPUT)/*)
 	mkdir -p $(RESULTS)/tests
-	$(PYTHON) habitat_markers.py $(INPUT) $(RESULTS)/tests/screen --cov completeness,contamination,size --cov-both --perm 100 --splits 0 \
+	$(PYTHON) habitat_markers.py $(INPUT) $(RESULTS)/tests/screen --cov completeness,contamination,size --cov-both --perm 100 --splits 30 \
 	  > $(RESULTS)/tests/screen.log
 $(RESULTS)/tests/tree.tsv.gz: $(RESULTS)/tests/screen.tsv.gz tree_markers.py
 	$(PYTHON) tree_markers.py $(INPUT) $(INPUT)/bac120.tree $(INPUT)/ar53.tree $(RESULTS)/tests/screen.tsv.gz $(RESULTS)/tests/tree \
 	  > $(RESULTS)/tests/tree.log
 # replication of direction across halves of the taxonomic families (Fig. 3c): 30 random divisions, seed 7
-$(RESULTS)/screen_splits.log: habitat_markers.py
-	mkdir -p $(RESULTS)/tests
-	$(PYTHON) habitat_markers.py $(INPUT) $(RESULTS)/tests/screen_splits --cov completeness,contamination,size --cov-both --perm 1 --splits 30 \
-	  > $@
+$(RESULTS)/screen_splits.log: $(RESULTS)/tests/screen.tsv.gz
+	cp $(RESULTS)/tests/screen.log $@
 
 # ---------------------------------------------------------------- summaries
-summaries: $(RESULTS)/site_resample_intervals.tsv $(RESULTS)/overview/sites.tsv $(RESULTS)/loci_figure_occurrences.tsv.gz
+summaries: $(RESULTS)/composition_by_class.tsv $(RESULTS)/site_resample_intervals.tsv $(RESULTS)/overview/sites.tsv $(RESULTS)/loci_figure_occurrences.tsv.gz
 $(RESULTS)/site_resample_intervals.tsv $(RESULTS)/lineage_replication.tsv: $(RESULTS)/site_resample_summary.txt $(RESULTS)/screen_splits.log marker_summaries.py
 	$(PYTHON) marker_summaries.py $(RESULTS)/site_resample_summary.txt $(RESULTS)/screen_splits.log $(RESULTS)
 $(RESULTS)/overview/sites.tsv: overview_tables.py $(INPUT)/design.tsv $(INPUT)/site_coordinates.tsv $(INPUT)/og_annot.tsv.gz $(INPUT)/catalogue_counts.tsv
@@ -85,7 +83,7 @@ checks:
 # ---------------------------------------------------------------- manuscript
 paper:
 	mkdir -p $(PAPER_OUT)
-	cd .. && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=$(abspath $(PAPER_OUT)) $(PAPER).tex > $(abspath $(PAPER_OUT))/latexmk.out 2>&1 \
+	cd $(PAPER_OUT) && TEXINPUTS=$(abspath ..): BIBINPUTS=$(abspath ..): latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error $(abspath ..)/$(PAPER).tex > $(abspath $(PAPER_OUT))/latexmk.out 2>&1 \
 	  || { tail -30 $(abspath $(PAPER_OUT))/latexmk.out; exit 1; }
 	@if grep -E "(Reference|Citation).*undefined|There were undefined" $(PAPER_OUT)/$(PAPER).log; then \
 	  echo "undefined references or citations"; exit 1; else echo "paper: $(PAPER_OUT)/$(PAPER).pdf, no undefined references or citations"; fi
@@ -118,3 +116,17 @@ atlas:
 	@echo "# comparison with the GSPA function atlas v1: sequence search of the family representatives against the atlas"
 	@echo "# representatives, then the analysis; both read their paths from environment variables (see the two files)"
 	@echo "sbatch --account=<account> gspa_map.sbatch && sbatch --account=<account> gspa_analyse.sbatch   # tables in $(RESULTS)/gspa"
+
+.PHONY: quick-tests composition clean
+quick-tests:
+	$(PYTHON) -m unittest -v test_revision.py
+$(RESULTS)/composition_by_class.tsv: composition_summary.py $(INPUT)/og_composition.tsv.gz $(INPUT)/og_annot.tsv.gz
+	$(PYTHON) composition_summary.py $(INPUT) $@
+composition:
+	mkdir -p $(RESULTS)/composition
+	$(PYTHON) hydrophilic_by_source.py $(INPUT)/composition_by_genome.tsv $(INPUT)/excluded_genomes.txt > $(RESULTS)/composition/by_source.txt
+	$(PYTHON) hydrophilic_within_lineage.py $(INPUT)/composition_by_genome.tsv $(INPUT)/excluded_genomes.txt > $(RESULTS)/composition/within_lineage.txt
+# Delete only products whose complete recipes are available from the shipped inputs.
+clean: clean-paper
+	rm -rf $(RESULTS)/tests $(RESULTS)/overview
+	rm -f $(RESULTS)/composition_by_class.tsv $(RESULTS)/site_resample_intervals.tsv $(RESULTS)/lineage_replication.tsv $(RESULTS)/screen_splits.log $(RESULTS)/loci_figure_occurrences.tsv.gz

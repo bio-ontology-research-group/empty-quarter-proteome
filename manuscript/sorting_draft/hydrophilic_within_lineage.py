@@ -3,8 +3,13 @@
 with GC content. Sets: Rub' al-Khali and SPIRE desert soil (hot desert) against SPIRE cold/polar and other soil.
 Model: logit-like response log((k + 0.5) / (n - k + 0.5)) ~ desert + GC + GC^2 + log10 genome size, with one intercept
 per lineage (class, order or family); cluster bootstrap over lineages."""
+import sys
+from pathlib import Path
 import pandas as pd, numpy as np
-D = pd.read_csv('../for-alejandra-20261123/hydrophilic_by_genome_taxonomy_gc.tsv', sep='\t', low_memory=False)
+D = pd.read_csv(sys.argv[1], sep='\t', low_memory=False)
+if len(sys.argv)>2:
+    excluded=set(Path(sys.argv[2]).read_text().split())
+    D=D[~D.genome.isin(excluded)].copy()
 S = D[D.set.isin(['eq_soil', 'spire_hot_desert_soil', 'spire_cold_soil_polar', 'spire_other_soil']) & (D.n_proteins >= 500)].copy()
 S['desert'] = S.set.isin(['eq_soil', 'spire_hot_desert_soil']).astype(float)
 S['y'] = np.log((S.n_hydrophilic_gly + .5) / (S.n_proteins - S.n_hydrophilic_gly + .5)); S['gc'] = S.gc_pct / 100; S['ls'] = np.log10(S.size_bp)
@@ -35,7 +40,7 @@ for sets, lab in [(['eq_soil', 'spire_hot_desert_soil', 'spire_cold_soil_polar',
             try:
                 b, lo, hi, n, nl, nd = fit(Z, rank, covs)
                 print(f'  {rank}\t{"+".join(covs) or "none"}\t{np.exp(b):.2f}\t{np.exp(lo):.2f} to {np.exp(hi):.2f}\t{n}\t{nl}\t{nd}')
-            except Exception as e: print(' ', rank, covs, 'failed', e)
+            except Exception as e: raise RuntimeError(f'{rank} {covs}: {e}') from e
 # crude, no lineage
 X = S; print('crude ratio of medians', (X[X.desert == 1].share_pct.median() / X[X.desert == 0].share_pct.median()).round(2))
 c = np.corrcoef(S.dropna(subset=['gc']).gc, S.dropna(subset=['gc']).y)[0, 1]; print('correlation of share with GC', round(c, 3))
