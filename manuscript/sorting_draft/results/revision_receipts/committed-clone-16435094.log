@@ -1,0 +1,215 @@
+COMMIT abfc54fc95e5cba855a17acf1f7d06b72a08d92c
+manuscript/authors.tex: OK
+manuscript/figures/fig_dark_credibility_reframed.pdf: OK
+manuscript/figures/sorting/fig_sorting_loci.pdf: OK
+manuscript/figures/sorting/fig_sorting_markers.pdf: OK
+manuscript/figures/sorting/fig_sorting_overview.pdf: OK
+manuscript/figures/sorting/fig_sorting_repertoire.pdf: OK
+manuscript/figures/sorting/fig_sorting_species.pdf: OK
+manuscript/figures/sorting/fig_sorting_unknown.pdf: OK
+manuscript/references.bib: OK
+manuscript/sorting_draft.tex: OK
+manuscript/sorting_draft/results/generated/effect_rows.tex: OK
+manuscript/sorting_draft/results/generated/function_rows.tex: OK
+manuscript/sorting_draft/results/generated/primary_rows.tex: OK
+manuscript/sorting_draft/results/generated/shortlist_rows.tex: OK
+manuscript/sorting_draft/results/generated/taxa_rows.tex: OK
+manuscript/sorting_draft/sorting_refs.bib: OK
+manuscript/supplementary.tex: OK
+manuscript/supplementary_notes.tex: OK
+ar53.tree: OK
+bac120.tree: OK
+bc_by_pairtype.json: OK
+catalogue_counts.tsv: OK
+composition_by_genome.tsv: OK
+design.tsv: OK
+excl_no_dt.txt: OK
+excl_pass90.txt: OK
+excluded_genomes.txt: OK
+genome_traits.tsv: OK
+gunc_pg3_not_pass.txt: OK
+hydro_by_genome.tsv: OK
+library_batches.tsv: OK
+mag_index.tsv: OK
+mutation_profile_summary.tsv.gz: OK
+mutation_site_level.tsv: OK
+mutation_spectrum.tsv.gz: OK
+og_annot.tsv.gz: OK
+og_by_species.tsv.gz: OK
+og_composition.tsv.gz: OK
+og_neighbours.tsv.gz: OK
+population_gene_power.tsv: OK
+q4_species_pref.tsv: OK
+repair_genome_counts.tsv: OK
+repair_genome_sites.tsv: OK
+sample_by_mag_coverm_relative_abundance.npz: OK
+site_coordinates.tsv: OK
+taxonomy_r232.tsv: OK
+make -C manuscript/sorting_draft clean INPUT=inputs REPRO_ROOT=../../reproducibility
+make[1]: Entering directory '/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft'
+rm -rf paper-build
+rm -rf results/tests results/overview
+rm -f results/composition_by_class.tsv results/site_resample_intervals.tsv results/lineage_replication.tsv results/screen_splits.log results/loci_figure_occurrences.tsv.gz
+make[1]: Leaving directory '/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft'
+make -C manuscript/sorting_draft all INPUT=inputs REPRO_ROOT=../../reproducibility
+make[1]: Entering directory '/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft'
+/project/k10018/sw/envs/mapping/bin/python -m unittest -v test_revision.py
+test_library_selection_and_repeated_sites (test_revision.GeographyTests.test_library_selection_and_repeated_sites) ... ok
+test_signed_log_weights_rejected (test_revision.GeographyTests.test_signed_log_weights_rejected) ... ok
+test_visit_weights_change_geographical_estimate (test_revision.GeographyTests.test_visit_weights_change_geographical_estimate) ... ok
+test_missing_family_rejected (test_revision.VerificationTests.test_missing_family_rejected) ... ok
+test_nan_replacement_rejected (test_revision.VerificationTests.test_nan_replacement_rejected) ... ok
+test_same_count_different_calls_rejected (test_revision.VerificationTests.test_same_count_different_calls_rejected) ... ok
+test_stored_precision_allowed (test_revision.VerificationTests.test_stored_precision_allowed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.026s
+
+OK
+fixture: 3 families, values and call identities agree
+mkdir -p results/tests
+/project/k10018/sw/envs/mapping/bin/python habitat_markers.py inputs results/tests/screen --cov completeness,contamination,size --cov-both --perm 100 --splits 30 \
+  > results/tests/screen.log
+/project/k10018/sw/envs/mapping/bin/python tree_markers.py inputs inputs/bac120.tree inputs/ar53.tree results/tests/screen.tsv.gz results/tests/tree \
+  > results/tests/tree.log
+cp results/tests/screen.log results/screen_splits.log
+make summaries
+make[2]: Entering directory '/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft'
+/project/k10018/sw/envs/mapping/bin/python composition_summary.py inputs results/composition_by_class.tsv
+                                n_prot  n_hydrophilin_like  share_pct
+class                                                                
+known function                11037403               23395   0.211961
+match, no function             3513758               47612   1.355016
+no database match               563193               19064   3.384985
+single-genus, not classified   5337632               66437   1.244691
+/project/k10018/sw/envs/mapping/bin/python marker_summaries.py results/site_resample_summary.txt results/screen_splits.log results
+   resampling variable   rule  all_sites  lo_2_5  median  hi_97_5
+        sites       RS screen       3968    2018    3064     4025
+        sites       RS   tree       1334     218     489     1186
+        sites       RS   both        273     149     279      504
+        sites       RD screen       4869    1756    3786     5824
+        sites       RD   tree       1461     392     838     1984
+        sites       RD   both        415     224     518      938
+        sites       DS screen       2448     835    1565     2687
+        sites       DS   tree        499     118     351      851
+        sites       DS   both        263      68     161      424
+        sites       km screen       2630    1558    2399     3619
+        sites       km   tree        996     709     958     1293
+        sites       km   both        517     339     481      643
+        sites      any screen      10564    6319    8685    11189
+        sites      any   tree       3584    1784    2372     3875
+        sites      any   both       1313     919    1304     1873
+blocks_of_six       RS screen       3968    1650    3162     4196
+blocks_of_six       RS   tree       1334     256     558     1481
+blocks_of_six       RS   both        273     189     305      520
+blocks_of_six       RD screen       4869    2397    3934     5935
+blocks_of_six       RD   tree       1461     447     929     1719
+blocks_of_six       RD   both        415     231     531      898
+blocks_of_six       DS screen       2448     804    1713     2719
+blocks_of_six       DS   tree        499     119     353      864
+blocks_of_six       DS   both        263      59     167      363
+blocks_of_six       km screen       2630     994    2415     4128
+blocks_of_six       km   tree        996     696     947     1337
+blocks_of_six       km   both        517     277     501      699
+blocks_of_six      any screen      10564    6204    9107    11505
+blocks_of_six      any   tree       3584    1896    2659     3723
+blocks_of_six      any   both       1313    1009    1358     1748
+variable  divisions  strong_median  same_sign  same_sign_min  same_sign_max  same_sign_t2
+      RS         30            358       0.69           0.63           0.76          0.23
+      RD         30            448       0.73           0.66           0.79          0.28
+      DS         30            203       0.70           0.54           0.82          0.21
+      km         30            359       0.76           0.69           0.89          0.33
+mkdir -p results/overview
+/project/k10018/sw/envs/mapping/bin/python overview_tables.py inputs/design.tsv inputs/site_coordinates.tsv inputs/og_by_species.tsv.gz \
+  inputs/og_annot.tsv.gz inputs/catalogue_counts.tsv results/overview
+  compartment  samples  sites  site_visits
+      surface      116     45           95
+   subsurface      164     51          119
+root-adjacent      266     59          196
+          all      546     59          215
+              family_set  families  assigned function  function-unassigned  sequence-dark  not classified  database match, class not computed
+            all families   6043585                NaN                  NaN         419748             NaN                             5623837
+ present in >= 5 species    542805           331052.0             155621.0           8370         47762.0                                   0
+present in >= 20 species    125798            97008.0              26919.0            645          1226.0                                   0
+sites 59 summed great-circle length (km) 1043.2 transect_km span 1014.3
+/project/k10018/sw/envs/mapping/bin/python loci_examples.py results/loci_three_families_genes.tsv.gz,results/shortlist/shortlist_loci_genes.tsv.gz inputs/taxonomy_r232.tsv results/loci_figure results/loci_figure_crosswalk_rows.tsv.gz \
+  --families results/loci_figure_families.tsv > results/loci_figure_examples.log
+/project/k10018/sw/envs/mapping/bin/python loci_table_tex.py results/loci_figure_examples.tsv results/loci_examples_table.tex results/loci_examples_shortlist.tsv > /dev/null
+make[2]: Leaving directory '/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft'
+make verify-tests
+make[2]: Entering directory '/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft'
+/project/k10018/sw/envs/mapping/bin/python verify_tests.py results/habitat_tests_by_family.tsv.gz results/tests/screen.tsv.gz results/tests/tree.tsv.gz
+screen: 125798 families, values and call identities agree
+tree: 125798 families, values and call identities agree
+make[2]: Leaving directory '/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft'
+make figures
+make[2]: Entering directory '/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft'
+mkdir -p ../figures/sorting
+/project/k10018/sw/envs/mapping/bin/python make_overview_figure.py results/overview ../figures/sorting
+/project/k10018/sw/envs/mapping/bin/python make_marker_figure.py results ../figures/sorting > /dev/null
+/project/k10018/sw/envs/mapping/bin/python make_loci_figure.py results/loci_three_families_genes.tsv.gz,results/shortlist/shortlist_loci_genes.tsv.gz results/loci_figure_occurrences.tsv.gz results/loci_figure_families.tsv results/loci_figure_names.tsv ../figures/sorting results > /dev/null
+/project/k10018/sw/envs/mapping/bin/python make_figures.py inputs results ../figures/sorting
+neighbour calls (unassigned, dark, accuracy %): [(10623, 417, 62), (1372, 69, 78)]
+/project/k10018/sw/envs/mapping/bin/python make_repertoire_figure.py ../../reproducibility ../figures/sorting
+/project/k10018/sw/envs/mapping/bin/python ../../reproducibility/reframed_20261108/plot_proteome_reframed.py --out ../figures/sorting/.. --panel-dir results/credibility_panels --comp-res ../../reproducibility/reframed_20261108/inputs/compute_results --repro-dm ../../reproducibility/darkmatter --arch-res ../../reproducibility/integration_20261108/results --only-credibility
+/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft/../../reproducibility/reframed_20261108/plot_proteome_reframed.py:310: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  bp1 = ax.boxplot(data_all, positions=y_base - 0.16, vert=False, widths=0.26, showfliers=False, patch_artist=True)
+/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft/../../reproducibility/reframed_20261108/plot_proteome_reframed.py:311: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  bp2 = ax.boxplot(data_c100, positions=y_base + 0.16, vert=False, widths=0.26, showfliers=False, patch_artist=True)
+make[2]: Leaving directory '/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft'
+make supporting-analyses
+make[2]: Entering directory '/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft'
+mkdir -p results/composition
+/project/k10018/sw/envs/mapping/bin/python hydrophilic_by_source.py inputs/composition_by_genome.tsv inputs/excluded_genomes.txt > results/composition/by_source.txt
+/project/k10018/sw/envs/mapping/bin/python hydrophilic_within_lineage.py inputs/composition_by_genome.tsv inputs/excluded_genomes.txt > results/composition/within_lineage.txt
+mkdir -p results/repair results/mutation
+/project/k10018/sw/envs/mapping/bin/python repair_rebuild.py inputs/repair_genome_counts.tsv results/repair
+REPAIR_REBUILD_COMPLETE 6436 genomes; excluded 1
+/project/k10018/sw/envs/mapping/bin/python population_summary.py inputs/population_gene_power.tsv results
+contrast  genomes  comparisons  gene_tests  observed     null  power_2fold  inferred_share   ci_low  ci_high
+     all       65          118      317939  0.049780 0.044103     0.916761        0.006506 0.004229 0.008698
+  D_vs_S       49           49      134839  0.046708 0.043682     0.892782        0.003564 0.001039 0.006178
+ PR_vs_D       34           34       96620  0.051594 0.045498     0.940432        0.006812 0.003044 0.010578
+ PR_vs_S       35           35       86480  0.052544 0.043201     0.927704        0.010563 0.005906 0.015661
+6-8 sites 57
+>=10 sites 54 29 142154
+/project/k10018/sw/envs/mapping/bin/python mutation_summary.py inputs results/mutation
+contrast                  metric  genomes  sites  mean_comp1  mean_comp2  difference    ci_low       ci_high
+ PR_vs_S          dipyr_ct_share      125     37    0.328157    0.317893    0.010264  0.006011  1.481528e-02
+ PR_vs_S dipyr_nondipyr_ct_ratio      125     37    1.054502    1.030258    0.024244  0.008522  4.116833e-02
+ PR_vs_S        tandem_cctt_rate      125     37    0.000773    0.000725    0.000048  0.000002  9.496452e-05
+  S_vs_D          dipyr_ct_share      125     27    0.318575    0.323594   -0.005018 -0.008121 -2.186975e-03
+  S_vs_D dipyr_nondipyr_ct_ratio      125     27    1.099170    1.114088   -0.014918 -0.028562 -2.385470e-03
+  S_vs_D        tandem_cctt_rate      125     27    0.000433    0.000481   -0.000048 -0.000110  3.692328e-07
+profiles 6267 species 295 rare variants 152926794.0
+/project/k10018/sw/envs/mapping/bin/python spectrum_by_compartment.py inputs/mutation_spectrum.tsv.gz > results/mutation/six_classes.txt
+make[2]: Leaving directory '/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft'
+make publication-tables
+make[2]: Entering directory '/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft'
+/project/k10018/sw/envs/mapping/bin/python publish_tables.py results > results/publication_tables.log
+make[2]: Leaving directory '/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft'
+make checks
+make[2]: Entering directory '/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft'
+/project/k10018/sw/envs/mapping/bin/python checks.py results expected_numbers.tsv
+[FAIL] row width equals header width in 177 tables
+    literature/doi_audit.tsv: header 3 fields, rows with other widths {1: 7}
+[ok] identifier columns of habitat_tests_by_family.tsv.gz
+[ok] identifier columns of habitat_marker_candidates.tsv.gz
+[ok] identifier columns of rp_real.tsv.gz
+[ok] identifier columns of neighbour_calls_by_family.tsv.gz
+[ok] identifier columns of loci_three_families_genes.tsv.gz
+[ok] identifier columns of loci_occurrences.tsv.gz
+[ok] identifier columns of loci_figure_occurrences.tsv.gz
+[ok] identifier columns of loci_figure_examples.tsv
+[ok] identifier columns of loci_examples.tsv
+[ok] identifier columns of overview/sites.tsv
+[ok] identifier columns of site_resample_intervals.tsv
+[ok] identifier columns of missed_homologue_thermoplasmatota_model_unexplained_genes.tsv
+screen: 125798 families, values and call identities agree
+tree: 125798 families, values and call identities agree
+[ok] 144 of 144 quoted numbers reproduced from results
+make[2]: *** [Makefile:83: checks] Error 1
+make[2]: Leaving directory '/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft'
+make[1]: *** [Makefile:33: all] Error 2
+make[1]: Leaving directory '/scratch/project/k10018/work/revision-20261205/proteome/verify-committed/manuscript/sorting_draft'
+make: *** [Makefile:7: all] Error 2
