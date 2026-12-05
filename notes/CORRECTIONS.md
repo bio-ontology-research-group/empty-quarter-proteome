@@ -847,7 +847,8 @@ rows change in at least one reported field. Eastern sodium:proton exchangers
 change from 130.437 km (95.6667–162.386) to 124.358 km (95.1418–162.220).
 The review's opening summary reversed this direction; its detailed diagnosis
 identified the correct pooling problem. Its count of 33 changed individual
-point estimates differs from the 32 obtained with the primary algorithm.
+point estimates differs from the 32 obtained at exported precision with the
+primary algorithm (absolute comparison tolerance 1e-10).
 
 The population allele-power index was recovered from the archived complete-gene
 view. The flagged contaminant contributes one comparison and 5,505 positions.
