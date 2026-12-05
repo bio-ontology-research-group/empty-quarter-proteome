@@ -23,15 +23,17 @@ REPRO_ROOT ?= ../../reproducibility
 PAPER_OUT  ?= paper-build
 PAPER      ?= sorting_draft
 
-.PHONY: all publication-tables tests summaries figures checks paper cluster siteboot nulls planted permutation mapping atlas clean-paper verify-tests
-all: quick-tests tests
+.PHONY: all analyses publication-tables tests summaries figures checks paper cluster siteboot nulls planted permutation mapping atlas clean-paper verify-tests
+all: analyses
+	$(MAKE) paper
+
+analyses: quick-tests tests
 	$(MAKE) summaries
 	$(MAKE) verify-tests
 	$(MAKE) figures
 	$(MAKE) supporting-analyses
 	$(MAKE) publication-tables
 	$(MAKE) checks
-	$(MAKE) paper
 
 # ---------------------------------------------------------------- habitat tests (Slurm compute node)
 tests: $(RESULTS)/tests/screen.tsv.gz $(RESULTS)/tests/tree.tsv.gz $(RESULTS)/screen_splits.log

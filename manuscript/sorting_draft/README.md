@@ -13,6 +13,7 @@ conda env create -f environment.yml
 conda activate eq-sorting-draft
 make                         # quick tests, screen/tree, summaries, figures, strict checks and PDF
 make clean && make           # exercise the complete downstream rebuild from committed inputs
+make analyses                # complete analysis graph, for compute nodes without TeX
 make checks                  # inspect frozen result tables and every registered manuscript number
 make verify-tests            # require regenerated screen/tree tables to match the reported results
 make paper                   # main paper with supplement, and standalone supplement
@@ -24,7 +25,9 @@ Run analyses under a Slurm allocation on a compute cluster. The demonstrated rev
 account k10018, partition workq, with the mapping environment under `/project/k10018/sw` mounted by
 `/project/k10018/sw/sqsh/with-sqsh`. The environment versions are recorded in the run receipts. Figure and TeX
 builds use the dependencies in `environment.yml`; latexmk and a complete TeX installation are also required.
-Set `TMPDIR` to a writable project-local work directory.
+Set `TMPDIR` to a writable project-local work directory. On compute nodes without TeX, run
+`make clean && make analyses`, then transfer the regenerated outputs and run `make paper` on the TeX host.
+The default `make` runs both stages when all dependencies are available.
 
 The default build starts from the committed habitat-test inputs and retained upstream result tables. It
 regenerates screen and tree statistics, overview summaries, composition bootstraps, DNA-repair comparisons, population and mutation summaries, publication tables, figures and PDFs, then compares
