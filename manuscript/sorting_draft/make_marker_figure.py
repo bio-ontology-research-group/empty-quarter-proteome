@@ -25,7 +25,9 @@ plt.rcParams.update({'font.size': 8, 'font.family': 'DejaVu Sans', 'axes.spines.
 KS = ['RS', 'RD', 'DS', 'km']; CN = ['Root vs\nsurface', 'Root vs\nsubsurface', 'Subsurface\nvs surface', 'Transect\nposition']
 LONG = dict(RS='root-adjacent vs surface', RD='root-adjacent vs subsurface', DS='subsurface vs surface', km='transect position')
 COG = {'V': 'Defence', 'T': 'Signal transduction', 'P': 'Inorganic ion transport', 'K': 'Transcription', 'Q': 'Secondary metabolites', 'I': 'Lipid metabolism',
-       'M': 'Cell envelope', 'C': 'Energy production', 'E': 'Amino acid metabolism', 'G': 'Carbohydrate metabolism', 'H': 'Coenzyme metabolism', 'J': 'Translation'}
+       'M': 'Cell envelope', 'C': 'Energy production', 'E': 'Amino acid metabolism', 'G': 'Carbohydrate metabolism', 'H': 'Coenzyme metabolism', 'J': 'Translation', 'N': 'Cell motility', 'L': 'Replication and repair', 'O': 'Protein turnover',
+       'U': 'Intracellular trafficking', 'F': 'Nucleotide metabolism', 'D': 'Cell cycle', 'A': 'RNA processing',
+       'B': 'Chromatin structure', 'W': 'Extracellular structures', 'Y': 'Nuclear structure', 'Z': 'Cytoskeleton'}
 
 
 def lab(ax, s, x=-0.16): ax.text(x, 1.05, s, transform=ax.transAxes, fontsize=10, fontweight='bold', va='bottom', color=INK)
@@ -53,7 +55,7 @@ def main(R, O):
     fam3 = C[C.three].groupby('family').agg(support=('site_support', 'max'), cls=('class', 'first'))
     fam2 = C.groupby('family').agg(support=('site_support', 'max'), cls=('class', 'first'))
 
-    fig = plt.figure(figsize=(7.0, 7.8)); gs = fig.add_gridspec(3, 2, height_ratios=[1, 0.9, 1.15])
+    fig = plt.figure(figsize=(7.0, 9.0)); gs = fig.add_gridspec(3, 2, height_ratios=[1, 0.9, 1.7])
     ax = [fig.add_subplot(gs[0, :]), fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1]), fig.add_subplot(gs[2, :])]
     # a: families per rule and variable
     a = ax[0]; w = 0.2
@@ -101,7 +103,8 @@ def main(R, O):
     a = ax[3]; T = C[C.three & (C['class'] == 'known function') & (C.cog.astype(str).str.len() == 1) & C.variable.isin(['RS', 'RD'])]
     rows = []
     for c, g in T.groupby('cog'):
-        if c not in COG: continue
+        if c == 'S' or g.family.nunique() < 5: continue
+        if c not in COG: raise ValueError(f'Unlabelled COG category {c}')
         root = g[g.direction == '+'].family.nunique(); away = g[g.direction == '-'].family.nunique(); rows.append((COG[c], root, away))
         note('d', 'three-test root contrast markers: more frequent near roots, away from roots', COG[c], f'{root}, {away}')
     rows.sort(key=lambda r: (r[1] - r[2]) / max(1, r[1] + r[2])); y = np.arange(len(rows)); mx = max(max(r[1], r[2]) for r in rows)

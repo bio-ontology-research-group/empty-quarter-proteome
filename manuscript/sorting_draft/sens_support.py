@@ -22,7 +22,7 @@ for r in runs:
     try:
         M = pd.read_csv(f'{r}/main.tsv.gz', sep='\t').set_index('og').reindex(H.index); T = pd.read_csv(f'{r}/tree.tsv.gz', sep='\t', index_col=0).reindex(H.index)
     except FileNotFoundError:
-        print('missing', r, file=sys.stderr); continue
+        raise FileNotFoundError(f'Required sensitivity run is incomplete: {r}')
     n += 1; row = dict(run=r.rstrip('/').split('/')[-1])
     for k in V:
         two = (M['q_' + k] < .05).to_numpy() & (T['q_' + k] < .05).to_numpy() & (sg(M['t_' + k]) == sg(T['t_' + k]))

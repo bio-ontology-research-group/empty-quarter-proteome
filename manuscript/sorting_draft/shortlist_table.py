@@ -72,7 +72,9 @@ s['nb_rule'] = np.where((s.nb_weight >= 2) & (s.nb_agreement >= 0.9), 'strict',
                         np.where((s.nb_weight >= 1) & (s.nb_agreement >= 0.7), 'permissive',
                                  np.where(s.nb_call.notna(), 'below threshold', 'none')))
 
-A = pd.read_csv(OANN, sep='\t').set_index('og')
+A = pd.read_csv(OANN, sep='\t').fillna('-')
+A.columns = ['og','dark','n_genera','cog','ko','pfam','desc0','desc']
+A = A.set_index('og')
 nb = pd.read_csv(ONB, sep='\t')
 nb = nb[nb.og.isin(fams)].copy()
 nb['frac'] = nb.n_genera_adjacent / nb.n_genera
@@ -150,6 +152,8 @@ for f, g in foc.groupby('focal_family'):
     prod[f] = r.fproduct.iloc[0] if len(r) else g.fproduct.value_counts().index[0]
 s['rep_product'] = s.family.map(prod)
 s['occurrences'] = s.family.map(nocc)
+missing = sorted(fams - set(nocc.index))
+if missing: raise ValueError(f'Stable families missing locus evidence: {missing}')
 ctx_rows = []
 ctx = {}
 for f, g in L.groupby('focal_family'):

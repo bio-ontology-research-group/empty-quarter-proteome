@@ -19,18 +19,23 @@ PYTHON     ?= python3
 OVERVIEW_INPUT ?= $(INPUT)
 FIG_INPUT  ?= $(INPUT)
 # exported-repertoire result tables (public package, reproducibility/); the repertoire figure is skipped if unset
-REPRO_ROOT ?=
+REPRO_ROOT ?= ../../reproducibility
 PAPER_OUT  ?= paper-build
 PAPER      ?= sorting_draft
 
 .PHONY: all tests summaries figures checks paper cluster siteboot nulls planted permutation mapping atlas clean-paper
-all: tests summaries figures checks paper
+all: tests
+	$(MAKE) summaries
+	$(MAKE) verify-tests
+	$(MAKE) figures
+	$(MAKE) checks
+	$(MAKE) paper
 
 # ---------------------------------------------------------------- habitat tests (local, about 15 minutes)
 tests: $(RESULTS)/tests/screen.tsv.gz $(RESULTS)/tests/tree.tsv.gz $(RESULTS)/screen_splits.log
-$(RESULTS)/tests/screen.tsv.gz: habitat_markers.py
+$(RESULTS)/tests/screen.tsv.gz: habitat_markers.py $(wildcard $(INPUT)/*)
 	mkdir -p $(RESULTS)/tests
-	$(PYTHON) habitat_markers.py $(INPUT) $(RESULTS)/tests/screen --cov completeness,contamination,size --cov-both --perm 3 --splits 0 \
+	$(PYTHON) habitat_markers.py $(INPUT) $(RESULTS)/tests/screen --cov completeness,contamination,size --cov-both --perm 100 --splits 0 \
 	  > $(RESULTS)/tests/screen.log
 $(RESULTS)/tests/tree.tsv.gz: $(RESULTS)/tests/screen.tsv.gz tree_markers.py
 	$(PYTHON) tree_markers.py $(INPUT) $(INPUT)/bac120.tree $(INPUT)/ar53.tree $(RESULTS)/tests/screen.tsv.gz $(RESULTS)/tests/tree \
@@ -45,10 +50,10 @@ $(RESULTS)/screen_splits.log: habitat_markers.py
 summaries: $(RESULTS)/site_resample_intervals.tsv $(RESULTS)/overview/sites.tsv $(RESULTS)/loci_figure_occurrences.tsv.gz
 $(RESULTS)/site_resample_intervals.tsv $(RESULTS)/lineage_replication.tsv: $(RESULTS)/site_resample_summary.txt $(RESULTS)/screen_splits.log marker_summaries.py
 	$(PYTHON) marker_summaries.py $(RESULTS)/site_resample_summary.txt $(RESULTS)/screen_splits.log $(RESULTS)
-$(RESULTS)/overview/sites.tsv: overview_tables.py
+$(RESULTS)/overview/sites.tsv: overview_tables.py $(INPUT)/design.tsv $(INPUT)/site_coordinates.tsv $(INPUT)/og_annot.tsv.gz $(INPUT)/catalogue_counts.tsv
 	mkdir -p $(RESULTS)/overview
 	$(PYTHON) overview_tables.py $(OVERVIEW_INPUT)/design.tsv $(OVERVIEW_INPUT)/site_coordinates.tsv $(OVERVIEW_INPUT)/og_by_species.tsv.gz \
-	  $(OVERVIEW_INPUT)/og_annot.tsv.gz $(RESULTS)/overview/catalogue_counts.tsv $(RESULTS)/overview
+	  $(OVERVIEW_INPUT)/og_annot.tsv.gz $(INPUT)/catalogue_counts.tsv $(RESULTS)/overview
 # example loci with release locus tags (needs the gene-level crosswalk rows of the example contigs: CROSSWALK=<file>)
 loci:
 	$(PYTHON) loci_examples.py $(RESULTS)/loci_three_families_genes.tsv.gz $(INPUT)/taxonomy_r232.tsv $(RESULTS)/loci $(CROSSWALK) > $(RESULTS)/loci_examples.log
@@ -66,13 +71,14 @@ figures:
 	$(PYTHON) make_overview_figure.py $(RESULTS)/overview $(FIGDIR)
 	$(PYTHON) make_marker_figure.py $(RESULTS) $(FIGDIR) > /dev/null
 	$(PYTHON) make_loci_figure.py $(LOCI_GENES) $(RESULTS)/loci_figure_occurrences.tsv.gz $(RESULTS)/loci_figure_families.tsv $(RESULTS)/loci_figure_names.tsv $(FIGDIR) $(RESULTS) > /dev/null
-	@if [ -s $(FIG_INPUT)/q4_species_pref.tsv ] && [ -s $(FIG_INPUT)/bc_by_pairtype.json ] && [ -s $(FIG_INPUT)/hydro_by_genome.tsv ]; then \
-	  $(PYTHON) make_figures.py $(FIG_INPUT) $(RESULTS) $(FIGDIR); \
-	else echo "skipped fig_sorting_species and fig_sorting_unknown: set FIG_INPUT to the folder with q4_species_pref.tsv, bc_by_pairtype.json, hydro_by_genome.tsv"; fi
-	@if [ -n "$(REPRO_ROOT)" ]; then $(PYTHON) make_repertoire_figure.py $(REPRO_ROOT) $(FIGDIR); \
-	else echo "skipped fig_sorting_repertoire: set REPRO_ROOT to the reproducibility/ folder of the public package"; fi
+	$(PYTHON) make_figures.py $(FIG_INPUT) $(RESULTS) $(FIGDIR)
+	$(PYTHON) make_repertoire_figure.py $(REPRO_ROOT) $(FIGDIR)
+	$(PYTHON) $(REPRO_ROOT)/reframed_20261108/plot_proteome_reframed.py --out $(FIGDIR)/.. --panel-dir $(RESULTS)/credibility_panels --comp-res $(REPRO_ROOT)/reframed_20261108/inputs/compute_results --repro-dm $(REPRO_ROOT)/darkmatter --arch-res $(REPRO_ROOT)/integration_20261108/results --only-credibility
 
 # ---------------------------------------------------------------- checks
+verify-tests: tests
+	$(PYTHON) verify_tests.py $(RESULTS)/habitat_tests_by_family.tsv.gz $(RESULTS)/tests/screen.tsv.gz $(RESULTS)/tests/tree.tsv.gz
+
 checks:
 	$(PYTHON) checks.py $(RESULTS) expected_numbers.tsv
 
@@ -96,8 +102,8 @@ siteboot:
 	@echo "sbatch --account=<account> --export=ALL,WORK=<scratch dir with in/>,PY=<python>,CODE=$(CURDIR) site_resample.sbatch"
 	@echo "# then: cp <WORK>/site_resample_summary.txt $(RESULTS)/ && make summaries"
 nulls:
-	@echo "# null simulations: 30 per share of phylogenetic variance (0, 0.5, 1), each about 15 min on one core"
-	@echo "for L in 0.0 0.5 1.0; do for s in \$$(seq 1 30); do echo \$$s \$$L; done; done | xargs -P 45 -n 2 sh -c '$(PYTHON) null_sim.py <IN> <OUT> \$$0 \$$1'"
+	@echo "# null simulations: 30 per share of phylogenetic variance (0, 0.5, 0.9, 0.95, 1), each about 15 min on one core"
+	@echo "for L in 0.0 0.5 0.9 0.95 1.0; do for s in \$$(seq 1 30); do echo \$$s \$$L; done; done | xargs -P 45 -n 2 sh -c '$(PYTHON) null_sim.py <IN> <OUT> \$$0 \$$1'"
 	@echo "# run inside one sbatch job (workq node); IN holds the six inputs plus habitat_markers.py and tree_markers.py"
 planted:
 	@echo "sbatch --account=<account> --export=ALL,WORK=<scratch dir with plant_sim.py and tree_markers.py>,IN0=<six inputs>,PY=<python> plant.sbatch"

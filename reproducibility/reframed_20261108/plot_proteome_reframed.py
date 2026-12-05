@@ -109,6 +109,7 @@ def build_all(
     COMP_RES: Path = DEFAULT_COMP_RES,
     REPRO_DM: Path = DEFAULT_REPRO_DM,
     ARCH_RES: Path = DEFAULT_ARCH_RES,
+    only_credibility: bool = False,
 ):
     out_dir.mkdir(parents=True, exist_ok=True)
     panel_dir.mkdir(parents=True, exist_ok=True)
@@ -138,125 +139,126 @@ def build_all(
             "rows": int(len(df)),
         }
 
-    # =========================================================================
-    # Figure 1: Archaeal ecological distribution & encoded metabolic potential
-    # =========================================================================
-    f_map = register_source("mapping_group_review", ARCH_RES / "mapping_group_review.tsv")
-    f_site = register_source("ecology_site_contrasts", REPRO_DM / "natcomms_20261020/results/ecology_site_contrasts.tsv")
-    f_esum = register_source("ecology_summary", REPRO_DM / "natcomms_20261020/results/ecology_summary.tsv")
-    f_met = register_source("thermo_metabolism_summary", REPRO_DM / "round4_corrections/inputs/v2_thermo_metabolism_summary.tsv.gz")
+    if not only_credibility:
+        # =========================================================================
+        # Figure 1: Archaeal ecological distribution & encoded metabolic potential
+        # =========================================================================
+        f_map = register_source("mapping_group_review", ARCH_RES / "mapping_group_review.tsv")
+        f_site = register_source("ecology_site_contrasts", REPRO_DM / "natcomms_20261020/results/ecology_site_contrasts.tsv")
+        f_esum = register_source("ecology_summary", REPRO_DM / "natcomms_20261020/results/ecology_summary.tsv")
+        f_met = register_source("thermo_metabolism_summary", REPRO_DM / "round4_corrections/inputs/v2_thermo_metabolism_summary.tsv.gz")
 
-    df_map = pd.read_csv(f_map, sep="\t")
-    df_site = pd.read_csv(f_site, sep="\t")
-    df_esum = pd.read_csv(f_esum, sep="\t")
-    df_met = pd.read_csv(f_met, sep="\t")
+        df_map = pd.read_csv(f_map, sep="\t")
+        df_site = pd.read_csv(f_site, sep="\t")
+        df_esum = pd.read_csv(f_esum, sep="\t")
+        df_met = pd.read_csv(f_met, sep="\t")
 
-    fig, axs = plt.subplots(1, 3, figsize=(10.4, 3.2), layout="constrained", gridspec_kw={"width_ratios": [1.0, 1.0, 1.15]})
+        fig, axs = plt.subplots(1, 3, figsize=(10.4, 3.2), layout="constrained", gridspec_kw={"width_ratios": [1.0, 1.0, 1.15]})
 
-    # Panel 1a: Competitive mapping depth contrast across breadth gates
-    sub_1a = df_map[
-        (df_map["mode"] == "all_primary")
-        & (df_map["metric"] == "relative_abundance")
-        & (df_map["group"] == "EQ_Thermoplasmatota")
-        & (df_map["threshold"].isin([0.1, 0.2, 0.5]))
-    ].sort_values("threshold").copy()
-    sub_1a["breadth_pct"] = (sub_1a["threshold"] * 100.0).round().astype(int)
-    export_panel("fig1a", sub_1a[["breadth_pct", "visits", "sites", "positive_sites", "mean", "median", "ci_low", "ci_high", "p"]])
+        # Panel 1a: Competitive mapping depth contrast across breadth gates
+        sub_1a = df_map[
+            (df_map["mode"] == "all_primary")
+            & (df_map["metric"] == "relative_abundance")
+            & (df_map["group"] == "EQ_Thermoplasmatota")
+            & (df_map["threshold"].isin([0.1, 0.2, 0.5]))
+        ].sort_values("threshold").copy()
+        sub_1a["breadth_pct"] = (sub_1a["threshold"] * 100.0).round().astype(int)
+        export_panel("fig1a", sub_1a[["breadth_pct", "visits", "sites", "positive_sites", "mean", "median", "ci_low", "ci_high", "p"]])
 
-    ax = axs[0]
-    y_pos = np.arange(len(sub_1a))
-    mean_pp = sub_1a["mean"].to_numpy()
-    med_pp = sub_1a["median"].to_numpy()
-    lo_pp = sub_1a["ci_low"].to_numpy()
-    hi_pp = sub_1a["ci_high"].to_numpy()
-    ax.axvline(0.0, color=MUTED, ls="--", lw=0.9)
-    ax.errorbar(mean_pp, y_pos, xerr=[mean_pp - lo_pp, hi_pp - mean_pp], fmt="o", color=TEAL, ms=5.5, lw=1.6, capsize=3, label="Site mean (95% CI)")
-    ax.scatter(med_pp, y_pos, marker="D", s=24, color=ORANGE, zorder=4, label="Site median")
-    for i, r in enumerate(sub_1a.itertuples()):
-        ax.text(
-            r.mean,
-            i - 0.22,
-            f"+{r.mean:.2f} pp ({int(r.positive_sites)}/{int(r.sites)})",
-            ha="center",
-            va="bottom",
-            fontsize=7.0,
-        )
-    ax.set_yticks(y_pos)
-    ax.set_yticklabels([f"Breadth ≥{int(b)}%" for b in sub_1a["breadth_pct"]])
-    ax.set_ylim(len(sub_1a) + 0.42, -0.55)
-    ax.set_xlim(-0.08, max(hi_pp) + 0.25)
-    ax.set_xlabel("Subsurface − surface (percentage points)")
-    ax.legend(loc="lower right", bbox_to_anchor=(1.0, 0.01), ncol=2, fontsize=6.6, columnspacing=0.8, handletextpad=0.3)
-    panel_tag(ax, "a", "Competitive depth contrast")
+        ax = axs[0]
+        y_pos = np.arange(len(sub_1a))
+        mean_pp = sub_1a["mean"].to_numpy()
+        med_pp = sub_1a["median"].to_numpy()
+        lo_pp = sub_1a["ci_low"].to_numpy()
+        hi_pp = sub_1a["ci_high"].to_numpy()
+        ax.axvline(0.0, color=MUTED, ls="--", lw=0.9)
+        ax.errorbar(mean_pp, y_pos, xerr=[mean_pp - lo_pp, hi_pp - mean_pp], fmt="o", color=TEAL, ms=5.5, lw=1.6, capsize=3, label="Site mean (95% CI)")
+        ax.scatter(med_pp, y_pos, marker="D", s=24, color=ORANGE, zorder=4, label="Site median")
+        for i, r in enumerate(sub_1a.itertuples()):
+            ax.text(
+                r.mean,
+                i - 0.22,
+                f"+{r.mean:.2f} pp ({int(r.positive_sites)}/{int(r.sites)})",
+                ha="center",
+                va="bottom",
+                fontsize=7.0,
+            )
+        ax.set_yticks(y_pos)
+        ax.set_yticklabels([f"Breadth ≥{int(b)}%" for b in sub_1a["breadth_pct"]])
+        ax.set_ylim(len(sub_1a) + 0.42, -0.55)
+        ax.set_xlim(-0.08, max(hi_pp) + 0.25)
+        ax.set_xlabel("Subsurface − surface (percentage points)")
+        ax.legend(loc="lower right", bbox_to_anchor=(1.0, 0.01), ncol=2, fontsize=6.6, columnspacing=0.8, handletextpad=0.3)
+        panel_tag(ax, "a", "Competitive depth contrast")
 
-    # Panel 1b: Site-level trajectories (original mapping, 37 sites, 69 visits)
-    sub_1b = df_site[
-        (df_site["metric"] == "thermo_read_percent") & (df_site["contrast"] == "Deep-Surface")
-    ][["site", "Surface", "Deep", "difference"]].copy()
-    row_esum = df_esum[
-        (df_esum["metric"] == "thermo_read_percent")
-        & (df_esum["contrast"] == "Deep-Surface")
-        & (df_esum["omitted_visit"] == "none")
-    ].iloc[0]
-    export_panel("fig1b", sub_1b)
+        # Panel 1b: Site-level trajectories (original mapping, 37 sites, 69 visits)
+        sub_1b = df_site[
+            (df_site["metric"] == "thermo_read_percent") & (df_site["contrast"] == "Deep-Surface")
+        ][["site", "Surface", "Deep", "difference"]].copy()
+        row_esum = df_esum[
+            (df_esum["metric"] == "thermo_read_percent")
+            & (df_esum["contrast"] == "Deep-Surface")
+            & (df_esum["omitted_visit"] == "none")
+        ].iloc[0]
+        export_panel("fig1b", sub_1b)
 
-    ax = axs[1]
-    for r in sub_1b.itertuples():
-        ax.plot([0, 1], [r.Surface, r.Deep], color=GREY, alpha=0.35, lw=0.8)
-    med_surf = float(sub_1b["Surface"].median())
-    med_deep = float(sub_1b["Deep"].median())
-    n_sites_1b = int(len(sub_1b))
-    n_pos_1b = int((sub_1b["difference"] > 0).sum())
-    n_visits_1b = int(row_esum["n_site_visits"])
-    ax.plot([0, 1], [med_surf, med_deep], "-o", color=TEAL, lw=2.2, ms=5.5, label=f"Site median ({med_surf:.2f}% → {med_deep:.2f}%)")
-    ax.set_xticks([0, 1])
-    ax.set_xticklabels(["Surface", "Subsurface"])
-    ax.set_xlim(-0.22, 1.22)
-    ax.set_ylabel("Thermoplasmatota (% of all reads)")
-    ax.text(0.05, 0.92, f"Higher in subsurface at {n_pos_1b}/{n_sites_1b} sites ({n_visits_1b} visits)", transform=ax.transAxes, fontsize=7.3)
-    ax.legend(loc="upper left", bbox_to_anchor=(0.02, 0.84), fontsize=7.3)
-    panel_tag(ax, "b", "Original mapping sensitivity")
+        ax = axs[1]
+        for r in sub_1b.itertuples():
+            ax.plot([0, 1], [r.Surface, r.Deep], color=GREY, alpha=0.35, lw=0.8)
+        med_surf = float(sub_1b["Surface"].median())
+        med_deep = float(sub_1b["Deep"].median())
+        n_sites_1b = int(len(sub_1b))
+        n_pos_1b = int((sub_1b["difference"] > 0).sum())
+        n_visits_1b = int(row_esum["n_site_visits"])
+        ax.plot([0, 1], [med_surf, med_deep], "-o", color=TEAL, lw=2.2, ms=5.5, label=f"Site median ({med_surf:.2f}% → {med_deep:.2f}%)")
+        ax.set_xticks([0, 1])
+        ax.set_xticklabels(["Surface", "Subsurface"])
+        ax.set_xlim(-0.22, 1.22)
+        ax.set_ylabel("Thermoplasmatota (% of all reads)")
+        ax.text(0.05, 0.92, f"Higher in subsurface at {n_pos_1b}/{n_sites_1b} sites ({n_visits_1b} visits)", transform=ax.transAxes, fontsize=7.3)
+        ax.legend(loc="upper left", bbox_to_anchor=(0.02, 0.84), fontsize=7.3)
+        panel_tag(ax, "b", "Original mapping sensitivity")
 
-    # Panel 1c: Encoded metabolism and transport markers in 237 genomes
-    marker_map = [
-        ("M00375", "3HP/4HB cycle (M00375)"),
-        ("M00374", "DC/4HB cycle (M00374)"),
-        ("M00001", "Glycolysis (M00001)"),
-        ("M00012", "Glyoxylate cycle (M00012)"),
-        ("branched_chain_aa_ABC", "Branched-chain AA ABC"),
-        ("peptide_nickel_ABC", "Peptide/nickel ABC"),
-        ("oligopeptide_POT", "Oligopeptide POT"),
-        ("sugar_ABC_msm", "Selected sugar ABC"),
-    ]
-    met_idx = df_met[df_met["group"] == "thermo_237"].set_index("feature")
-    rows_1c = []
-    for mod_key, mod_label in marker_map:
-        row = met_idx.loc[mod_key]
-        rows_1c.append({
-            "feature": mod_key,
-            "label": mod_label,
-            "n_present": int(row["n_present"]),
-            "n_genomes": int(row["n"]),
-            "pct_present": float(100.0 * row["share"]),
-        })
-    sub_1c = pd.DataFrame(rows_1c)
-    export_panel("fig1c", sub_1c)
+        # Panel 1c: Encoded metabolism and transport markers in 237 genomes
+        marker_map = [
+            ("M00375", "3HP/4HB cycle (M00375)"),
+            ("M00374", "DC/4HB cycle (M00374)"),
+            ("M00001", "Glycolysis (M00001)"),
+            ("M00012", "Glyoxylate cycle (M00012)"),
+            ("branched_chain_aa_ABC", "Branched-chain AA ABC"),
+            ("peptide_nickel_ABC", "Peptide/nickel ABC"),
+            ("oligopeptide_POT", "Oligopeptide POT"),
+            ("sugar_ABC_msm", "Selected sugar ABC"),
+        ]
+        met_idx = df_met[df_met["group"] == "thermo_237"].set_index("feature")
+        rows_1c = []
+        for mod_key, mod_label in marker_map:
+            row = met_idx.loc[mod_key]
+            rows_1c.append({
+                "feature": mod_key,
+                "label": mod_label,
+                "n_present": int(row["n_present"]),
+                "n_genomes": int(row["n"]),
+                "pct_present": float(100.0 * row["share"]),
+            })
+        sub_1c = pd.DataFrame(rows_1c)
+        export_panel("fig1c", sub_1c)
 
-    ax = axs[2]
-    y_m = np.arange(len(sub_1c))
-    bars_m = sub_1c["pct_present"].to_numpy()
-    cols_m = [MUTED if v == 0 else (ORANGE if v < 20 else TEAL) for v in bars_m]
-    ax.barh(y_m, bars_m, color=cols_m, height=0.62)
-    for i, r in enumerate(sub_1c.itertuples()):
-        ax.text(r.pct_present + 1.8, i, f"{r.pct_present:.1f}% ({r.n_present}/{r.n_genomes})", va="center", fontsize=7.0)
-    ax.set_yticks(y_m)
-    ax.set_yticklabels(sub_1c["label"], fontsize=7.5)
-    ax.invert_yaxis()
-    ax.set_xlim(0, 125)
-    ax.set_xlabel("Genomes passing marker rule (%)")
-    panel_tag(ax, "c", "Encoded marker sets (237 MAGs)")
+        ax = axs[2]
+        y_m = np.arange(len(sub_1c))
+        bars_m = sub_1c["pct_present"].to_numpy()
+        cols_m = [MUTED if v == 0 else (ORANGE if v < 20 else TEAL) for v in bars_m]
+        ax.barh(y_m, bars_m, color=cols_m, height=0.62)
+        for i, r in enumerate(sub_1c.itertuples()):
+            ax.text(r.pct_present + 1.8, i, f"{r.pct_present:.1f}% ({r.n_present}/{r.n_genomes})", va="center", fontsize=7.0)
+        ax.set_yticks(y_m)
+        ax.set_yticklabels(sub_1c["label"], fontsize=7.5)
+        ax.invert_yaxis()
+        ax.set_xlim(0, 125)
+        ax.set_xlabel("Genomes passing marker rule (%)")
+        panel_tag(ax, "c", "Encoded marker sets (237 MAGs)")
 
-    save_fig(fig, out_dir, "fig_archaeal_ecology_reframed")
+        save_fig(fig, out_dir, "fig_archaeal_ecology_reframed")
 
     # =========================================================================
     # Figure 2: Sequence-dark gene credibility and purifying selection
@@ -430,6 +432,9 @@ def build_all(
     panel_tag(ax, "d", "Within-population selection (pN/pS)")
 
     save_fig(fig, out_dir, "fig_dark_credibility_reframed")
+    if only_credibility:
+        (panel_dir / "panel_sources_sha256.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        return
 
     # =========================================================================
     # Figure 3: Accessory pangenome architecture and predicted export enrichment
@@ -808,6 +813,7 @@ if __name__ == "__main__":
     ap.add_argument("--comp-res", type=Path, default=DEFAULT_COMP_RES)
     ap.add_argument("--repro-dm", type=Path, default=DEFAULT_REPRO_DM)
     ap.add_argument("--arch-res", type=Path, default=DEFAULT_ARCH_RES)
+    ap.add_argument("--only-credibility", action="store_true")
     args = ap.parse_args()
     p_dir = args.panel_dir if args.panel_dir is not None else (args.out / "panel_data")
-    build_all(args.out, p_dir, args.comp_res, args.repro_dm, args.arch_res)
+    build_all(args.out, p_dir, args.comp_res, args.repro_dm, args.arch_res, args.only_credibility)
