@@ -58,13 +58,13 @@ calls = []
 for f, sh in [(1, 0.7), (2, 0.9)]:
     B = Q[(Q.f >= f) & (Q.share >= sh)]; T = B[B.cls == 'known function']
     calls.append((int((B.cls == 'match but no function').sum()), int((B.cls == 'unknown (no database match)').sum()), round(100 * (T.pcat == T.true).mean())))
-a.bar(x - w / 2, [c[0] for c in calls], w, color=ORANGE, label='Database match, no function'); a.bar(x + w / 2, [c[1] for c in calls], w, color=AQUA, label='No database match')
+a.bar(x - w / 2, [c[0] for c in calls], w, color=ORANGE, label='Function-unassigned'); a.bar(x + w / 2, [c[1] for c in calls], w, color=AQUA, label='Sequence-dark')
 for i, (u, v, _) in enumerate(calls): a.text(i - w / 2, u * 1.15, f'{u:,}', ha='center', fontsize=6.5); a.text(i + w / 2, v * 1.15, f'{v:,}', ha='center', fontsize=6.5)
 a.set_yscale('log'); a.set_ylim(10, 200000); a.set_xticks(x); a.set_xticklabels([f'Permissive rule\n({calls[0][2]}% correct)', f'Strict rule\n({calls[1][2]}% correct)'], fontsize=6.5); a.set_ylabel('Families with a category call'); a.legend(frameon=False, fontsize=6.3, loc='upper right'); grid(a); lab(a, 'b')
 print('neighbour calls (unassigned, dark, accuracy %):', calls)
 a = ax[2]; v = pd.read_csv(f'{RES}/composition_by_class.tsv',sep='\t').set_index('class').loc[['known function','match, no function','no database match'],'share_pct'].to_numpy(); a.bar(range(3), v, 0.6, color=[BLUE, ORANGE, AQUA])
 for i in range(3): a.text(i, v[i] + 0.08, f'{v[i]:.2f}%', ha='center', fontsize=6.5)
-a.set_xticks(range(3)); a.set_xticklabels(['Known\nfunction', 'Match, no\nfunction', 'No\nmatch'], fontsize=6.5); a.set_ylabel('Hydrophilic, glycine-rich\nproteins (%)'); a.set_ylim(0, 4); grid(a); lab(a, 'c')
+a.set_xticks(range(3)); a.set_xticklabels(['Known\nfunction', 'Function-\nunassigned', 'Sequence-\ndark'], fontsize=6.5); a.set_ylabel('Hydrophilic, glycine-rich\nproteins (%)'); a.set_ylim(0, 4); grid(a); lab(a, 'c')
 H = pd.read_csv(f'{D}/hydro_by_genome.tsv', sep='\t'); H = H[~H.genome.isin(excluded)].copy(); H['n'] = H.n_lt100 + H.n_100_199 + H.n_ge200; H = H[H.n >= 500]; H['share'] = 100 * (H.h_lt100 + H.h_100_199 + H.h_ge200) / H.n
 a = ax[3]; sets = ['eq_soil', 'spire_hot_desert_soil', 'spire_cold_soil_polar', 'spire_other_soil']
 a.boxplot([H.loc[H.set == k, 'share'] for k in sets], widths=0.55, patch_artist=True, showfliers=False, medianprops={'color': INK, 'lw': 1.2},

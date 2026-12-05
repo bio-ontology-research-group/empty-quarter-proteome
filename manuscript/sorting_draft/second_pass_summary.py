@@ -55,9 +55,11 @@ mono=mono[mono.in_981.astype(bool)]
 n['structure_total']=len(mono)
 n['structure_modelled']=int(mono.modelled.sum())
 unmodelled=mono.loc[~mono.modelled, 'not_modelled_reason']
-if not unmodelled.eq('no_usable_representative_T5_partial_ORF').all():
+if not unmodelled.isin(['no_usable_representative_T5_partial_ORF','longer_than_2500_residues']).all():
  raise ValueError('Unmodelled structure families have an unexpected exclusion reason')
-n['structure_partial_orf']=len(unmodelled)
+n['structure_partial_orf']=int(unmodelled.eq('no_usable_representative_T5_partial_ORF').sum())
+n['structure_over_length']=int(unmodelled.eq('longer_than_2500_residues').sum())
+n['structure_length_limit']=2500
 # Count retained primary markers directly from per-marker sensitivity membership.
 a=pd.read_csv(R/'sensitivity/revision_membership.tsv.gz',sep='\t')
 a=a[a.setting=='within_batch']

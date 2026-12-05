@@ -22,7 +22,7 @@ matplotlib.use('Agg'); import matplotlib.pyplot as plt
 BLUE, ORANGE, AQUA, RUST, INK, MUTED, GRID = '#2a78d6', '#eb6834', '#1baf7a', '#8f2f0c', '#0b0b0b', '#52514e', '#e4e3df'
 plt.rcParams.update({'font.size': 8, 'font.family': 'DejaVu Sans', 'axes.spines.top': False, 'axes.spines.right': False, 'axes.edgecolor': MUTED, 'axes.labelcolor': INK,
                      'xtick.color': MUTED, 'ytick.color': MUTED, 'axes.linewidth': 0.6, 'pdf.fonttype': 42})
-KS = ['RS', 'RD', 'DS', 'km']; CN = ['Root vs\nsurface', 'Root vs\nshallow subsurface', 'Shallow subsurface\nvs surface', 'Transect\nposition']
+KS = ['RS', 'RD', 'DS', 'km']; CN = ['Root-adjacent vs\nsurface', 'Root-adjacent vs\nshallow subsurface', 'Shallow subsurface\nvs surface', 'Transect\nposition']
 LONG = dict(RS='root-adjacent vs surface', RD='root-adjacent vs subsurface', DS='subsurface vs surface', km='transect position')
 COG = {'V': 'Defence', 'T': 'Signal transduction', 'P': 'Inorganic ion transport', 'K': 'Transcription', 'Q': 'Secondary metabolites', 'I': 'Lipid metabolism',
        'M': 'Cell envelope', 'C': 'Energy production', 'E': 'Amino acid metabolism', 'G': 'Carbohydrate metabolism', 'H': 'Coenzyme metabolism', 'J': 'Translation', 'N': 'Cell motility', 'L': 'Replication and repair', 'O': 'Protein turnover',
@@ -98,7 +98,7 @@ def main(R, O):
     a.bar(range(4), rep, 0.6, color=BLUE); a.axhline(50, color=MUTED, lw=0.8, ls=(0, (4, 3)))
     for i in range(4):
         a.text(i, rep[i] + 1.5, f'{rep[i]}%\n(n={nrep[i]})', ha='center', fontsize=6.3); note('c', 'same direction in other half (%), n strong', KS[i], f'{rep[i]}, {nrep[i]}')
-    a.set_xticks(range(4)); a.set_xticklabels(['Root vs\nsurface', 'Root vs\nshallow\nsubsurface', 'Shallow\nsubsurface vs\nsurface', 'Transect\nposition'], fontsize=6.3); a.set_ylim(0, 105); a.set_ylabel('Same direction in the other\nhalf of the lineages (%)'); grid(a); lab(a, 'c')
+    a.set_xticks(range(4)); a.set_xticklabels(['Root-adjacent vs\nsurface', 'Root-adjacent vs\nshallow\nsubsurface', 'Shallow\nsubsurface vs\nsurface', 'Transect\nposition'], fontsize=6.3); a.set_ylim(0, 105); a.set_ylabel('Same direction in the other\nhalf of the lineages (%)'); grid(a); lab(a, 'c')
     # d: annotated three-test markers of the root contrasts by COG category and direction
     a = ax[3]; T = C[C.three & (C['class'] == 'known function') & (C.cog.astype(str).str.len() == 1) & C.variable.isin(['RS', 'RD'])]
     rows = []
