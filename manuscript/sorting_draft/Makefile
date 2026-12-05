@@ -36,6 +36,7 @@ analyses: quick-tests tests
 	$(MAKE) effects
 	$(MAKE) publication-tables
 	$(MAKE) checks
+	$(PYTHON) final_review_audit.py $(RESULTS)
 
 # ---------------------------------------------------------------- habitat tests (Slurm compute node)
 tests: $(RESULTS)/tests/screen.tsv.gz $(RESULTS)/tests/tree.tsv.gz $(RESULTS)/screen_splits.log

@@ -98,7 +98,7 @@ def main(R, O):
     a.bar(range(4), rep, 0.6, color=BLUE); a.axhline(50, color=MUTED, lw=0.8, ls=(0, (4, 3)))
     for i in range(4):
         a.text(i, rep[i] + 1.5, f'{rep[i]}%\n(n={nrep[i]})', ha='center', fontsize=6.3); note('c', 'same direction in other half (%), n strong', KS[i], f'{rep[i]}, {nrep[i]}')
-    a.set_xticks(range(4)); a.set_xticklabels(['Root-adjacent vs\nsurface', 'Root-adjacent vs\nshallow\nsubsurface', 'Shallow\nsubsurface vs\nsurface', 'Transect\nposition'], fontsize=6.3); a.set_ylim(0, 105); a.set_ylabel('Same direction in the other\nhalf of the lineages (%)'); grid(a); lab(a, 'c')
+    a.set_xticks(range(4)); a.set_xticklabels(['Root-\nadjacent\nvs surface', 'Root-\nadjacent vs\nshallow\nsubsurface', 'Shallow\nsubsurface vs\nsurface', 'Transect\nposition'], fontsize=6.3); a.set_ylim(0, 105); a.set_ylabel('Same direction in the other\nhalf of the lineages (%)'); grid(a); lab(a, 'c')
     # d: annotated three-test markers of the root contrasts by COG category and direction
     a = ax[3]; T = C[C.three & (C['class'] == 'known function') & (C.cog.astype(str).str.len() == 1) & C.variable.isin(['RS', 'RD'])]
     rows = []

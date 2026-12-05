@@ -7,6 +7,6 @@ def domain_names(value):
                      for part in str(value).split(","))
 
 def format_claim(key, value):
-    if key.startswith('allele_delta_') and key.endswith('_pct'):
+    if re.fullmatch(r'allele_delta_.+_(estimate|low|high)_pct', key):
         return f'{value:.2f}'
     return f'{value:,}' if isinstance(value, int) else str(value)

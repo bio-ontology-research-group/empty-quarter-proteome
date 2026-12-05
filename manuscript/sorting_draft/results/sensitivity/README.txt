@@ -6,6 +6,15 @@ permutration test with the same sign; 875 families: RS 207, RD 317, DS 81, km 38
 and site_support >= 0.9; 154 families). "Returned again" always means: same habitat variable and same sign as published.
 RS root-adjacent vs surface, RD root-adjacent vs subsurface, DS subsurface vs surface, km transect position.
 
+Current publication outputs are revision_membership.tsv.gz, revision_block3_by_marker.tsv.gz,
+revision_block10_by_marker.tsv.gz and ../generated/sensitivity_counts.tsv. Their compartment
+baseline is 521 markers (37 stable), and their transect baseline is 381 (119 stable).
+The detected-species CLR uses each library's detected species as its reference and retains
+the union-detection pairing rule. Root-only and visit-balanced variants change transect position.
+
+Historical runs retained for provenance (the counts and commands below describe their original
+full-catalogue cohorts, before exclusion of the contaminant; they do not supply the publication tables):
+
 Scripts (in ..): sens_prefs.py (preferences under each variant), sens_tree_markers_cov.py (tree test with extra covariate
 contrasts), sens_compare.py (one rerun against the published sets), sens_support.py (support over repeated draws).
 The screen, tree test and permutation test were run with the scripts of this folder:
