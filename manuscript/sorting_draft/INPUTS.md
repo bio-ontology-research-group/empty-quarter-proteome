@@ -62,3 +62,30 @@ sequence/structure searches are retained upstream outputs with scripts. The acti
 reported counts, joins and completeness checks; `make cluster` prints upstream Slurm entry points. The
 full-catalogue simulation and R-implementation benchmarks use 5,438 genomes; observed soil analyses exclude
 the flagged genome. Historical atlas tables and archived manuscripts are not active evidence.
+
+## Preference precision and catalogue metadata
+
+The primary phenotype table stores four significant digits. Sensitivity exports use six;
+reconstruction can therefore add boundary calls even when the correlation rounds to 1.0000.
+The baseline reconstruction retains all 1,313 primary two-test families and adds one family
+(DS: 263 to 264). Primary calls always use the shipped four-digit phenotype and tabulated
+four-digit adjusted P values. Every split phenotype is masked for the excluded genome.
+Carrier counts and representative identifiers describe the 5,438-genome catalogue; the
+5,437-genome soil cohort defines association eligibility. `second_pass_summary.py` records
+which catalogue carrier counts include the excluded genome.
+
+The archived anchoring helpers accept `ANCHOR_EVIDENCE`, `ANCHOR_PROTEOMES`,
+`ANCHOR_TAXONOMY`, `ANCHOR_TAILS`, `ANCHOR_ENZYMES` and `ANCHOR_OUTPUT` environment
+paths. Each input used by a helper and the output directory are required explicitly; there are no host-specific defaults.
+
+
+The allele-power index is reconstructed from the population view's archived
+`gene_classes.tsv`: complete calls (`partial == 00`) of at least 300 nucleotides,
+then the same sorted genome grouping used by the original sign-flip producer.
+`allele_genome_index.tsv` records all 297 index-to-genome assignments and eligible
+gene counts. `allele_power_all_catalogue.tsv` preserves the original 225 rows.
+`allele_summary.py` joins the identities, removes the flagged genome's one
+comparison (5,505 positions), and resamples the 115 remaining species 2,000 times
+(seed 3). The published cohort has 224 comparisons and 16,561,133 positions.
+The raw read-mapping tests are unchanged; the cohort summary and bootstrap are
+recomputed from their saved per-comparison sufficient statistics.

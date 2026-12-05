@@ -15,7 +15,7 @@ matplotlib.use('Agg'); import matplotlib.pyplot as plt
 BLUE, ORANGE, AQUA, INK, MUTED, GRID, LIGHT = '#2a78d6', '#eb6834', '#1baf7a', '#0b0b0b', '#52514e', '#e4e3df', '#c9c8c3'
 plt.rcParams.update({'font.size': 8, 'font.family': 'DejaVu Sans', 'axes.spines.top': False, 'axes.spines.right': False, 'axes.edgecolor': MUTED, 'axes.labelcolor': INK,
                      'xtick.color': MUTED, 'ytick.color': MUTED, 'axes.linewidth': 0.6, 'pdf.fonttype': 42})
-COMPS = [('surface', 'Surface soil', '0 cm'), ('subsurface', 'Subsurface soil', '5-10 cm'), ('root-adjacent', 'Root-adjacent soil', '5-10 cm, at plant roots')]
+COMPS = [('surface', 'Surface soil', '0 cm'), ('subsurface', 'Shallow subsurface soil', '5-10 cm'), ('root-adjacent', 'Root-adjacent soil', '5-10 cm, at plant roots')]
 
 
 def lab(ax, s, x=-0.1): ax.text(x, 1.04, s, transform=ax.transAxes, fontsize=10, fontweight='bold', va='bottom', color=INK)
@@ -47,7 +47,7 @@ def main(D, O):
     for yy, (c, nm, dep), vv in zip(y, COMPS, v):
         b.text(vv + 4, yy, f'{vv} samples\n{C.at[c, "sites"]} sites, {C.at[c, "site_visits"]} visits', va='center', fontsize=6.5, color=INK)
     b.set_yticks(y); b.set_yticklabels([f'{nm}\n({dep})' for _, nm, dep in COMPS], fontsize=7); b.set_xlim(0, max(v) * 1.75)
-    b.set_xlabel(f'Shotgun samples (core set, n = {C.at["all", "samples"]})'); b.grid(axis='x', color=GRID, lw=0.6); b.set_axisbelow(True); lab(b, 'b', -0.55)
+    b.set_xlabel(f'Shotgun samples (transect sites, n = {C.at["all", "samples"]})'); b.grid(axis='x', color=GRID, lw=0.6); b.set_axisbelow(True); lab(b, 'b', -0.55)
     # c: family classes, share of families per set
     c = fig.add_subplot(gs[1, 1])
     classes = [('assigned function', 'Assigned function', BLUE), ('function-unassigned', 'Function-unassigned', ORANGE), ('sequence-dark', 'Sequence-dark', AQUA),

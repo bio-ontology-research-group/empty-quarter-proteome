@@ -20,7 +20,10 @@ IN, CFILE, GFILE, OUT = sys.argv[1:]; out=Path(OUT); out.mkdir(parents=True,exis
 Q=pd.read_csv(f'{IN}/q4_species_pref.tsv',sep='\t').set_index('mag')
 traits=pd.read_csv(f'{IN}/genome_traits.tsv',sep='\t').set_index('mag')
 tax=pd.read_csv(f'{IN}/taxonomy_r232.tsv',sep='\t').set_index('genome').iloc[:,-1].str.split(';',expand=True)
-strata=tax[4].where(tax[4]!='f__',tax[3])
+from taxonomy_helpers import family_strata
+strata=family_strata(tax)
+excluded=set((Path(IN)/'excluded_genomes.txt').read_text().split())
+Q.loc[Q.index.intersection(excluded), [c for c in Q if c.endswith('_all')]]=np.nan
 C=pd.read_csv(CFILE,sep='\t'); C=C[(C.rp_q<.05)&(np.sign(C.rp_t)==np.sign(C.screen_t))].copy()
 keep=set(C.family); carriers={}
 with gzip.open(f'{IN}/og_by_species.tsv.gz','rt') as f:

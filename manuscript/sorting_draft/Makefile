@@ -32,6 +32,8 @@ analyses: quick-tests tests
 	$(MAKE) verify-tests
 	$(MAKE) figures
 	$(MAKE) supporting-analyses
+	$(MAKE) batch-summary
+	$(MAKE) effects
 	$(MAKE) publication-tables
 	$(MAKE) checks
 
@@ -83,9 +85,15 @@ verify-tests: tests
 
 checks:
 	$(PYTHON) checks.py $(RESULTS) expected_numbers.tsv
+	$(PYTHON) validate_publication.py $(RESULTS)
+
+effects:
+	$(PYTHON) effect_sizes.py $(INPUT) $(RESULTS)/habitat_marker_candidates.tsv.gz $(RESULTS)/marker_biology/marker_function_groups.tsv $(RESULTS)/effects
 
 publication-tables:
 	$(PYTHON) publish_tables.py $(RESULTS) > $(RESULTS)/publication_tables.log
+	$(PYTHON) publish_remaining_tables.py $(RESULTS)
+	$(PYTHON) manuscript_numbers.py $(RESULTS)
 
 # ---------------------------------------------------------------- manuscript
 paper:
@@ -136,7 +144,8 @@ composition:
 	$(PYTHON) hydrophilic_within_lineage.py $(INPUT)/composition_by_genome.tsv $(INPUT)/excluded_genomes.txt > $(RESULTS)/composition/within_lineage.txt
 # Delete only products whose complete recipes are available from the shipped inputs.
 clean: clean-paper
-	rm -rf $(RESULTS)/tests $(RESULTS)/overview
+	rm -rf $(RESULTS)/tests
+	rm -f $(RESULTS)/overview/sites.tsv $(RESULTS)/overview/compartments.tsv $(RESULTS)/overview/family_classes.tsv
 	rm -f $(RESULTS)/composition_by_class.tsv $(RESULTS)/site_resample_intervals.tsv $(RESULTS)/lineage_replication.tsv $(RESULTS)/screen_splits.log $(RESULTS)/loci_figure_occurrences.tsv.gz
 
 .PHONY: supporting-analyses
@@ -144,5 +153,18 @@ supporting-analyses: composition
 	mkdir -p $(RESULTS)/repair $(RESULTS)/mutation
 	$(PYTHON) repair_rebuild.py $(INPUT)/repair_genome_counts.tsv $(RESULTS)/repair
 	$(PYTHON) population_summary.py $(INPUT)/population_gene_power.tsv $(RESULTS)
+	$(PYTHON) allele_summary.py $(INPUT) $(RESULTS)
 	$(PYTHON) mutation_summary.py $(INPUT) $(RESULTS)/mutation
 	$(PYTHON) spectrum_by_compartment.py $(INPUT)/mutation_spectrum.tsv.gz > $(RESULTS)/mutation/six_classes.txt
+
+.PHONY: effects batch-summary
+batch-summary:
+	$(PYTHON) batch_checks.py $(INPUT) $(INPUT)/library_batches.tsv $(RESULTS)/batch > $(RESULTS)/batch_rebuild.log
+	cp $(RESULTS)/batch/preferences_batch.tsv $(RESULTS)/batch_preferences_batch.tsv
+	cp $(RESULTS)/batch/pairs_bray_curtis_summary.tsv $(RESULTS)/batch_pairs_bray_curtis_summary.tsv
+	cp $(RESULTS)/batch/variance_visit_batch.tsv $(RESULTS)/batch_variance_visit_batch.tsv
+	$(PYTHON) sens_prefs.py $(INPUT) $(RESULTS)/batch/test-input --batches $(INPUT)/library_batches.tsv --within-batch > $(RESULTS)/batch/preferences.log
+	$(PYTHON) habitat_markers.py $(RESULTS)/batch/test-input $(RESULTS)/batch/screen --cov completeness,contamination,size --cov-both --perm 0 --splits 0 > $(RESULTS)/batch/screen.log
+	$(PYTHON) tree_markers.py $(RESULTS)/batch/test-input $(INPUT)/bac120.tree $(INPUT)/ar53.tree $(RESULTS)/batch/screen.tsv.gz $(RESULTS)/batch/tree > $(RESULTS)/batch/tree.log
+	$(PYTHON) batch_marker_overlap.py $(RESULTS)/habitat_tests_by_family.tsv.gz $(RESULTS)/batch/screen.tsv.gz $(RESULTS)/batch/tree.tsv.gz $(RESULTS)/batch_marker_overlap.tsv
+	$(PYTHON) second_pass_summary.py $(INPUT) $(RESULTS)

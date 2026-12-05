@@ -4,6 +4,10 @@ from pathlib import Path
 import pandas as pd,numpy as np
 R=Path(sys.argv[1]);O=R/'generated';O.mkdir(exist_ok=True)
 def esc(s): return str(s).replace('_',r'\_').replace('&',r'\&').replace('%',r'\%')
+def math_numbers(value):
+ return re.sub(r'(?<![A-Za-z0-9])-(?=\d)', r'\\ensuremath{-}', str(value))
+def domain_label(value):
+ return esc(re.sub(r' (?:PF|TIGR)\d+.*','',str(value))).replace('none (E<=1e-3)',r'unassigned ($E \le 10^{-3}$)')
 def write(name,rows): (O/name).write_text('\n'.join('{' + str(r[0]) + '} & ' + ' & '.join(map(str,r[1:]))+r' \\' for r in rows)+'\n')
 J=json.loads((R/'revision_counts.json').read_text());I=pd.read_csv(R/'site_resample_intervals.tsv',sep='\t');print('INTERVALS',I.to_string(index=False))
 species_labels={'RS':'root-adjacent vs surface','RD':'root-adjacent vs subsurface','DS':'subsurface vs surface','km':'position along transect'}
@@ -26,13 +30,13 @@ U=S[S['class']=='match, no function'];print('SHORTLIST',len(U),U.family.nunique(
 D=L.set_index('family');rows=[]
 for _,r in U.iterrows():
  lit=D.loc[r.family];cat=str(lit.lit_class)
- rows.append([{'RS':'R/S','RD':'R/D','DS':'D/S','km':'Transect'}[r.variable]+' ('+({'RS':{'+' :'R','-':'S'},'RD':{'+':'R','-':'D'},'DS':{'+':'D','-':'S'},'km':{'+':'east','-':'west'}}[r.variable][r.direction])+')',*[f'{r[k]:.1f}' for k in ['screen_t','tree_t','rp_t']],f'{100*r.site_support:.0f}'+r'\%',f'{r.species} ({r.phyla})',esc(re.sub(r' (?:PF|TIGR)\d+.*','',str(lit.pfam_tigrfam_2026)))+' ('+cat+')'])
+ rows.append([{'RS':'R/S','RD':'R/D','DS':'D/S','km':'Transect'}[r.variable]+' ('+({'RS':{'+' :'R','-':'S'},'RD':{'+':'R','-':'D'},'DS':{'+':'D','-':'S'},'km':{'+':'east','-':'west'}}[r.variable][r.direction])+')',*[math_numbers(f'{r[k]:.1f}') for k in ['screen_t','tree_t','rp_t']],f'{100*r.site_support:.0f}'+r'\%',f'{r.species} ({r.phyla})',domain_label(lit.pfam_tigrfam_2026)+' ('+cat+')'])
 write('shortlist_rows.tex',rows)
 E=pd.read_csv(R/'effects/function_effects.tsv',sep='\t');rows=[]
 for _,r in E.iterrows():
  if r.variable=='km':val=f'{r.median_difference:.0f} ({r.ci_low:.0f} to {r.ci_high:.0f})';unit='km'
  else:val=f'{10**r.median_difference:.2f} ({10**r.ci_low:.2f} to {10**r.ci_high:.2f})';unit='fold'
- rows.append([esc(r['function']),{'RS':'R/S','RD':'R/D','DS':'D/S','km':'Transect'}[r.variable],r.direction,r.taxonomic_families,val+' '+unit])
+ rows.append([esc(r['function']),{'RS':'R/S','RD':'R/D','DS':'D/S','km':'Transect'}[r.variable],'$'+r.direction+'$',r.taxonomic_families,math_numbers(val)+' '+unit])
 write('effect_rows.tex',rows)
 print('TOP_TAXA',T.markers_main_carrier.sum());print('GENERA',pd.read_csv(R/'marker_biology/marker_taxa_genus.tsv',sep='\t').head(5).to_string(index=False))
 C=pd.read_csv(R/'habitat_marker_candidates.tsv.gz',sep='\t');C=C[(C.rp_q<.05)&(np.sign(C.rp_t)==np.sign(C.screen_t))]

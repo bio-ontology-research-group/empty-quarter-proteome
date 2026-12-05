@@ -9,7 +9,7 @@
 
 \begin{figure}[p]\centering
 \includegraphics[width=0.92\textwidth]{figures/sorting/fig_sorting_repertoire.pdf}
-\caption{\textbf{Predicted anchoring and structures of the widespread exported sequence-dark families of Thermoplasmatota.} \textbf{a}, Anchoring class of the 981 exported sequence-dark families and of 1,197 equally widespread exported families with a UniRef50 match; numbers beside the bars are families. \textbf{b}, Outcome of structure prediction for the 981 families. \textbf{c}, Class of the best AlphaFold Database match for the 616 families with a confident model and such a match. Methods give the definitions.}
+\caption{\textbf{Predicted anchoring and structures of the widespread exported sequence-dark families of Thermoplasmatota.} \textbf{a}, Anchoring class of the \Result{structure_total} exported sequence-dark families and of 1,197 equally widespread exported families with a UniRef50 match; numbers beside the bars are families. \textbf{b}, Outcome of structure prediction for the \Result{structure_total} families. \textbf{c}, Class of the best AlphaFold Database match for the 616 families with a confident model and such a match. Methods give the definitions.}
 \label{fig:repertoire}
 \end{figure}
 
@@ -17,49 +17,49 @@
 
 \subsection*{Supplementary Note S1. Populations of a species in the compartments of a site}
 
-If populations of one species also differed between the compartments of a site, gene and allele frequencies within species would carry part of the habitat signal, and a comparison of gene content among species would miss it. We therefore compared populations of the same species between the compartments of a site at the level of sequencing reads. Reads of all samples were mapped to one genome for each of 297 common bacterial species. For the 34 to 49 species per contrast that were covered at least fivefold in both compartments at six or more sites, we compared the relative coverage of each gene (317,939 tests) and the allele frequency at each variable position (16.6 million tests) between the compartments of a site, with sites as replicates. Tests with $P<0.05$ were barely more frequent than when the sign of the difference at each site was assigned at random: 4.7 to 5.3\% against 4.3 to 4.6\% for gene coverage, and 0.55\% against 0.44\% for allele frequencies. A twofold difference in relative coverage present at every site gave $P<0.05$ for 92\% of genes when added to the data, and the observed excess corresponds to 0.7\% of genes carrying such a difference (95\% interval 0.4 to 0.9\% from resampling the 65 species) and to 0.1 to 0.3\% of variable positions.
+If populations of one species also differed between the compartments of a site, gene and allele frequencies within species would carry part of the habitat signal, and a comparison of gene content among species would miss it. We therefore compared populations of the same species between the compartments of a site at the level of sequencing reads. Reads of all samples were mapped to one genome for each of 297 common bacterial species. For the 34 to 49 species per contrast that were covered at least fivefold in both compartments at six or more sites, we compared the relative coverage of each gene (\Result{population_gene_tests} tests) and the allele frequency at each variable position (16.6 million tests) between the compartments of a site, with sites as replicates. Tests with $P<0.05$ were barely more frequent than when the sign of the difference at each site was assigned at random: 4.7 to 5.3\% against 4.3 to 4.6\% for gene coverage, and \Result{allele_observed_pct}\% against \Result{allele_null_pct}\% for allele frequencies. A twofold difference in relative coverage present at every site gave $P<0.05$ for 92\% of genes when added to the data, and the observed excess corresponds to 0.7\% of genes carrying such a difference (95\% interval 0.4 to 0.9\% from resampling the \Result{population_genomes} species) and to 0.1 to 0.3\% of variable positions.
 
-The main text reports the share of tests with $P<0.05$ because few tests pass correction for multiple testing at the number of sites available. In the 54 comparisons of a species between two compartments that included ten or more sites (29 species, 142,154 gene tests), 55\% of the genes with an added twofold difference passed correction when 1\% of the genes of a genome carried it, which corresponds to about 780 genes; 22 genes passed in the data, all between shallow subsurface and surface soil. In the 57 comparisons with six to eight sites, the smallest attainable $P$ value of the test exceeded the level required after correction, and none of the added differences passed. The number of alleles passing correction was zero. For allele frequencies (225 comparisons of 116 species), a frequency difference at every site that corresponds to a change from 50\% to 60\% gave $P<0.05$ for 59\% of the positions and a change from 50\% to 69\% for 79\%; the observed excess corresponds to 0.19\% of positions with the smaller difference (95\% interval over species 0.10 to 0.28\%) and to 0.14\% with the larger (0.08 to 0.22\%). With millions of positions per species, 2\% of such positions passed correction, at this sampling depth. Of the reproducibility tests, the highest agreement of direction between subsets of campaigns was obtained for root-adjacent against surface soil (56\%; correlation of the differences 0.19), which indicates a small reproducible component in this contrast.
+The main text reports the share of tests with $P<0.05$ because few tests pass correction for multiple testing at the number of sites available. In the 54 comparisons of a species between two compartments that included ten or more sites (29 species, 142,154 gene tests), 55\% of the genes with an added twofold difference passed correction when 1\% of the genes of a genome carried it, which corresponds to about 780 genes; 22 genes passed in the data, all between shallow subsurface and surface soil. In the 57 comparisons with six to eight sites, the smallest attainable $P$ value of the test exceeded the level required after correction, and none of the added differences passed. The number of alleles passing correction was zero. For allele frequencies (\Result{allele_comparisons} comparisons of \Result{allele_species} species), a frequency difference at every site that corresponds to a change from 50\% to 60\% gave $P<0.05$ for \Result{allele_delta_0_1_power_pct}\% of the positions and a change from 50\% to 69\% for \Result{allele_delta_0_2_power_pct}\%; the observed excess corresponds to \Result{allele_delta_0_1_estimate_pct}\% of positions with the smaller difference (95\% interval over species \Result{allele_delta_0_1_low_pct} to \Result{allele_delta_0_1_high_pct}\%) and to \Result{allele_delta_0_2_estimate_pct}\% with the larger (\Result{allele_delta_0_2_low_pct} to \Result{allele_delta_0_2_high_pct}\%). With millions of positions per species, 2\% of such positions passed correction, at this sampling depth. Of the reproducibility tests, the highest agreement of direction between subsets of campaigns was obtained for root-adjacent against surface soil (56\%; correlation of the differences 0.19), which indicates a small reproducible component in this contrast.
 
 \subsection*{Supplementary Note S2. Mutation spectra of surface and shallow subsurface populations}
 
-The types of mutation that accumulate in a population give an independent test, because ultraviolet light and oxidation leave different changes in DNA. We classified 152.9 million rare variants (minor allele at a frequency of at most 20\%) of 295 species by substitution and sequence context, and compared compartments within the same species, site and visit. At silent and intergenic positions, C-to-T changes at dipyrimidine sites, the changes produced by ultraviolet light, made up 31.9\% of rare variants in surface soil and 32.4\% in shallow subsurface soil (difference $-0.5$ percentage points, 95\% interval $-0.8$ to $-0.2$; 125 species, 27 sites). Tandem CC-to-TT changes occurred at 4.3 per 10,000 CC dinucleotides in surface soil and at 4.8 in shallow subsurface soil, with an interval for the difference that included zero. The share of C-to-A changes, the main product of oxidised guanine, differed by 0.6\% between the two ($P=0.55$), and none of the six substitution classes differed by more than 3\% between surface and shallow subsurface soil. Differences between root-adjacent and surface soil were larger, up to 6\% for a substitution class, and opposite to the direction expected from sunlight: dipyrimidine C-to-T changes made up 32.8\% of rare variants in root-adjacent soil and 31.8\% in surface soil (37 sites). Rare variants reflect mutation together with repair, selection and migration. Surface and shallow subsurface rare-variant spectra differed by at most 3\% across the six substitution classes, with dipyrimidine C-to-T changes 0.5 percentage points lower at the surface.
+The types of mutation that accumulate in a population give an independent test, because ultraviolet light and oxidation leave different changes in DNA. We classified 152.9 million rare variants (minor allele at a frequency of at most 20\%) of \Result{mutation_species} species by substitution and sequence context, and compared compartments within the same species, site and visit. At silent and intergenic positions, C-to-T changes at dipyrimidine sites, the changes produced by ultraviolet light, made up 31.9\% of rare variants in surface soil and 32.4\% in shallow subsurface soil (difference $-0.5$ percentage points, 95\% interval $-0.8$ to $-0.2$; 125 species, 27 sites). Tandem CC-to-TT changes occurred at 4.3 per 10,000 CC dinucleotides in surface soil and at 4.8 in shallow subsurface soil, with an interval for the difference that included zero. The share of C-to-A changes, the main product of oxidised guanine, differed by 0.6\% between the two ($P=0.55$), and none of the six substitution classes differed by more than 3\% between surface and shallow subsurface soil. Differences between root-adjacent and surface soil were larger, up to 6\% for a substitution class, and opposite to the direction expected from sunlight: dipyrimidine C-to-T changes made up 32.8\% of rare variants in root-adjacent soil and 31.8\% in surface soil (37 sites). Rare variants reflect mutation together with repair, selection and migration. Surface and shallow subsurface rare-variant spectra differed by at most 3\% across the six substitution classes, with dipyrimidine C-to-T changes 0.5 percentage points lower at the surface.
 
 \subsection*{Supplementary Note S3. DNA repair families in desert and other soil genomes}
 
-The repair genes of these genomes lead to the same conclusion. We counted the 119 protein families of the KEGG classification of prokaryotic DNA repair \citep{kanehisa2023kegg} in the species genomes of the Rub' al-Khali, in 1,150 genomes from 11 other desert sites and in 701 genomes from 25 other soil sites (Supplementary Table~\ref{tab:repair}). A genome of the Rub' al-Khali carried 46.9 of these families on average, and a genome from the other soil sites 48.1. After accounting for phylum and genome size, the Rub' al-Khali lay 1.7 families below the mean of the other soil sites and above 4 of the 25, and 11 of the 12 desert sites lay below that mean. Nucleotide excision repair, which removes the lesions produced by ultraviolet light, comprised fewer families in each of the 12 deserts than in the average other soil (3.7 against 3.9 in the Rub' al-Khali), and a photolyase for cyclobutane pyrimidine dimers was encoded by 12\% of the Rub' al-Khali genomes and by 19\% of the genomes from other soils. The repair repertoire of the Rub' al-Khali genomes lies within the range of other soil sites.
+The repair genes of these genomes lead to the same conclusion. We counted the 119 protein families of the KEGG classification of prokaryotic DNA repair \citep{kanehisa2023kegg} in the species genomes of the Rub' al-Khali, in 1,150 genomes from 11 other desert sites and in 701 genomes from 25 other soil sites (Supplementary Table~\ref{tab:repair}). A genome of the Rub' al-Khali carried 46.9 of these families on average, and a genome from the other soil sites 48.1. After accounting for phylum and genome size, the Rub' al-Khali lay 1.7 families below the mean of the other soil sites and above 4 of the 25, and 11 of the 12 desert sites lay below that mean. Nucleotide excision repair, which removes the lesions produced by ultraviolet light, comprised fewer families in each of the 12 deserts than in the average other soil (3.7 against 3.9 in the Rub' al-Khali), and a photolyase for cyclobutane pyrimidine dimers was encoded by 12\% of the Rub' al-Khali genomes and by 19\% of the genomes from other soils. Within the desert, the companion ecology study reports a \PhotolyaseDifference{} percentage-point enrichment (95\% interval \Result{photolyase_low} to \Result{photolyase_high}) of CPD photolyase carriage in surface communities relative to shallow subsurface communities \citep{tawfiq2026companion}. The genome comparison and the community-weighted comparison describe these two spatial scales.
 
 \subsection*{Supplementary Note S4. The three tests and their calibration}
 
-Related species share both gene content and habitat, so that a comparison among species has to separate habitat from ancestry. We used the 125,798 protein families present in at least 20 species. For each family and each of four habitat variables (the three compartment preferences and the transect position), we tested whether species carrying the family differ in habitat from species of the same taxonomic family that lack it, after removing the effects of genome completeness, contamination and estimated genome size from both the habitat variable and the presence of the family.
+Related species share both gene content and habitat, so that a comparison among species has to separate habitat from ancestry. We used the \Result{families_ge20_species} protein families present in at least 20 species. For each family and each of four habitat variables (the three compartment preferences and the transect position), we tested whether species carrying the family differ in habitat from species of the same taxonomic family that lack it, after removing the effects of genome completeness, contamination and estimated genome size from both the habitat variable and the presence of the family.
 
-At a false discovery rate of 5\%, the screen returned 2,448 to 4,869 families per habitat variable and 10,564 for at least one (Fig.~\mainref{fig:markers}a; Table~\mainref{tab:markers}). Replication across disjoint sets of taxonomic families quantified how often strong associations retained their direction (Fig.~\mainref{fig:markers}c).
+At a false discovery rate of 5\%, the screen returned \Result{screen_DS} to \Result{screen_RD} families per habitat variable and \Result{screen_any} for at least one (Fig.~\mainref{fig:markers}a; Table~\mainref{tab:markers}). Replication across disjoint sets of taxonomic families quantified how often strong associations retained their direction (Fig.~\mainref{fig:markers}c).
 
-The phylogenetic-contrast test returned 1,334, 1,461, 499 and 996 families for root-adjacent against surface, root-adjacent against shallow subsurface, shallow subsurface against surface, and transect position, respectively. Across variables, 3,584 families passed this test and 1,313 passed both tests for the same variable and direction. Four further family--variable associations passed both tests with opposite directions. The two tests weight comparisons at different depths of ancestry.
+The phylogenetic-contrast test returned 1,334, 1,461, 499 and 996 families for root-adjacent against surface, root-adjacent against shallow subsurface, shallow subsurface against surface, and transect position, respectively. Across variables, \Result{tree_any} families passed this test and \Result{two_test_any} passed both tests for the same variable and direction. Four further family--variable associations passed both tests with opposite directions. The two tests weight comparisons at different depths of ancestry.
 
-The calibration experiments used the full catalogue of 5,438 genomes. We calibrated both tests and their combination against habitat variables that follow the phylogeny and are unrelated to gene content. We simulated each habitat variable on the trees by Brownian motion, alone or mixed with independent variation, assigned the simulated values to the species with an observed value and repeated both tests (30 simulations for each of five shares of phylogenetic variance; Supplementary Table~\ref{tab:nulls}). When the simulated habitat followed the tree completely, the screen returned a median of 9,610 families, nearly as many as with the observed preferences, and the tree test at most 2. When the simulated habitat was independent of the tree, the screen returned none and the tree test a median of 3,114. Each test alone is therefore miscalibrated under one form of ancestry, the screen when close relatives share habitat and the tree test when habitat is independent of the tree. The two tests together returned a median of 0 to 10.5 associations at every share and at most 31 in the 150 simulations, against 1,468 observed associations of a family with a habitat variable. The observed variables lie near the first case, with a phylogenetic share of 0.9 to 1.0 fitted by the tree test (Methods). The number of families returned by the screen alone is consequently uninformative, and we interpret individual families when all three tests support them.
+The calibration experiments used the full catalogue of 5,438 genomes. We calibrated both tests and their combination against habitat variables that follow the phylogeny and are unrelated to gene content. We simulated each habitat variable on the trees by Brownian motion, alone or mixed with independent variation, assigned the simulated values to the species with an observed value and repeated both tests (30 simulations for each of five shares of phylogenetic variance; Supplementary Table~\ref{tab:nulls}). When the simulated habitat followed the tree completely, the screen returned a median of 9,610 families, nearly as many as with the observed preferences, and the tree test at most 2. When the simulated habitat was independent of the tree, the screen returned none and the tree test a median of 3,114. Each test alone is therefore miscalibrated under one form of ancestry, the screen when close relatives share habitat and the tree test when habitat is independent of the tree. The two tests together returned a median of 0 to 10.5 associations at every share and at most 31 in the 150 simulations, against \Result{candidate_rows} observed associations of a family with a habitat variable. The observed variables lie near the first case, with a phylogenetic share of 0.9 to 1.0 fitted by the tree test (Methods). The screen count therefore reflects phylogenetic clustering alongside habitat signal, and we interpret individual families when all three tests support them.
 
-These simulations vary the habitat and keep the observed gene content. The complementary null keeps the observed habitat preferences and varies the genes. We simulated 125,798 families on the two trees with a threshold model, each with the number of bacterial and archaeal carriers of an observed family, and tested them against the observed preferences. Fully heritable families gave a median of 87 associations supported by both tests (range 66 to 117 in 50 simulations), 5 to 8\% of the 1,468 observed, and families of lower heritability gave fewer (Supplementary Table~\ref{tab:nulls}). The associations expected from ancestry differed among the habitat variables. With fully heritable families, the median was 38.5 for root-adjacent against surface soil (14\% of the 273 observed), 37 for root-adjacent against shallow subsurface soil (9\% of 415), 4 for shallow subsurface against surface soil (1.5\% of 263) and 8 for transect position (1.5\% of 517). The screen alone returned 7,542 associations for these unrelated families, 54\% of the 13,915 that it returned for the observed families.
+These simulations vary the habitat and keep the observed gene content. The complementary null keeps the observed habitat preferences and varies the genes. We simulated \Result{families_ge20_species} families on the two trees with a threshold model, each with the number of bacterial and archaeal carriers of an observed family, and tested them against the observed preferences. Fully heritable families gave a median of 87 associations supported by both tests (range 66 to 117 in 50 simulations), 5 to 8\% of the \Result{candidate_rows} observed, and families of lower heritability gave fewer (Supplementary Table~\ref{tab:nulls}). The associations expected from ancestry differed among the habitat variables. With fully heritable families, the median was 38.5 for root-adjacent against surface soil (14\% of the 273 observed), 37 for root-adjacent against shallow subsurface soil (9\% of 415), 4 for shallow subsurface against surface soil (1.5\% of 263) and 8 for transect position (1.5\% of 517). The screen alone returned 7,542 associations for these unrelated families, 54\% of the 13,915 that it returned for the observed families.
 
 We then added known associations to the simulated habitat. For each habitat variable, 30, 100 or 300 randomly chosen families shifted the simulated value of their carriers by 0.25 or 0.5 standard deviations of the background (20 simulations for each number of families and each share of phylogenetic variance). With a fully phylogenetic background, the two tests together recovered 20 to 42\% of the planted families that were testable and 32 to 66\% of those with the larger effect; with a background of half or no phylogenetic variance they recovered 1 to 7\%. The planted families were a minority of the families returned. Their share was 10 to 20\% with a fully phylogenetic background, 19 to 29\% with half and 29 to 100\% with none, against 0.4 to 2\% for the screen alone and 1 to 9\% for the tree test alone with a fully phylogenetic background. A genomic companion is returned when it occurs in the same genomes as a planted family; between a tenth and a third of these families had a Jaccard index of 0.3 or higher with one planted family. It can also be returned because the planted effects make the habitat variable depart from the Brownian model of the tree test; the simulation counts both cases together. The agreement of the two tests therefore removes most of the associations that arise from ancestry alone and raises the share of true families several-fold over either test. In these simulations, 66 to 76\% of the families returned were genomic companions of the planted families.
 
-We compared the two-test rule with the robust permutation test of \citet{tran2026robust}, which was designed for the anti-conservative behaviour of phylogenetic tests, on ten simulations of each setting (Supplementary Table~\ref{tab:benchmark}). Without planted families, the permutation test returned at most 9 families in these simulations, the two-test rule at most 4, and all three tests together at most one. With planted families, the permutation test was the purer test when habitat was weakly conserved. When habitat followed the tree, the two-test rule was purer with 30 or 100 planted families (9\% and 20\% planted, against 6\% and 14\%) and the two were equal with 300 (16\% and 17\%); in that setting, where both returned many families, the families returned by all three tests were purer than those of either (24 to 34\% planted, at a recovery of 17 to 43\%). On the soil preferences, the robust permutation test returned 3,399 families. It supported 875 of the 1,313 two-test candidates for the same variable and direction: 207, 317, 81 and 381 for the four variables in Table~\mainref{tab:markers}. An independent seed retained 858 of the 875 markers; adaptive shrinkage of compartment preferences retained 850. The implementation comparison on the full catalogue is described in Methods.
+We compared the two-test rule with the robust permutation test of \citet{tran2026robust}, which was designed for the anti-conservative behaviour of phylogenetic tests, on ten simulations of each setting (Supplementary Table~\ref{tab:benchmark}). Without planted families, the permutation test returned at most 9 families in these simulations, the two-test rule at most 4, and all three tests together at most one. With planted families, the permutation test was the purer test when habitat was weakly conserved. When habitat followed the tree, the two-test rule was purer with 30 or 100 planted families (9\% and 20\% planted, against 6\% and 14\%) and the two were equal with 300 (16\% and 17\%); in that setting, where both returned many families, the families returned by all three tests were purer than those of either (24 to 34\% planted, at a recovery of 17 to 43\%). On the soil preferences, the robust permutation test returned \Result{robust_test_any} families. It supported \Result{three_test_any} of the \Result{two_test_any} two-test candidates for the same variable and direction: 207, 317, 81 and 381 for the four variables in Table~\mainref{tab:markers}. An independent seed retained 858 of the \Result{three_test_any} markers; adaptive shrinkage of compartment preferences retained 850. The implementation comparison on the full catalogue is described in Methods.
 
 \subsection*{Supplementary Note S5. Stability of the markers under changes of sites, abundance measure, batch, genomes and growth rate}
 
-The uncertainty of species preferences was propagated through the screen and phylogenetic contrasts by drawing 59 sites with replacement 100 times. The 95\% interval of two-test candidate counts was 919 to 1,873, with median 1,304. Of the 875 three-test markers, 496 retained support in at least half of the draws and 154 in at least 90\%. The stable set included 37 compartment markers and 119 transect markers. With neighbouring sites resampled in blocks of three, six and ten, 124, 89 and 61 of the 154 stable families retained the 90\% threshold. For transect position, three-site blocks retained 95 of 119 stable markers and ten-site blocks retained 36. Every stable marker retained support in at least half of these block draws.
+The uncertainty of species preferences was propagated through the screen and phylogenetic contrasts by drawing 59 sites with replacement 100 times. The 95\% interval of two-test candidate counts was 919 to 1,873, with median 1,304. Of the \Result{three_test_any} three-test markers, \Result{three_test_site50} retained support in at least half of the draws and \Result{three_test_site90} in at least 90\%. The stable set included 37 compartment markers and 119 transect markers. With neighbouring sites resampled in blocks of three, six and ten, 124, 89 and 61 of the \Result{three_test_site90} stable families retained the 90\% threshold. For transect position, three-site blocks retained 95 of 119 stable markers and ten-site blocks retained 36. Every stable marker retained support in at least half of these block draws.
 
 Abundance and sampling sensitivities recomputed transect position alongside the compartment preferences (Supplementary Table~\ref{tab:sensitivity}). Renormalised abundances, exponentiated centred log-ratio weights and equal weighting of visits each retained all 119 stable transect markers. Root-adjacent libraries alone retained 107, and their visit-balanced estimate retained 108. Leaving out one campaign retained 114 to 119. Stringent mapping retained 97. The largest laboratory batch retained 59. Geographical stability therefore depends most strongly on spatial blocking and the batch-restricted sampling footprint.
 
 For compartments, centred log-ratios retained 502 of 521 markers and all 37 stable markers. Stringent mapping retained 179 and 34, respectively. Matched laboratory batches retained 200 markers and 32 stable markers; excluding libraries with an unrecorded extraction kit retained 150 and 27. Removing the same number of paired visits at random retained 273 to 340 markers across 25 draws. The batch restriction therefore changes the supported set beyond the loss associated with the number of visits alone.
 
-All three tests on genomes passing the chimerism screen retained 537 of the 875 primary markers and 149 of the 154 stable markers. With a further completeness threshold of 90\%, they retained 219 and 87, respectively. These smaller genome cohorts define the quality sensitivity of the primary set.
+All three tests on genomes passing the chimerism screen retained 537 of the \Result{three_test_any} primary markers and 149 of the \Result{three_test_site90} stable markers. With a further completeness threshold of 90\%, they retained 219 and 87, respectively. These smaller genome cohorts define the quality sensitivity of the primary set.
 
 Growth-rate adjustment compared identical genome cohorts before and after adding predicted doubling time. Among root-contrast markers supported on genomes with a prediction, 417 of 434 retained both tests after adjustment; among genomes at least 90\% complete, 125 of 146 did so. The associations therefore retain substantial support after accounting for the gRodon estimate of growth rate.
 
 \subsection*{Supplementary Note S6. Accuracy of the categories predicted from gene neighbours}
 
-Genes that stay adjacent across distant genomes frequently act in the same process \citep{overbeek1999clusters}, and we used this second source of evidence for the families that occur in fewer species. For each family present in at least five genera, we recorded the families encoded within three genes of it and counted the genera in which each neighbour recurred. To measure how reliable the inference is, we treated families with an assigned function as if they were unassigned and predicted their functional category from their neighbours. The accuracy increased with the weight of the neighbour evidence, from 20\% for the weakest to 83\% for the strongest evidence, against 7\% expected by chance (Fig.~\mainref{fig:unknown}a). A permissive rule was correct for 62\% of the 33,561 test families it covered (95\% interval 61 to 62\%), where always choosing the most frequent category would be correct for 13\%, and predicted a category for 10,623 function-unassigned and 417 sequence-dark families. A strict rule was correct for 78\% of 7,677 test families (77 to 79\%; most frequent category 19\%) and predicted a category for 1,372 and 69 families (Fig.~\mainref{fig:unknown}b).
+Genes that stay adjacent across distant genomes frequently act in the same process \citep{overbeek1999clusters}, and we used this second source of evidence for the families that occur in fewer species. For each family present in at least five genera, we recorded the families encoded within three genes of it and counted the genera in which each neighbour recurred. To measure how reliable the inference is, we treated families with an assigned function as if they were unassigned and predicted their functional category from their neighbours. The accuracy increased with the weight of the neighbour evidence, from 20\% for the weakest to 83\% for the strongest evidence, against 7\% expected by chance (Fig.~\mainref{fig:unknown}a). A permissive rule was correct for 62\% of the \Result{neighbour_permissive_test_families} test families it covered (95\% interval 61 to 62\%), where always choosing the most frequent category would be correct for 13\%, and predicted a category for \Result{neighbour_permissive_unassigned} function-unassigned and 417 sequence-dark families. A strict rule was correct for 78\% of \Result{neighbour_strict_test_families} test families (77 to 79\%; most frequent category 19\%) and predicted a category for \Result{neighbour_strict_unassigned} and 69 families (Fig.~\mainref{fig:unknown}b).
 
 The reliability of a call depends on the category that is called (Supplementary Table~\ref{tab:neighbours}). Under the permissive rule, a call of motility or energy metabolism was correct in 80\% and 76\% of cases, and a call of transcription in 20\%. Families of transcription, mostly regulators, lie next to the genes they regulate and receive the category of those genes, so that only 6\% of them were recovered. Weighted by the categories that were called for the function-unassigned families, the expected share of correct calls is 58\% under the permissive and 76\% under the strict rule.
 
@@ -75,7 +75,7 @@ Conserved gene context also reproduced published assignments for families that t
 
 \subsection*{Supplementary Note S7. The sequence-dark class and its composition}
 
-Habitat markers and conserved neighbours both require that a family occurs in many species, and sequence-dark families rarely do. Of the 419,748 sequence-dark families in the species genomes, 8,370 occurred in at least five species and 645 in at least 20; one of them was a two-test candidate and none a habitat marker. The comparison among species therefore labels function-unassigned families and leaves nearly all sequence-dark families without a label. The class is defined by the representative of a family, and we searched all 84,815 member proteins of the 8,370 families a second time. Both searches used the same release of UniRef50 and differ in their settings and in the rule for a match (Methods). When the representatives of the 645 families present in at least 20 species were searched with the settings of the member search, 201 had a match (median identity 32\%) and 444 had none. The definition of the class therefore moves about a third of these families, and the member search moves more. Among the 645 families present in at least 20 species, 290 had no member with a database match, 355 had at least one and 216 had a match for most members; the two-test candidate was among the last. The sequence-dark class is therefore an upper estimate, and 290 of the 645 widespread families remain without a detectable homologue in either search. The analyses below use the class as defined by the first search and describe what distinguishes it.
+Habitat markers and conserved neighbours both require that a family occurs in many species, and sequence-dark families rarely do. Of the \Result{families_dark_all} sequence-dark families in the species genomes, \Result{families_dark_ge5} occurred in at least five species and \Result{class_dark} in at least 20; one of them was a two-test candidate and none a habitat marker. The comparison among species therefore labels function-unassigned families and leaves nearly all sequence-dark families without a label. The class is defined by the representative of a family, and we searched all 84,815 member proteins of the \Result{families_dark_ge5} families a second time. Both searches used the same release of UniRef50 and differ in their settings and in the rule for a match (Methods). When the representatives of the \Result{class_dark} families present in at least 20 species were searched with the settings of the member search, 201 had a match (median identity 32\%) and 444 had none. The definition of the class therefore moves about a third of these families, and the member search moves more. Among the \Result{class_dark} families present in at least 20 species, 290 had no member with a database match, 355 had at least one and 216 had a match for most members; the two-test candidate was among the last. The sequence-dark class is therefore an upper estimate, and 290 of the \Result{class_dark} widespread families remain without a detectable homologue in either search. The analyses below use the class as defined by the first search and describe what distinguishes it.
 
 Two properties characterise the sequence-dark repertoire. First, it is less constrained. When genes were ranked within each genome by the ratio of protein-changing to silent variants in the population, the sequence-dark share rose from 1.5\% in the most constrained tenth of genes to 8.3\% in the least constrained tenth, and the trend was positive in each of ten phyla (odds ratio per unit of log ratio 6.9, 95\% interval 5.9 to 8.3). Second, its composition differs. Proteins that are strongly hydrophilic and rich in glycine, the composition of the hydrophilins that accumulate under water deficit \citep{garayarroyo2000hydrophilins}, made up 0.21\% of proteins with an assigned function, 1.36\% of function-unassigned proteins and 3.38\% of sequence-dark proteins (Fig.~\mainref{fig:unknown}c).
 
@@ -89,13 +89,13 @@ Exported proteins carried more protein-changing variation than internal proteins
 
 Weaker purifying selection and diversifying selection on surface proteins both raise protein-changing variation, and they leave different frequency spectra. Protein-changing variants became rarer relative to silent variants as their frequency increased, in internal and in exported genes (shared against rare variants 0.37 and 0.45 times), and fixed differences between sites were less often protein-changing than variants within sites (0.71 and 0.79 times), as expected when selection removes such variants. The excess of exported genes grew steadily with frequency, from 1.17 times at minor-allele frequencies of 5 to 10\% to 1.63 times for variants present at five or more sites. It was spread over the genes: the ratio of protein-changing to silent variants per gene was higher in exported than in internal genes at the 10th, 50th and 90th percentile of its distribution (1.68, 1.35 and 1.17 times), and a higher ratio among common or shared variants than among rare variants of the same gene, the signature of diversifying selection, was found in 0.4\% of exported and 0.5\% of internal genes ($P<0.05$; 5\% expected by chance). Exported proteins of the phylum therefore evolve under weaker purifying selection across most of their genes. Internal sequence-dark genes were as loosely constrained as exported genes with a match (ratio of protein-changing to silent rare variants 0.36 against 0.34, and 0.27 for internal genes with a match).
 
-Weaker constraint therefore accompanies the absence of a database match in exported and in internal genes, and we asked how much of the sequence-dark repertoire remains when divergence is accounted for. Of the 13,581 sequence-dark genes with population data, in 86 genomes, 2,135 were at least 600 nucleotides long and at least as constrained as the average gene of their genome; 1,169 of them (55\%) carried a predicted export signal. A model of the bit score of a homologue as a function of protein length and rate of change, adapted from \citet{weisman2020detection}, gave each of these genes a probability below 0.1 that a homologue would score below the search threshold. Raised search thresholds showed that the matches of long, constrained genes of this phylum lie closer to the detection threshold than those of bacterial genes (Supplementary Note~S9). The 2,135 genes are 10.5\% of the long, constrained genes of the phylum, against 5.7\% of such genes whose match lies between 56 and 70 bits, and part of them is expected to have homologues just below the threshold.
+Weaker constraint therefore accompanies the absence of a database match in exported and in internal genes, and we asked how much of the sequence-dark repertoire remains when divergence is accounted for. Of the 13,581 sequence-dark genes with population data, in 86 genomes, \Result{thermo_selected_genes} were at least 600 nucleotides long and at least as constrained as the average gene of their genome; \Result{thermo_selected_exported} of them (55\%) carried a predicted export signal. A model of the bit score of a homologue as a function of protein length and rate of change, adapted from \citet{weisman2020detection}, gave each of these genes a probability below 0.1 that a homologue would score below the search threshold. Raised search thresholds showed that the matches of long, constrained genes of this phylum lie closer to the detection threshold than those of bacterial genes (Supplementary Note~S9). The \Result{thermo_selected_genes} genes are 10.5\% of the long, constrained genes of the phylum, against 5.7\% of such genes whose match lies between 56 and 70 bits, and part of them is expected to have homologues just below the threshold.
 
-The exported sequence-dark genes form conserved families built largely from known folds. Of 981 exported sequence-dark families present in at least ten desert genomes, 890 had a homologue in those reference genomes, and structure prediction gave a confident model for 823, of which 772 matched a known fold (Supplementary Fig.~\ref{fig:repertoire}), in agreement with surveys of unknown families and of archaeal proteins \citep{rodriguezdelrio2024fesnov,schaeffer2026archaeal}. Most genomes encode an archaeosortase, and a seventh of the exported proteins end in the hydrophobic, basic tail of a C-terminal anchor (Supplementary Note~S10). In this phylum, the repertoire beyond the reach of the habitat tests is therefore a conserved and largely exported set of proteins under weak purifying selection, 2,135 genes by the criteria above, in a lineage with few sequenced relatives.
+The exported sequence-dark genes form conserved families built largely from known folds. Of \Result{structure_total} exported sequence-dark families present in at least ten desert genomes, 890 had a homologue in those reference genomes, and structure prediction gave a confident model for 823, of which \Result{structure_known_fold} matched a known fold (Supplementary Fig.~\ref{fig:repertoire}), in agreement with surveys of unknown families and of archaeal proteins \citep{rodriguezdelrio2024fesnov,schaeffer2026archaeal}. Most genomes encode an archaeosortase, and a seventh of the exported proteins end in the hydrophobic, basic tail of a C-terminal anchor (Supplementary Note~S10). In this phylum, the repertoire beyond the reach of the habitat tests is therefore a conserved and largely exported set of proteins under weak purifying selection, \Result{thermo_selected_genes} genes by the criteria above, in a lineage with few sequenced relatives.
 
 \subsection*{Supplementary Note S9. Check of the missed-homologue model}
 
-We checked the model on genes that have a homologue, by raising the score threshold of the search and asking which matches would then be lost. In bacteria, the model ranked the lost matches well (area under the curve 0.86 to 0.90) and underestimated their number (0.2\% predicted against 1.2\% observed for a threshold raised from 56 to 70 bits), and long, constrained genes rarely lost their match (0.2\% at 70 bits and 1.9\% at 150 bits). Fitted to the Thermoplasmatota genes themselves, the model identified the same 2,135 genes, and ranked the lost matches less well (area under the curve 0.69 to 0.74) and predicted about half of them (5.7\% against 11.7\% at 70 bits; Supplementary Table~\ref{tab:calibration}). Long, constrained Thermoplasmatota genes lost their match in 5.7\% of cases at 70 bits and in 28\% at 150 bits, so that their matches lie much closer to the detection threshold than those of bacterial genes.
+We checked the model on genes that have a homologue, by raising the score threshold of the search and asking which matches would then be lost. In bacteria, the model ranked the lost matches well (area under the curve 0.86 to 0.90) and underestimated their number (0.2\% predicted against 1.2\% observed for a threshold raised from 56 to 70 bits), and long, constrained genes rarely lost their match (0.2\% at 70 bits and 1.9\% at 150 bits). Fitted to the Thermoplasmatota genes themselves, the model identified the same \Result{thermo_selected_genes} genes, and ranked the lost matches less well (area under the curve 0.69 to 0.74) and predicted about half of them (5.7\% against 11.7\% at 70 bits; Supplementary Table~\ref{tab:calibration}). Long, constrained Thermoplasmatota genes lost their match in 5.7\% of cases at 70 bits and in 28\% at 150 bits, so that their matches lie much closer to the detection threshold than those of bacterial genes.
 
 \subsection*{Supplementary Note S10. Archaeosortases and C-terminal anchors of Thermoplasmatota}
 
@@ -124,21 +124,13 @@ An archaeosortase-family enzyme was encoded in 230 of the 237 genomes. Of the 11
 
 \clearpage
 \begin{table}[p]\centering\small
-\caption{\textbf{Families returned from ancestry alone.} Habitat variables were simulated on the trees at five shares of phylogenetic variance, unrelated to gene content (30 simulations per share), and gene families were simulated on the trees at three values of heritability and tested against the observed preferences (50 simulations each). Values are medians over simulations of the number of associations summed over the four habitat variables, with the largest value in parentheses for the two tests together; 1,465 associations were observed.}
+\caption{\textbf{Families returned from ancestry alone.} Habitat variables were simulated on the trees at five shares of phylogenetic variance, unrelated to gene content (30 simulations per share), and gene families were simulated on the trees at three values of heritability and tested against the observed preferences (50 simulations each). Values are medians over simulations of the number of associations summed over the four habitat variables, with the largest value in parentheses for the two tests together; \Result{candidate_rows} associations were observed.}
 \label{tab:nulls}
 \begin{tabular}{llrrr}
 \toprule
 Simulated & Share or heritability & Screen & Tree test & Both tests \\
 \midrule
-Habitat & 1 & 9,610 & 0 & 0 (2) \\
-Habitat & 0.95 & 5,191.5 & 36 & 5.5 (27) \\
-Habitat & 0.9 & 3,660 & 165.5 & 10.5 (31) \\
-Habitat & 0.5 & 36 & 1,199 & 3 (26) \\
-Habitat & 0 & 0 & 3,113.5 & 0 (2) \\
-\addlinespace
-Gene families & 1 & 7,541.5 & 647.5 & 87 (117) \\
-Gene families & 0.9 & 1,585.5 & 1,742 & 49 (66) \\
-Gene families & 0.8 & 401.5 & 1,926 & 19 (31) \\
+\inputtable sorting_draft/results/generated/null_rows.tex
 \bottomrule
 \end{tabular}
 \end{table}
@@ -151,41 +143,19 @@ Gene families & 0.8 & 401.5 & 1,926 & 19 (31) \\
  & & \multicolumn{3}{c}{Two-test rule} & \multicolumn{3}{c}{Permutation test} & \multicolumn{3}{c}{All three tests} \\
 Planted & Signal & Ret. & Pl. & Rec. & Ret. & Pl. & Rec. & Ret. & Pl. & Rec. \\
 \midrule
-0 & 1 & 0 & -- & -- & 2 & -- & -- & 0 & -- & -- \\
-0 & 0.5 & 2 & -- & -- & 0 & -- & -- & 0 & -- & -- \\
-0 & 0 & 0 & -- & -- & 0 & -- & -- & 0 & -- & -- \\
-30 & 1 & 339.5 & 9 & 46 & 831.5 & 6 & 63 & 141.5 & 24 & 43 \\
-30 & 0.5 & 13 & 29 & 6 & 5 & 88 & 5 & 4 & 100 & 4 \\
-30 & 0 & 1 & 88 & 1 & 1.5 & 100 & 1 & 0 & 100 & 0 \\
-100 & 1 & 425.5 & 20 & 33 & 818.5 & 14 & 45 & 217.5 & 34 & 32 \\
-100 & 0.5 & 107 & 16 & 7 & 14.5 & 84 & 5 & 12 & 86 & 4 \\
-100 & 0 & 13.5 & 46 & 2 & 4.5 & 83 & 2 & 4 & 100 & 1 \\
-300 & 1 & 938.5 & 16 & 20 & 1011 & 17 & 23 & 492 & 27 & 17 \\
-300 & 0.5 & 211 & 22 & 6 & 42.5 & 65 & 4 & 36.5 & 70 & 4 \\
-300 & 0 & 57.5 & 29 & 2 & 43 & 41 & 2 & 17.5 & 67 & 2 \\
+\inputtable sorting_draft/results/generated/benchmark_rows.tex
 \bottomrule
 \end{tabular}
 \end{table}
 \clearpage
 \begin{table}[p]\centering\small
-\caption{\textbf{Sensitivity of paired-compartment and transect markers.} Each entry gives primary markers retained for the same variable and direction, followed by stable markers in parentheses. Compartment denominators are 521 markers and 37 stable markers; transect denominators are 381 and 119. Quality rows require all three tests; other rows require the screen and phylogenetic contrasts. Spatial rows count support in at least 90\% of 100 draws. Campaign rows give the range over five omissions. Growth adjustment retains 417 of 434 root-contrast markers supported on the matched prediction cohort, and 125 of 146 on the cohort at least 90\% complete.}
+\caption{\textbf{Sensitivity of paired-compartment and transect markers.} Each entry gives primary markers retained for the same variable and direction, followed by stable markers in parentheses. Compartment denominators are 521 markers and 37 stable markers; transect denominators are 381 and 119. Quality rows require all three tests; other rows require the screen and phylogenetic contrasts. Spatial rows count support in at least 90\% of 100 draws. Campaign rows give the range over five omissions. Both transect batch restrictions select the same \TransectBatchLibraries{} libraries across \TransectBatchSites{} sites, with recorded extraction kits. Growth adjustment retains 417 of 434 root-contrast markers supported on the matched prediction cohort, and 125 of 146 on the cohort at least 90\% complete.}
 \label{tab:sensitivity}
 \begin{tabular}{p{7.5cm}rr}
 \toprule
 Variant & Compartments & Transect \\
 \midrule
-Renormalised abundances & 505 (37) & 369 (119) \\
-Centred log-ratios & 502 (37) & 366 (119) \\
-Centred log-ratios, paired detections & 498 (37) & 361 (119) \\
-Mapping at a minimum identity of 95\% & 179 (34) & 170 (97) \\
-Root-adjacent libraries & 521 (37) & 219 (107) \\
-Visits weighted equally within sites & 521 (37) & 370 (119) \\
-Root-adjacent libraries, visits weighted equally & 521 (37) & 218 (108) \\
-One campaign omitted & 230--485 (32--37) & 233--348 (114--119) \\
-Matched batch for compartments; largest batch for transect & 200 (32) & 84 (59) \\
-Batch restriction with recorded extraction kit & 150 (27) & 84 (59) \\
-Passing the chimerism screen & 305 (37) & 246 (114) \\
-Passing and at least 90\% complete & 142 (23) & 81 (65) \\
+\inputtable sorting_draft/results/generated/sensitivity_rows.tex
 \bottomrule
 \end{tabular}
 
@@ -194,9 +164,7 @@ Passing and at least 90\% complete & 142 (23) & 81 (65) \\
 \toprule
 Neighbouring sites per block & R/S & R/D & D/S & Transect \\
 \midrule
-3 & 14 of 18 & 21 of 24 & 1 of 2 & 95 of 119 \\
-6 & 12 of 18 & 21 of 24 & 1 of 2 & 61 of 119 \\
-10 & 12 of 18 & 15 of 24 & 2 of 2 & 36 of 119 \\
+\inputtable sorting_draft/results/generated/spatial_rows.tex
 \bottomrule
 \end{tabular}
 
@@ -204,8 +172,8 @@ Neighbouring sites per block & R/S & R/D & D/S & Transect \\
 \end{table}
 \clearpage
 \begingroup\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{longtable}{p{6.5cm}llrp{3.3cm}}
-\caption{\textbf{Magnitude of the functional-group associations.} Median carrier--non-carrier difference within taxonomic families, with 95\% intervals from 2,000 draws of taxonomic families. Compartment differences are ratios of enrichment between carriers and non-carriers; transect differences are kilometres eastward. R/S, R/D and D/S denote root-adjacent against surface, root-adjacent against shallow subsurface and shallow subsurface against surface. Sign gives the association direction; strata gives the number of informative taxonomic families. Descriptive effects summarise the groups in Table~\mainref{tab:biology}.}\label{tab:effects}\\
+\begin{longtable}{p{6.0cm}llrp{3.8cm}}
+\caption{\textbf{Magnitude of the functional-group associations.} Unweighted median carrier--non-carrier difference across taxonomic strata before covariate adjustment, with 95\% intervals from 2,000 draws of taxonomic strata. Compartment differences are ratios of enrichment between carriers and non-carriers; transect differences are kilometres eastward. R/S, R/D and D/S denote root-adjacent against surface, root-adjacent against shallow subsurface and shallow subsurface against surface. Sign gives the association direction; strata gives the number of informative taxonomic strata. Descriptive effects summarise the groups in Table~\mainref{tab:biology}.}\label{tab:effects}\\
 \toprule
 Function & Variable & Sign & Strata & Difference (95\% interval) \\
 \midrule\endfirsthead
@@ -219,13 +187,14 @@ Function & Variable & Sign & Strata & Difference (95\% interval) \\
 \clearpage
 \begin{table}[p]
 \centering\scriptsize
-\caption{\textbf{The 40 function-unassigned stable markers.} Function-unassigned habitat markers (supported by the screen, the tree test and the robust permutation test for the same variable and direction) that the first two tests returned in at least 90\% of 100 draws of sites; 40 families with 44 associations. Variable: R/S root-adjacent against surface, R/D root-adjacent against shallow subsurface, km position on the west--east transect; in brackets the compartment (R root-adjacent, S surface, D shallow subsurface) or end of the transect where carriers are more frequent. The 40 families form 38 groups of overlapping carrier sets (Jaccard index $\geq 0.3$, single linkage). Domain: Pfam or TIGRFAM match of the representative ($E\leq10^{-3}$). Evidence: i, domain-associated functional literature; ii, domain annotation; iii, domain-unassigned sequence.}
+\caption{\textbf{The 40 function-unassigned stable markers.} Function-unassigned habitat markers (supported by the screen, the tree test and the robust permutation test for the same variable and direction) that the first two tests returned in at least 90\% of 100 draws of sites; 40 families with 44 associations. Variable: R/S root-adjacent against surface, R/D root-adjacent against shallow subsurface, Transect position on the west--east transect; in brackets the compartment (R root-adjacent, S surface, D shallow subsurface) or end of the transect where carriers are more frequent. The 40 families form 38 groups of overlapping carrier sets (Jaccard index $\geq 0.3$, single linkage). Species counts describe carriers in the full genome catalogue; association tests use the soil cohort. Domain: Pfam or TIGRFAM match of the representative ($E\leq10^{-3}$). Evidence: i, domain-associated functional literature; ii, domain annotation; iii, domain-unassigned sequence.}
 \label{tab:shortlist}
 \begin{tabular}{@{}lrrrrll@{}}
 \toprule
-Variable & \multicolumn{3}{c}{$t$: screen, tree, permutation} & Sites & Species (phyla) & Domain (Lit.)\\
+Variable & \multicolumn{3}{c}{$t$: screen, tree, permutation} & Sites & Catalogue species (phyla) & Domain (Lit.)\\
 \midrule
 \inputtable sorting_draft/results/generated/shortlist_rows.tex
+\bottomrule
 \end{tabular}
 \end{table}
 \clearpage
@@ -241,62 +210,8 @@ Pos. & Locus tag & Coordinates & Pfam & Product in the genome release \\
 Pos. & Locus tag & Coordinates & Pfam & Product in the genome release \\
 \midrule
 \endhead
-\multicolumn{5}{p{15.6cm}}{\textit{DUF4212, example 1: Pseudomonadota}} \\
--1 & CLLEPO\_01667 & 326--2,842 (+) & Peptidase\_S8 & Serine protease, subtilisin family \\
-0 & CLLEPO\_01668 & 3,579--3,842 (+) & DUF4212 & Sodium symporter small subunit domain-containing protein \\
-+1 & CLLEPO\_01669 & 3,852--5,531 (+) & SSF & Cation acetate symporter \\
-+2 & CLLEPO\_01670 & 5,758--7,725 (+) & ACAS\_N, AMP-binding, AMP-binding\_C & Acetyl-coenzyme A synthetase \\
-+3 & CLLEPO\_01671 & 7,870--8,784 (+) & FHA, Yop-YscD\_cpl & hypothetical protein \\
-+4 & - & 8,843--9,013 (+) & - & - \\
-\addlinespace
-\multicolumn{5}{p{15.6cm}}{\textit{DUF4212, example 2: Bacteroidota, Pontibacter}} \\
--3 & JHKOHK\_01609 & 98,393--99,787 (+) & AAA\_2, ClpB\_D2-small & ATP-dependent protease ATPase subunit HslU \\
--2 & JHKOHK\_01610 & 100,150--100,380 (+) & - & hypothetical protein \\
--1 & JHKOHK\_01611 & 100,457--101,185 (+) & adh\_short & Benzil reductase ((S)-benzoin forming) \\
-0 & JHKOHK\_01612 & 101,587--101,850 (+) & DUF4212 & Sodium symporter small subunit domain-containing protein \\
-+1 & JHKOHK\_01613 & 101,880--103,571 (+) & SSF & Sodium:solute symporter \\
-+2 & JHKOHK\_01614 & 103,688--104,154 (+) & ACAS\_N, AMP-binding, AMP-binding\_C & hypothetical protein \\
-+3 & JHKOHK\_01615 & 104,297--104,503 (+) & ACAS\_N, AMP-binding, AMP-binding\_C & AMP-binding enzyme \\
-+4 & JHKOHK\_01616 & 104,497--104,742 (+) & ACAS\_N, AMP-binding, AMP-binding\_C & hypothetical protein \\
-\addlinespace
-\multicolumn{5}{p{15.6cm}}{\textit{DUF7990, example 1: Actinomycetota, Microbacterium}} \\
--3 & PMLBFF\_00458 & 31,296--32,414 (-) & Aminotran\_5 & Aminotransferase class V domain-containing protein \\
--2 & PMLBFF\_00457 & 29,665--31,053 (-) & PIN\_4, PhoH & PhoH family protein \\
--1 & PMLBFF\_00456 & 27,732--29,465 (-) & CstA, CstA\_5TM & carbon starvation protein A \\
-0 & PMLBFF\_00455 & 27,470--27,727 (-) & - & cory-CC-star protein \\
-+1 & PMLBFF\_00454 & 26,523--27,479 (-) & ArsA\_ATPase & ArsA family ATPase \\
-+2 & PMLBFF\_00453 & 25,996--26,490 (+) & TPR\_5 & Tetratrico peptide repeat group 5 domain-containing protein \\
-+3 & PMLBFF\_00452 & 24,464--25,858 (+) & FumaraseC\_C, Lyase\_1 & Fumarate hydratase class II \\
-+4 & PMLBFF\_00451 & 23,740--24,411 (+) & Pro\_CA & Carbonic anhydrase \\
-\addlinespace
-\multicolumn{5}{p{15.6cm}}{\textit{DUF7990, example 2: Bacillota}} \\
--3 & - & 1--471 (-) & - & - \\
--2 & NKPBIN\_01488 & 654--1,427 (+) & adh\_short\_C2 & glucose 1-dehydrogenase [NAD(P)(+)] \\
--1 & NKPBIN\_01489 & 1,564--3,297 (+) & CstA, CstA\_5TM & Carbon starvation protein A \\
-0 & NKPBIN\_01490 & 3,358--3,615 (+) & - & DNA helicase \\
-+1 & NKPBIN\_01491 & 3,627--4,568 (+) & ArsA\_ATPase & Arsenical pump-driving ATPase \\
-+2 & NKPBIN\_01492 & 4,565--5,542 (+) & ADH\_N, ADH\_zinc\_N & Enoyl reductase (ER) domain-containing protein \\
-+3 & NKPBIN\_01493 & 5,681--7,060 (-) & MFS\_1, MFS\_4, Sugar\_tr & Major facilitator superfamily (MFS) profile domain-containing protein \\
-+4 & NKPBIN\_01494 & 7,202--8,317 (-) & Meth\_synt\_2 & Uncharacterized protein YxjH \\
-\addlinespace
-\multicolumn{5}{p{15.6cm}}{\textit{Family beside the alcohol dehydrogenase, example 1: Actinomycetota, Phytohabitans}} \\
--3 & LBFPBF\_05917 & 3,421--3,762 (+) & SpoIIE & hypothetical protein \\
--2 & LBFPBF\_05916 & 2,904--3,047 (-) & ADH\_N, ADH\_N\_assoc, ADH\_zinc\_N & hypothetical protein \\
--1 & LBFPBF\_05915 & 1,900--2,907 (-) & ADH\_N, ADH\_N\_assoc, ADH\_zinc\_N & Alcohol dehydrogenase GroES domain-containing protein \\
-0 & LBFPBF\_05914 & 1,315--1,881 (-) & - & MYXO-CTERM domain-containing protein \\
-+1 & LBFPBF\_05913 & 838--1,398 (+) & Cytochrom\_B\_N\_2 & hypothetical protein \\
-+2 & - & 2--64 (-) & - & - \\
-\addlinespace
-\multicolumn{5}{p{15.6cm}}{\textit{Family beside the alcohol dehydrogenase, example 2: Acidobacteriota, DATMER01}} \\
--3 & NFHINB\_01449 & 681,443--682,279 (+) & Polyketide\_cyc2 & Activator of Hsp90 ATPase-like ue 1/2-like C-terminal domain-containing protein \\
--2 & NFHINB\_01448 & 680,835--681,446 (+) & HTH\_20 & DNA-binding transcriptional ArsR family regulator \\
--1 & NFHINB\_01447 & 679,549--680,700 (-) & ADH\_N, ADH\_N\_assoc, ADH\_zinc\_N & Alcohol dehydrogenase \\
-0 & NFHINB\_01446 & 678,957--679,532 (-) & - & hypothetical protein \\
-+1 & NFHINB\_01445 & 678,298--678,927 (+) & Putative\_PNPOx & Pyridoxamine 5'-phosphate oxidase N-terminal domain-containing protein \\
-+2 & NFHINB\_01444 & 675,862--678,291 (+) & HATPase\_c, HisKA, PAS\_3, PAS\_4, Response\_reg & histidine kinase \\
-+3 & NFHINB\_01443 & 674,752--675,810 (+) & Beta-lactamase & hypothetical protein \\
-+4 & NFHINB\_01442 & 672,451--674,538 (-) & GAF\_2, HATPase\_c, HisKA, Hpt, PAS, PAS\_3, PAS\_4, PAS\_9, Response\_reg, RsbRD\_N, SBP\_bac\_3 & hypothetical protein \\
-\bottomrule
+\inputtable sorting_draft/results/generated/loci_rows.tex
+
 \end{longtable}
 \endgroup
 \clearpage
@@ -309,24 +224,7 @@ Pos. & Locus tag & Coordinates & Pfam & Product in the genome release \\
  & \multicolumn{6}{c}{Permissive rule} & \multicolumn{6}{c}{Strict rule} \\
 Category & True & Rec. & Called & Corr. & Held & Unass. & True & Rec. & Called & Corr. & Held & Unass. \\
 \midrule
-Motility (N) & 1,608 & 86 & 1,715 & 80 & 72 & 338 & 733 & 94 & 767 & 90 & 85 & 98 \\
-Energy production (C) & 4,324 & 82 & 4,681 & 76 & 74 & 1,599 & 1,429 & 94 & 1,531 & 88 & 87 & 346 \\
-Carbohydrates (G) & 3,233 & 81 & 3,893 & 67 & 68 & 551 & 640 & 91 & 810 & 72 & 72 & 69 \\
-Secondary metabolites (Q) & 911 & 53 & 733 & 66 & 68 & 176 & 232 & 73 & 191 & 89 & 88 & 29 \\
-Ion transport (P) & 3,025 & 66 & 3,030 & 66 & 71 & 559 & 674 & 71 & 629 & 76 & 81 & 55 \\
-Amino acids (E) & 4,509 & 76 & 5,411 & 63 & 61 & 1,291 & 1,210 & 90 & 1,418 & 77 & 74 & 153 \\
-Translation (J) & 2,033 & 80 & 2,613 & 62 & 62 & 852 & 728 & 96 & 848 & 82 & 76 & 146 \\
-Signal transduction (T) & 1,473 & 47 & 1,207 & 58 & 61 & 494 & 131 & 42 & 101 & 55 & 75 & 38 \\
-Cell wall and membrane (M) & 2,202 & 54 & 2,094 & 57 & 60 & 768 & 302 & 58 & 295 & 59 & 69 & 79 \\
-Coenzymes (H) & 1,435 & 55 & 1,410 & 56 & 56 & 553 & 293 & 75 & 302 & 73 & 67 & 70 \\
-Replication and repair (L) & 943 & 54 & 914 & 56 & 52 & 666 & 101 & 67 & 82 & 83 & 75 & 83 \\
-Secretion (U) & 826 & 48 & 715 & 55 & 65 & 168 & 117 & 40 & 115 & 41 & 62 & 26 \\
-Lipids (I) & 1,511 & 64 & 1,892 & 51 & 43 & 621 & 250 & 85 & 310 & 69 & 57 & 58 \\
-Cell division (D) & 471 & 20 & 201 & 47 & 41 & 174 & 85 & 8 & 11 & 64 & 51 & 7 \\
-Turnover, chaperones (O) & 914 & 40 & 853 & 43 & 44 & 408 & 116 & 24 & 82 & 34 & 43 & 27 \\
-Nucleotides (F) & 628 & 40 & 602 & 42 & 42 & 309 & 94 & 58 & 94 & 58 & 63 & 38 \\
-Defence (V) & 520 & 46 & 689 & 35 & 35 & 247 & 43 & 51 & 65 & 34 & 35 & 19 \\
-Transcription (K) & 2,982 & 6 & 905 & 20 & 22 & 846 & 497 & 3 & 26 & 62 & 48 & 31 \\
+\inputtable sorting_draft/results/generated/neighbour_rows.tex
 \bottomrule
 \end{tabular}
 \end{table}
@@ -338,22 +236,7 @@ Transcription (K) & 2,982 & 6 & 905 & 20 & 22 & 846 & 497 & 3 & 26 & 62 & 48 & 3
 \toprule
 Site & Source & Genomes & Repair families & Adjusted \\
 \midrule
-Rub' al-Khali & this study & 3,465 & 46.9 & $+0.1$ \\
-Anza-Borrego, California & SPIRE & 61 & 45.6 & $+3.1$ \\
-Negev, soil crust & PRJEB36534 & 64 & 45.0 & $-0.9$ \\
-Tengger & PRJEB60065 & 900 & 41.8 & $-2.0$ \\
-Sahara & survey & 8 & 43.4 & $-2.0$ \\
-Kuwait & survey & 8 & 42.9 & $-2.6$ \\
-Mojave & survey & 35 & 40.7 & $-2.8$ \\
-Gobi & survey & 23 & 37.6 & $-3.5$ \\
-Atacama & survey & 22 & 40.7 & $-3.6$ \\
-Northern Australia & survey & 8 & 37.1 & $-4.8$ \\
-Negev & survey & 11 & 36.8 & $-5.9$ \\
-Sonora & survey & 10 & 36.7 & $-7.2$ \\
-\midrule
-Other soil, 25 sites & SPIRE & 701 & 48.1 (29.2 to 56.0) & $+1.7$ ($-1.5$ to $+5.2$) \\
-Cold and polar soil, 12 sites & SPIRE & 471 & 45.5 (38.6 to 49.6) & $+1.8$ ($-1.7$ to $+5.0$) \\
-Polar desert, 9 sites & survey & 307 & 42.4 (38.1 to 46.2) & $-0.8$ ($-2.5$ to $+1.4$) \\
+\inputtable sorting_draft/results/generated/repair_rows.tex
 \bottomrule
 \end{tabular}
 \end{table}
@@ -367,20 +250,7 @@ Polar desert, 9 sites & survey & 307 & 42.4 (38.1 to 46.2) & $-0.8$ ($-2.5$ to $
  & \multicolumn{2}{c}{70 bits} & \multicolumn{2}{c}{150 bits} & \multicolumn{2}{c}{70 bits} & \multicolumn{2}{c}{150 bits} \\
 Bin & Pred. & Obs. & Pred. & Obs. & Pred. & Obs. & Pred. & Obs. \\
 \midrule
-1 & 0.0 & 0.1 & 0.0 & 0.6 & 0.1 & 4.5 & 0.3 & 24.3 \\
-2 & 0.0 & 0.1 & 0.0 & 0.9 & 0.4 & 4.7 & 1.5 & 24.9 \\
-3 & 0.0 & 0.2 & 0.0 & 0.9 & 0.8 & 5.4 & 3.5 & 26.8 \\
-4 & 0.0 & 0.2 & 0.0 & 1.6 & 1.4 & 7.1 & 6.4 & 30.3 \\
-5 & 0.0 & 0.2 & 0.0 & 2.2 & 2.3 & 8.1 & 10.4 & 35.7 \\
-6 & 0.0 & 0.2 & 0.07 & 3.1 & 3.5 & 10.2 & 16.2 & 41.8 \\
-7 & 0.0 & 0.5 & 0.5 & 5.5 & 5.3 & 13.0 & 24.7 & 50.2 \\
-8 & 0.0 & 1.1 & 3.1 & 10.4 & 8.1 & 16.1 & 36.8 & 61.6 \\
-9 & 0.0 & 2.3 & 16.3 & 24.0 & 12.6 & 20.8 & 52.1 & 76.2 \\
-10 & 2.0 & 7.1 & 58.0 & 60.8 & 22.3 & 27.2 & 72.8 & 88.4 \\
-\midrule
-All genes & 0.2 & 1.2 & 7.8 & 11.0 & 5.7 & 11.7 & 22.5 & 46.0 \\
-AUC & \multicolumn{2}{c}{0.86} & \multicolumn{2}{c}{0.90} & \multicolumn{2}{c}{0.69} & \multicolumn{2}{c}{0.74} \\
-ECE & \multicolumn{2}{c}{1.0} & \multicolumn{2}{c}{3.2} & \multicolumn{2}{c}{6.0} & \multicolumn{2}{c}{23.6} \\
+\inputtable sorting_draft/results/generated/calibration_rows.tex
 \bottomrule
 \end{tabular}
 \end{table}

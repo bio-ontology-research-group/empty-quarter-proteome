@@ -1,0 +1,34 @@
+{
+  "external_gene_call_mode": {
+    "source": "records/external/scripts/stage3a_batch1_genecall_and_crosswalk.py",
+    "sha256": "0c95ebcb7295f121bac0b8cd4f30f5068ab1a19934624a45b910b395b6ce8bd2",
+    "finding": "Pyrodigal 3.7.1 -p meta --no-stop-codon"
+  },
+  "rnacode": {
+    "source": "records/c14_rnacode.py",
+    "sha256": "76a29b3ed532fbee70576312a7e9cc984067c0fa83857355ce3411920d96e323",
+    "finding": "RNAcode 0.3.1, num-samples 200, frame 1 positive strand"
+  },
+  "allele_genome_grouping": {
+    "source": "records/audit/eq-proteome-audit-20261123/src/code/pkg1_screen/d2_alleles.py",
+    "sha256": "a2f6ad40e8761c3544d4fc60f8bf1bd69a36a6f860548fced784f6d773a2026e",
+    "finding": "sorted genome_groups and seed 42 + genome_index*1000"
+  },
+  "allele_gene_filter": {
+    "source": "records/audit/eq-proteome-audit-20261123/src/code/pkg1_screen/_common.py",
+    "sha256": "2a8faecc6c5c7afcb664ec35e7fcc04fd853cc1f48b13c725e1a2603881e4083",
+    "finding": "partial 00, length >=300; gene_classes.tsv"
+  },
+  "structures": {
+    "source": "reproducibility/exported_repertoire_20261111/structures/results/receipt.json",
+    "finding": "Own 3,617,011-protein database; 981 families, 972 modelled, 823 confident, 772 fold matches; MMseqs2 alignments and whole/crop Foldseek parameters recorded"
+  },
+  "stringent_mapping": {
+    "source": "empty-quarter-data-repo-r5/scripts/release/rebuild_refined_mag_analyses.sbatch, map command",
+    "finding": "bowtie2/2.5.1 samtools/1.16.1 coverm/0.6.1; very-sensitive, 95% identity, 10% breadth"
+  },
+  "shrinkage": {
+    "source": "robust_permutration.py: ash_halfuniform and first-pass environment record",
+    "finding": "Python 3.11.9, SciPy 1.17.1; EM 20000, tolerance 1e-10, nullweight 10; R ashr was not used"
+  }
+}

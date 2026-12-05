@@ -59,3 +59,13 @@ The visit-matched Thermoplasmatota analysis and historical atlas figures are in
 The active manuscript tests protein-family associations with paired soil-compartment preferences and geographical distributions. Three phylogenetic tests, site and spatial-block resampling, growth and genome-quality controls, conserved gene context, and published mutant phenotypes support the interpretation. The Thermoplasmatota section characterises a lineage-specific exported repertoire. The function-atlas tables are retained as historical, unused outputs; they are not validation evidence for the active manuscript. Earlier metabolic models, virus-host claims and preliminary protein screens are archived analyses outside this paper's current claims.
 
 The reproducible entry point is `manuscript/sorting_draft/Makefile`. The active main manuscript includes its supplement, and `manuscript/supplementary.tex` builds the same supplemental material separately. Assembly, gene prediction, mapping and database-search products remain linked to the data-paper inputs and institutional archives. Public release actions require the author's approval.
+
+The second proteome revision of 5 December 2026 rebuilds descriptive effects,
+batch summaries and the allele-power cohort alongside the primary tests.
+`make analyses` runs the regression tests, checks every registered numerical
+claim, generates all manuscript tables and validates their reviewed fingerprints.
+`make paper` builds the main and standalone supplementary PDFs and rejects
+undefined references. See `notes/CORRECTIONS.md` and the compact evidence under
+`manuscript/sorting_draft/results/second_pass/` for the changes and their sources.
+The build starts from the shipped derived inputs; it does not rerun raw-read
+mapping, external genome acquisition or structure prediction.

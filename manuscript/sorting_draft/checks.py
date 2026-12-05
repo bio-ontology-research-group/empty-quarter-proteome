@@ -32,6 +32,7 @@ def opener(p): return gzip.open(p, 'rt') if p.endswith('.gz') else open(p)
 def row_widths(R):
     bad = []; n = 0
     for p in sorted(glob.glob(f'{R}/**/*.tsv', recursive=True) + glob.glob(f'{R}/**/*.tsv.gz', recursive=True)):
+        if any('/batch/'+part+'/' in p for part in ['test-input','within_batch_in']): continue
         n += 1
         with opener(p) as f:
             h = f.readline().rstrip('\n').split('\t'); w = len(h); off = {}
@@ -160,6 +161,19 @@ def recompute(R):
     row = D[(D.trait=='KEGG repair: all classes')&(D.comparison=='all')].iloc[0]
     v['repair_eq_genomes'] = int(row.eq_genomes)
     v['repair_eq_mean'] = round(float(row.eq_raw),1)
+    import json
+    from pathlib import Path
+    second=Path(R)/'second_pass/numbers.json'
+    if second.exists():v.update(json.loads(second.read_text()))
+    allele=Path(R)/'allele_numbers.json'
+    if allele.exists():
+        A=pd.read_csv(f'{R}/power_alleles_by_comparison.tsv',sep='\t')
+        if 'genome' not in A or 'V42PRr2__single_SemiBin_33' in set(A.genome):raise ValueError('Unresolved or contaminant allele comparison')
+        v.update(json.loads(allele.read_text()))
+        assert v['allele_species']==A.genome.nunique() and v['allele_positions']==int(A.n_pos.sum())
+    for _,r in pd.read_csv(f'{R}/effects/function_effects.tsv',sep='\t').iterrows():
+        if r.variable=='km' and r.direction=='+' and r['function']=='Sodium:proton exchangers':
+            for col in ['median_difference','ci_low','ci_high']:v['sodium_'+col]=round(float(r[col]))
     return v
 
 

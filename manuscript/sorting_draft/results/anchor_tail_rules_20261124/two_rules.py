@@ -10,13 +10,12 @@ import numpy as np
 import pandas as pd
 
 here = os.path.dirname(os.path.abspath(__file__))
-res = os.path.join(here, "..", "results")
-OURS = os.path.join(here, "..", "..", "surface_screen", "results", "r3_anchored.tsv.gz")
-HIS = ("/ibex/user/velazqal/eq_weekend_inputs/scratch/project/k10018/eq-protein-external-20261110/"
-       "analysis3_localisation/results/eq_protein_evidence.tsv.gz")
-PROT = "/ibex/scratch/projects/c2014/rob/metagenomics/06_darkmatter/drep_rep_proteomes"
-ENZ = os.path.join(res, "g_enzymes_desert.tsv")
-TAX = "/ibex/user/velazqal/eq_weekend_inputs/explore6/taxonomy.tsv"
+res = os.environ["ANCHOR_OUTPUT"]
+OURS = os.environ["ANCHOR_TAILS"]
+HIS = os.environ["ANCHOR_EVIDENCE"]
+PROT = os.environ["ANCHOR_PROTEOMES"]
+ENZ = os.environ["ANCHOR_ENZYMES"]
+TAX = os.environ["ANCHOR_TAXONOMY"]
 
 h = pd.read_csv(HIS, sep="\t", low_memory=False)
 o = pd.read_csv(OURS, sep="\t")

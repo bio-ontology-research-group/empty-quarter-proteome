@@ -36,4 +36,29 @@ class VerificationTests(unittest.TestCase):
         other=self.table.copy(); other.loc['a','t_RS']+=.00002
         compare(self.table,other,'fixture')
 
+class TaxonomyTests(unittest.TestCase):
+    def test_missing_orders_keep_domains_and_classes_separate(self):
+        from taxonomy_helpers import family_strata
+        tax = pd.DataFrame([
+            ['d__Bacteria','p__Pseudomonadota','c__Gammaproteobacteria','o__','f__'],
+            ['d__Archaea','p__Thermoplasmatota','c__Thermoplasmata','o__','f__'],
+            ['d__Bacteria','p__Pseudomonadota','c__Gammaproteobacteria','o__Enterobacterales','f__'],
+            ['d__Bacteria','p__Pseudomonadota','c__Gammaproteobacteria','o__Enterobacterales','f__Enterobacteriaceae']])
+        result = family_strata(tax)
+        self.assertEqual(len(set(result)),4)
+        self.assertTrue(result[0].startswith('c__Gammaproteobacteria|'))
+        self.assertTrue(result[1].startswith('c__Thermoplasmata|'))
+        self.assertEqual(result[2], 'o__Enterobacterales|Enterobacterales')
+        self.assertEqual(result[3], 'f__Enterobacteriaceae')
+
+class AlleleIdentityTests(unittest.TestCase):
+    def test_contaminant_is_removed_and_unknown_index_rejected(self):
+        from allele_summary import soil_comparisons
+        T=pd.DataFrame({'genome_index':[2,7],'n_pos':[100,5000]})
+        M=pd.DataFrame({'genome_index':[2,7],'genome':['soil','contaminant']})
+        kept=soil_comparisons(T,M,{'contaminant'})
+        self.assertEqual(list(kept.genome),['soil'])
+        self.assertEqual(int(kept.n_pos.sum()),100)
+        with self.assertRaises(ValueError):soil_comparisons(T,M.iloc[:1],{'contaminant'})
+
 if __name__=='__main__': unittest.main()

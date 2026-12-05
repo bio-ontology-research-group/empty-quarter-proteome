@@ -19,7 +19,11 @@ z = np.load(f'{IN}/sample_by_mag_coverm_relative_abundance.npz', allow_pickle=Tr
 X = sp.csr_matrix((z['data'], z['indices'], z['indptr']), shape=tuple(z['shape'])).toarray()
 D = pd.read_csv(f'{IN}/design.tsv', sep='\t', low_memory=False); D = D[D.included.astype(str).str.lower().isin(['true', '1'])]
 D = D[D.compartment.isin(['Surface', 'Deep', 'RootAdjacent'])].copy(); D['site'] = D.site.astype(int)
+from pathlib import Path
+excluded=set((Path(IN)/"excluded_genomes.txt").read_text().split())
 mags = pd.read_csv(f'{IN}/mag_index.tsv', sep='\t').mag_id.values
+soil=~np.isin(mags,list(excluded))
+X=X[:,soil]; mags=mags[soil]
 L = pd.read_csv(LB, sep='\t'); L = L[(L.assay == 'shotgun') & (~L.is_control.astype(bool))].drop_duplicates('library_id')   # first run for re-sequenced libraries
 L['ext'] = L.extraction_kit.fillna('not recorded'); L['lib'] = L.library_kit.fillna('not recorded'); L['run'] = L.run_number.astype('Int64').astype(str).replace('<NA>', 'unknown')
 D = D.merge(L[['library_id', 'ext', 'lib', 'run']], left_on='sample_id', right_on='library_id', how='left')
@@ -77,7 +81,7 @@ def pref(c1, c2, within):
             if c1 in u and c2 in u:
                 a, b = u[c1], u[c2]; total += 1
                 if within:
-                    common = sorted(set(a.batch) & set(b.batch), key=lambda x: -((a.batch == x).sum() + (b.batch == x).sum()))
+                    common = sorted(set(a.batch) & set(b.batch), key=lambda x: (-((a.batch == x).sum() + (b.batch == x).sum()),x))
                     if not common: continue
                     a = a[a.batch == common[0]]; b = b[b.batch == common[0]]
                 used += 1; ia, ib = a.index.values, b.index.values

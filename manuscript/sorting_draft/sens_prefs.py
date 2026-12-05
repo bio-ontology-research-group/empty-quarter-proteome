@@ -171,7 +171,8 @@ if a.published:
 exfiles = [x for x in [f'{IN}/excluded_genomes.txt', a.exclude] if x and os.path.exists(x)]
 if exfiles:
     ex = {x.strip() for f in exfiles for x in open(f) if x.strip()}; m = out.mag.isin(ex)
-    for k in ['RS', 'RD', 'DS', 'km']: out.loc[m, f'{k}_all'] = np.nan
+    for c in out:
+        if c.startswith(('RS_','RD_','DS_','km_')): out.loc[m,c] = 0 if c.endswith(('_n','_nsite')) else np.nan
     print('preferences set to missing for', int(m.sum()), 'genomes')
 out.to_csv(f'{OUT}/q4_species_pref.tsv', sep='\t', index=False, float_format='%.6g')
 for f in ['og_by_species.tsv.gz', 'genome_traits.tsv', 'taxonomy_r232.tsv', 'bac120.tree', 'ar53.tree']:

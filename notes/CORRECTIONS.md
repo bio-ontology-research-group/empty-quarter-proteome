@@ -835,3 +835,50 @@ assessment remains outstanding" replaced by the screen's counts; chimerism remov
 checks. Diagnostic kept in the registry only: no Thermoplasmatota representative is flagged; flagged and passing genomes
 have the same median dark fraction. "26 of 166 complete dark calls" is identical on the 22-pair and 23-pair bases
 (the excluded pair holds none); registered under the 22-pair row.
+
+## Second proteome revision, 5 December 2026
+
+The descriptive-effect calculation now uses the primary screen's progressive
+family-to-domain fallback. The bare unassigned-order label had pooled 11 genomes
+from six phyla and two domains. Rebuilding the 986 marker and 88 functional-group
+estimates changes 32 and six point estimates, respectively. All intervals are
+regenerated with the declared 2,000 draws and seed; 139 marker rows and 45 group
+rows change in at least one reported field. Eastern sodium:proton exchangers
+change from 130.437 km (95.6667–162.386) to 124.358 km (95.1418–162.220).
+The review's opening summary reversed this direction; its detailed diagnosis
+identified the correct pooling problem. Its count of 33 changed individual
+point estimates differs from the 32 obtained with the primary algorithm.
+
+The population allele-power index was recovered from the archived complete-gene
+view. The flagged contaminant contributes one comparison and 5,505 positions.
+Removing it leaves 224 comparisons of 115 species and 16,561,133 positions;
+the 0.1-unit effect estimate remains 0.19%, with its 95% upper bound changing
+from 0.28% to 0.29%. The archived full-catalogue statistics and the explicit
+genome index remain in inputs; the cohort summary and bootstrap are rebuilt.
+
+Every primary/split preference excludes the flagged genome. The campaign count
+is 2,659, the matched screen crosswalk denominator is 10,549 (20 disagreements),
+and observed family–variable associations number 1,468. Batch correlations are
+0.96–0.97, with alphabetical tie breaking matching the sensitivity producer.
+Both transect batch restrictions use 97 libraries at 37 sites. Catalogue carrier
+metadata retains the full catalogue: 36 markers, including six stable markers,
+have an excluded carrier; their association estimates use only the soil cohort.
+
+All manuscript table bodies are generated from result tables. Cold-soil adjusted
+repair has an upper site mean of 5.1 families per genome (the text printed 5.0).
+Figure 1 terminology, table inequalities, mathematical minus signs, table rules
+and interval headers are repaired. The scalar receipt expands the registered
+checks from 144 to 213; the manuscript uses generated scalar definitions and the
+build compares all 13 generated table bodies with reviewed fingerprints.
+
+Run records establish Bowtie2 2.5.1, SAMtools 1.16.1 and CoverM 0.6.1 for stringent
+mapping; the distinct population mapping remains Bowtie2 2.5.4. Shrinkage used
+Python's half-uniform implementation, not R ashr. The external Thermoplasmatota
+collection used Pyrodigal metagenomic mode; structure alignments used the
+harmonised 3,617,011-protein collection, not the public sequence-search databases.
+RNAcode, alignment, SMAG, external-reference and structural-search parameters
+are documented from their producer scripts and receipts. Author confirmation of
+unresolved database and historical model provenance remains in the manuscript.
+The virome citation follows its third revision, commit 7c573f9: fitted-lambda
+bacterial slope 0.54 (95% interval 0.41–0.68). The ecology comparison explicitly
+separates genome-level photolyase prevalence from community-weighted carriage.

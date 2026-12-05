@@ -36,16 +36,10 @@ if __name__ == '__main__':
     import glob
     T = pd.concat([pd.read_csv(f, sep='\t') for f in glob.glob(str(OUT / 'parts' / '*.tsv'))], ignore_index=True); T['genome_index'] = (T.seed - 42) // 1000
     T.to_csv(OUT / 'power_alleles_by_comparison.tsv', sep='\t', index=False, float_format='%.5g')
-    w = T.n_pos / T.n_pos.sum(); o = (T.obs_p05 * w).sum(); n0 = (T.null_p05 * w).sum()
-    with open(OUT / 'power_alleles_summary.txt', 'w') as fo:
-        fo.write(f'comparisons {len(T)}; species {T.genome_index.nunique()}; positions tested {int(T.n_pos.sum())}; passing BH q<0.1 {int(T.obs_q10.sum())}\n')
-        fo.write(f'share with P<0.05: observed {o:.4f}, with random signs {n0:.4f}\n')
-        rng = np.random.default_rng(3); gs = T.genome_index.unique(); grp = {k: v for k, v in T.groupby('genome_index')}
-        for d in DELTAS:
-            pw = (T[f'p05_d{d}'] * w).sum(); est = (o - n0) / (pw - n0); bs = []
-            for _ in range(2000):
-                Z = pd.concat([grp[k] for k in rng.choice(gs, len(gs))]); ww = Z.n_pos / Z.n_pos.sum(); bs.append((((Z.obs_p05 - Z.null_p05) * ww).sum()) / (((Z[f'p05_d{d}'] - Z.null_p05) * ww).sum()))
-            fo.write(f'delta {d}: P<0.05 for {pw:.3f} of positions; passing BH when 1% differ {(T[f"q10_f0.01_d{d}"] * w).sum():.3f}; share of positions with this difference that accounts for the excess {est:.4f} (95% over species {np.percentile(bs, 2.5):.4f} to {np.percentile(bs, 97.5):.4f})\n')
-        for lab, g in [('6 to 8 sites', T[T.n_sites_max <= 8]), ('9 or more sites', T[T.n_sites_max >= 9])]:
-            if len(g): ww = g.n_pos / g.n_pos.sum(); fo.write(f'{lab}: comparisons {len(g)}, positions {int(g.n_pos.sum())}, P<0.05 at delta 0.2: {(g["p05_d0.2"] * ww).sum():.3f}, passing BH when 1% differ: {(g["q10_f0.01_d0.2"] * ww).sum():.3f}\n')
-    print(open(OUT / 'power_alleles_summary.txt').read())
+    genes = _common.load_complete_genes(VIEW)
+    mapping = pd.DataFrame({'genome': sorted(genes.genome.unique())}).reset_index(names='genome_index')
+    mapping.to_csv(OUT / 'allele_genome_index.tsv', sep='\t', index=False)
+    T = T.merge(mapping, on='genome_index', validate='many_to_one')
+    excluded = set((Path(__file__).parent / 'inputs/excluded_genomes.txt').read_text().split())
+    from allele_summary import summarize
+    summarize(T[~T.genome.isin(excluded)], OUT)
