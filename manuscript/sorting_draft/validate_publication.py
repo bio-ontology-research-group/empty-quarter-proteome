@@ -11,7 +11,7 @@ for fn in ['sorting_draft.tex','supplementary_notes.tex']:
  if re.search(r'(?<!\d)(?:10,474|2,660|1,465)(?!\d)',s):raise ValueError('Retired numerical claim in '+fn)
 missing=used-set(values)
 if missing:raise ValueError('Unresolved numerical claims: '+str(sorted(missing)))
-defs=dict(re.findall(r'\\csname Result@([^\\]+)\\endcsname\{([^}]+)\}',(R/'generated/manuscript_numbers.tex').read_text()))
+defs=dict(re.findall(r'\\csname Result@([^\\]+)\\endcsname\{(.+)\}$',(R/'generated/manuscript_numbers.tex').read_text(),re.M))
 for key in used:
  v=values[key];expected=format_claim(key,v)
  if defs.get(key)!=expected:raise ValueError('Stale typeset value for '+key)

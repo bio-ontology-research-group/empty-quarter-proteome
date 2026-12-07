@@ -139,3 +139,13 @@ Primary significance calls use the tabulated adjusted P values (four significant
 threshold below 0.05. Raw console counts precede rounding: the screen logs 10,566 families, while the
 reported table contains 10,564. Values rounding to exactly 0.05 are excluded. The mandatory comparison
 checks the same persisted values and exact call identities, and the Methods state this numerical rule.
+
+## Measured environmental axes, mutant-fitness ablation, external deserts and companion grouping
+
+Four additional cluster analyses accompany the habitat-association suite, with scripts in
+`environmental_axes/`, `fitness_ablation/`, `external_deserts/` and `companion_benchmark/` and compact
+audited outputs in `results/environment/`, `results/fitness_ablation/`, `results/external_deserts/` and
+`results/companion_benchmark/`. `make publication-tables` and `make checks` regenerate all five main-text
+tables, all supplementary tables and every `\Result` macro directly from `results/` and verify all
+expected scalars and SHA-256 table fingerprints. Large cluster inputs are documented in `INPUTS.md` and
+their cluster entry points are printed by `make cluster`.

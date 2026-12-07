@@ -23,7 +23,7 @@ REPRO_ROOT ?= ../../reproducibility
 PAPER_OUT  ?= paper-build
 PAPER      ?= sorting_draft
 
-.PHONY: all analyses publication-tables tests summaries figures checks paper cluster siteboot nulls planted permutation mapping atlas clean-paper verify-tests
+.PHONY: all analyses publication-tables tests summaries figures checks paper cluster siteboot nulls planted permutation mapping atlas environmental fitness external companion clean-paper verify-tests
 all: analyses
 	$(MAKE) paper
 
@@ -99,7 +99,7 @@ publication-tables:
 # ---------------------------------------------------------------- manuscript
 paper:
 	mkdir -p $(PAPER_OUT)
-	cd $(PAPER_OUT) && TEXINPUTS=$(abspath ..): BIBINPUTS=$(abspath ..): latexmk -pdf -bibtex -interaction=nonstopmode -halt-on-error $(abspath ..)/$(PAPER).tex > $(abspath $(PAPER_OUT))/latexmk.out 2>&1 \
+	cd $(PAPER_OUT) && [ -f $(PAPER).bbl ] || : > $(PAPER).bbl && TEXINPUTS=.:$(abspath ..): BIBINPUTS=.:$(abspath ..): latexmk -pdf -bibtex -e '$$bibtex_use=2' -interaction=nonstopmode -halt-on-error $(abspath ..)/$(PAPER).tex > $(abspath $(PAPER_OUT))/latexmk.out 2>&1 \
 	  || { tail -30 $(abspath $(PAPER_OUT))/latexmk.out; exit 1; }
 	@if grep -E "(Reference|Citation).*undefined|There were undefined" $(PAPER_OUT)/$(PAPER).log; then \
 	  echo "undefined references or citations"; exit 1; else echo "paper: $(PAPER_OUT)/$(PAPER).pdf, no undefined references or citations"; fi
@@ -111,7 +111,7 @@ clean-paper:
 	rm -rf $(PAPER_OUT)
 
 # ---------------------------------------------------------------- cluster-scale steps (printed, not run)
-cluster: siteboot nulls planted permutation mapping atlas
+cluster: siteboot nulls planted permutation mapping atlas environmental fitness external companion
 siteboot:
 	@echo "# resampling of sites, 209 draws, one workq node, about 6 h (Shaheen III)"
 	@echo "sbatch --account=<account> --export=ALL,WORK=<scratch dir with in/>,PY=<python>,CODE=$(CURDIR) site_resample.sbatch"
@@ -133,6 +133,18 @@ atlas:
 	@echo "# comparison with the GSPA function atlas v1: sequence search of the family representatives against the atlas"
 	@echo "# representatives, then the analysis; both read their paths from environment variables (see the two files)"
 	@echo "sbatch --account=<account> gspa_map.sbatch && sbatch --account=<account> gspa_analyse.sbatch   # tables in $(RESULTS)/gspa"
+environmental:
+	@echo "# measured soil pH, field temperature, climate collinearity and proteome trait PIC tests (Shaheen III)"
+	@echo "sbatch --account=<account> environmental_axes/environment_full.sbatch   # tables in $(RESULTS)/environment"
+fitness:
+	@echo "# condition-specific Fitness Browser leave-one-species-out ablation (requires feba.db.gz on cluster)"
+	@echo "sbatch --account=<account> -p workq -N1 -t 02:00:00 --wrap '$(PYTHON) fitness_ablation/fitness.py'   # tables in $(RESULTS)/fitness_ablation"
+external:
+	@echo "# NW China pairing audit and Qaidam Basin recovery-source comparison (requires staged external MAGs)"
+	@echo "sbatch --account=<account> external_deserts/external_secondary.sbatch   # tables in $(RESULTS)/external_deserts"
+companion:
+	@echo "# 90-case conditional phylogenetic grouping benchmark, Fitch transitions and genome-wide gene proximity"
+	@echo "sbatch --account=<account> --array=0-2 companion_benchmark/benchmark_full.sbatch   # tables in $(RESULTS)/companion_benchmark"
 
 .PHONY: quick-tests composition clean
 quick-tests:

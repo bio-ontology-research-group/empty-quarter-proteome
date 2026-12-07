@@ -86,4 +86,81 @@ rows.append(['ECE']+[r'\multicolumn{2}{c}{'+f'{100*v:.1f}'+'}' for v in ece]);wr
 s='\n'.join((R/'loci_examples_table.tex').read_text().splitlines()[3:])+'\n';s=re.sub(r'; genome .*?\}\}',r'}}',s)
 s=s.replace('Family without known domain','Alcohol-dehydrogenase neighbour')
 (O/'loci_rows.tex').write_text(s)
+def mnum(val): return re.sub(r'(?<![A-Za-z0-9])-(?=\d)', r'\\ensuremath{-}', str(val))
+def fmt_p(val):
+ v=float(val)
+ if v<1e-3:
+  exp=int(np.floor(np.log10(v))); man=v/(10**exp)
+  return f'${man:.1f}\\times 10^{{{exp}}}$'
+ return f'{v:.3f}' if v<0.1 else f'{v:.2f}'
+# Supplementary Table: measured environmental axes and whole-proteome traits
+if (R/'environment').exists():
+ em=read('environment/module_effects_annotated.tsv'); ej=read('environment/joined_exposure.tsv')
+ cons36=set(em.loc[em.axis.eq('pH')&em.conservative_block_subset,'family'])
+ ax_rows=[]
+ for ax,label in [('pH','Soil pH'),('field_temperature_C',r'Field temperature ($^\circ$C)'),('mean_air_temperature_C',r'Mean air temperature ($^\circ$C)'),('mean_relative_humidity_pct',r'Mean relative humidity (\%)')]:
+  g=em[em.axis==ax]; ok=ej[ax].notna(); ns,nsi=int(ok.sum()),int(ej.loc[ok,'site'].nunique())
+  resid=100*float(g.residual_exposure_fraction.iloc[0]); ident=g.status.iloc[0]!='not identifiable'
+  c_raw=read(f'environment/{ax}_raw/combined_calls.tsv'); c_res=read(f'environment/{ax}_residual_geography/combined_calls.tsv')
+  t_raw,t_raw36=int(c_raw.three_test.sum()),int(c_raw.loc[c_raw.three_test,'family'].isin(cons36).sum())
+  t_res,t_res36=int(c_res.three_test.sum()),int(c_res.loc[c_res.three_test,'family'].isin(cons36).sum())
+  sl_sig=str(int(((g.ci_low>0)|(g.ci_high<0)).sum())) if ident else '--'
+  mse_sig=str(int((g.block_improvement_ci_low>0).sum()))
+  ax_rows.append([label,f'{ns} ({nsi})',f'{resid:.1f}','Identifiable' if ident else 'Collinear',f'{t_raw} ({t_raw36})',f'{t_res} ({t_res36})',sl_sig,mse_sig])
+ write('environment_axes',ax_rows)
+ ea=read('environment/acidic_and_OGT_traits.tsv')
+ trait_labels={'frac_pi_lt5':r'Proteome $\mathrm{pI}<5$ fraction','acidic_excess':'Acidic residue excess','pi_median':r'Median protein $\mathrm{pI}$','predicted_ogt_c':r'Predicted OGT ($^\circ$C)'}
+ axis_labels=[('pH_raw','Soil pH (raw)'),('pH_residual_geography','Soil pH (residual)'),('field_temperature_C_raw','Field temperature (raw)'),('field_temperature_C_residual_geography','Field temperature (residual)'),('mean_air_temperature_C_raw','Mean air temperature (raw)'),('mean_relative_humidity_pct_raw','Mean relative humidity (raw)')]
+ tr_rows=[]
+ for ax,alabel in axis_labels:
+  for out,olabel in trait_labels.items():
+   r=ea[(ea.axis==ax)&(ea.outcome==out)].iloc[0]
+   span=abs(float(r.ci_high)-float(r.ci_low))
+   prec=5 if span<0.001 else (4 if span<0.01 else (3 if span<0.1 else 2))
+   if float(r.ci_low)<0 and round(float(r.ci_low),prec)==0: prec=min(5,prec+1)
+   def fnum(x):
+    s=f'{float(x):.{prec}f}'
+    return s[1:] if s.startswith('-') and float(s)==0.0 else s
+   tr_rows.append([alabel,olabel,f'{int(r.n_genomes):,}',mnum(f'{fnum(r.slope)} ({fnum(r.ci_low)} to {fnum(r.ci_high)})'),fmt_p(r.q)])
+ write('environment_traits',tr_rows)
+# Supplementary Table: Fitness Browser categorical agreement and condition-specific ablation
+if (R/'fitness_ablation').exists():
+ FA=read('shortlist/fitness_agreement.tsv').set_index('rule')
+ write('fitness_categorical',[[rule.capitalize(),f"{int(FA.at[rule,'compared']):,}",f"{100*FA.at[rule,'agreement']:.1f}\\% ({100*FA.at[rule,'ci_low']:.1f} to {100*FA.at[rule,'ci_high']:.1f}\\%)",f"{100*FA.at[rule,'expected']:.1f}\\%",f"{FA.at[rule,'odds_ratio']:.2f}",fmt_p(FA.at[rule,'fisher_p'])] for rule in ['permissive','strict']])
+ FG=read('fitness_ablation/gate.tsv').set_index('condition_class'); FS=read('fitness_ablation/summary.tsv'); FH=read('fitness_ablation/heldout.tsv')
+ cl_labels={'carbon_utilisation':'Carbon utilisation','ionic_osmotic':'Ionic or osmotic stress','iron_limitation':'Iron limitation','motility':'Motility'}
+ ab_rows=[]
+ for cl in ['carbon_utilisation','ionic_osmotic','iron_limitation','motility']:
+  g=FG.loc[cl]
+  for sens,slbl in [('all','all'),('exclude_literature','excl. lit.')]:
+   r=FS[(FS.condition_class==cl)&(FS.sensitivity==sens)].iloc[0]
+   ntest=int(FH[(FH.condition_class==cl)&(FH.sensitivity==sens)].n_test.sum())
+   tested_cell=f"{ntest:,} ({int(g.positive):,})" if sens=='all' else f"{ntest:,}"
+   ab_rows.append([f"{cl_labels[cl]} ({slbl})",f"{int(g.independent_groups):,}" if sens=='all' else '--',f"{int(r.species)}",tested_cell,mnum(f"{r.brier_improvement:.6f} ({r.ci_low:.6f} to {r.ci_high:.6f})"),mnum(f"{r.precision20_improvement:.4f} ({r.precision_ci_low:.4f} to {r.precision_ci_high:.4f})")])
+ write('fitness_ablation',ab_rows)
+# Supplementary Table: 90-case conditional phylogenetic grouping benchmark
+if (R/'companion_benchmark').exists():
+ ca=read('companion_benchmark/conditional_all.tsv'); cs=read('companion_benchmark/conditional_summary.tsv')
+ cb_rows=[]
+ for _,r in cs.sort_values(['nplant','phylogenetic_share'],ascending=[True,False]).iterrows():
+  g=ca[(ca.nplant==r.nplant)&(ca['lambda']==r.phylogenetic_share)]
+  bp=g.groupby('seed').baseline_precision.mean().dropna().mean(); rp=g.groupby('seed').retained_precision.mean().dropna().mean(); rr=g.groupby('seed').retained_recall.mean().dropna().mean()
+  gain=mnum(f'{100*r.precision_gain:.2f} ({100*r.ci_low:.2f} to {100*r.ci_high:.2f})') if pd.notna(r.ci_low) else mnum(f'{100*r.precision_gain:.2f} (n=1)')
+  cb_rows.append([int(r.nplant),number(r.phylogenetic_share),int(r.replicates),f'{100*bp:.1f}',f'{100*rp:.1f}',gain,f'{100*rr:.1f}','Pass' if bool(r.gate_pass) else 'Below gate'])
+ write('cond_benchmark',cb_rows)
+# Supplementary Table: Qaidam Basin recovery-source test
+if (R/'external_deserts').exists():
+ qa=read('external_deserts/qaidam_associations.tsv')
+ q_rows=[]
+ for mode,mlbl in [('original_50pct_80cov',r'50\% identity, 80\% coverage'),('remote_30pct_50cov',r'30\% identity, 50\% coverage')]:
+  gm=qa[(qa['mode']==mode)&qa.marker&qa.tested]; gc=qa[(qa['mode']==mode)&(~qa.marker)&qa.tested]
+  ge=gm[gm.original_direction==1]
+  q_rows.append([mlbl,f'{len(gm):,}',int((gm.q<.05).sum()),f'{gm.q.min():.3f}',f'{len(gc):,}',int((gc.q<.05).sum()),f'{int(ge.concordant.sum())}/{len(ge)} ({100*ge.concordant.mean():.1f}\\%)'])
+ write('qaidam',q_rows)
+ qe_rows=[]
+ for flbl,fid in [('DUF4212','V57PRr2__single_SemiBin_158_sub::V57PRr2_527776_33'),('DUF7990','V57PRr2__self_SemiBin_108::V57PRr2_115942_2'),('ADH neighbour','48PRr1__SemiBin_201::48PRr1_1365832_18')]:
+  for mode,mlbl in [('original_50pct_80cov',r'50\%/80\%'),('remote_30pct_50cov',r'30\%/50\%')]:
+   r=qa[(qa['mode']==mode)&(qa.family==fid)].iloc[0]
+   qe_rows.append([flbl,mlbl,int(r.carriers),mnum(f'{r.log_reported_EC_difference:.2f} ({r.ci_low:.2f} to {r.ci_high:.2f})'),f'{r.q:.2f}'])
+ write('qaidam_examples',qe_rows)
 print('Generated all supplementary table bodies')

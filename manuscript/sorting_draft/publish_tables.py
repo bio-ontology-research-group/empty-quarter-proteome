@@ -56,3 +56,32 @@ if (R/'sensitivity/revision_membership.tsv.gz').exists():
 # Expected values are regenerated only after analysis. The old/new receipt is retained for review.
 import checks
 v=checks.recompute(str(R));(O/'checked_numbers.json').write_text(json.dumps(v,indent=2)+'\n')
+# Compact main-text tables introduced to move numerical enumerations out of running prose.
+write('species_sorting_rows.tex',[
+ ['Root-adjacent vs surface',f"{v['RS_preference_species']:,}",f"{v['RS_tenfold_species']:,}",f"{v['RS_split_correlation']:.2f}",'--',f"{v['batch_RS_r']:.2f}"],
+ ['Root-adjacent vs shallow subsurface',f"{v['RD_preference_species']:,}",f"{v['RD_tenfold_species']:,}",f"{v['RD_split_correlation']:.2f}",'--',f"{v['batch_RD_r']:.2f}"],
+ ['Shallow subsurface vs surface',f"{v['DS_preference_species']:,}",f"{v['DS_tenfold_species']:,}",f"{v['DS_split_correlation']:.2f}",'--',f"{v['batch_DS_r']:.2f}"],
+ ['Position along transect',f"{v['transect_eligible_species']:,}",'--','--',f"{v['campaign_correlation']:.2f}",'--']])
+me=pd.read_csv(R/'effects/marker_effects.tsv',sep='\t').set_index(['family','variable'])
+ex_rows=[]
+for label,fid,key,arr_lbl,arr_val,direction in [
+ ('DUF4212','V57PRr2__single_SemiBin_158_sub::V57PRr2_527776_33','duf4212','Upstream of ActP-type symporter',v['lociFig_DUF4212_1:SSF'],'East'),
+ ('DUF7990','V57PRr2__self_SemiBin_108::V57PRr2_115942_2','duf7990','Between CstA and ArsA',v['lociFig_DUF7990_-1:CstA,CstA_5TM;1:ArsA_ATPase'],'East'),
+ ('ADH neighbour','48PRr1__SemiBin_201::48PRr1_1365832_18','adh','Downstream of Zn-ADH',v['lociFig_Family without known domain_-1:ADH_N,ADH_N_assoc,ADH_zinc_N'],'West')]:
+ cr=C[(C.family==fid)&(C.variable=='km')].iloc[0]; er=me.loc[(fid,'km')]
+ fg_key='Family without known domain' if key=='adh' else label
+ sp_n=v[f'lociFig_{fg_key}_genomes']; ph_n=v[f'lociFig_{fg_key}_phyla']
+ lmin,lmax=v[f'{key}_length_min'],v[f'{key}_length_max']
+ shift=math_numbers(f'{er.median_difference:.0f} ({er.ci_low:.0f} to {er.ci_high:.0f}; {int(er.taxonomic_families)})')
+ ex_rows.append([label,f'{direction} ({100*cr.site_support:.0f}\\%)',f'{sp_n:,} ({ph_n})',f'{lmin}--{lmax}',f'{arr_lbl} ({arr_val})',shift])
+write('examples_rows.tex',ex_rows)
+write('dark_repertoire_rows.tex',[
+ ['Hydrophilic, glycine-rich share','Sequence-dark vs assigned proteins',f"{v['hydro_dark_pct']:.2f}\\% vs {v['hydro_assigned_pct']:.2f}\\% (unassigned {v['hydro_unassigned_pct']:.2f}\\%)"],
+ ['Hydrophilic odds ratio (within family)','All hot deserts vs other soils',f"{v['hydro_desert_or']:.2f} ({v['hydro_desert_or_low']:.2f} to {v['hydro_desert_or_high']:.2f})"],
+ ['Hydrophilic odds ratio (within family)','External hot deserts vs other soils',f"{v['hydro_external_or']:.2f} ({v['hydro_external_or_low']:.2f} to {v['hydro_external_or_high']:.2f})"],
+ ['Sequence-dark gene share (median)','Thermoplasmatota vs other lineages',f"{v['thermo_dark_median_pct']:.1f}\\% vs {v['other_archaea_dark_median_pct']:.1f}\\% archaea, {v['bacteria_dark_median_pct']:.1f}\\% bacteria"],
+ ['Signal-peptide odds ratio','Desert Thermoplasmatota (dark vs matched)',f"{v['thermo_sp_or']:.1f} ({v['thermo_sp_or_low']:.1f} to {v['thermo_sp_or_high']:.1f})"],
+ ['Signal-peptide odds ratio','External same-order Thermoplasmatota',f"{v['thermo_ext_sp_or']:.1f} ({v['thermo_ext_sp_or_low']:.1f} to {v['thermo_ext_sp_or_high']:.1f})"],
+ ['Exported/internal variant ratio (mature)','Rare within-site variants',f"{v['thermo_pnps_rare']:.2f} ({v['thermo_pnps_rare_low']:.2f} to {v['thermo_pnps_rare_high']:.2f})"],
+ ['Exported/internal variant ratio (mature)','Variants shared across sites',f"{v['thermo_pnps_shared']:.2f} ({v['thermo_pnps_shared_low']:.2f} to {v['thermo_pnps_shared_high']:.2f})"],
+ ['Structural fold matches','Confident exported sequence-dark models',f"{v['structure_known_fold']:,} of {v['structure_confident']:,}"]])

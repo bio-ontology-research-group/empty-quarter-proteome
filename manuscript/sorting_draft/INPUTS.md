@@ -89,3 +89,22 @@ comparison (5,505 positions), and resamples the 115 remaining species 2,000 time
 (seed 3). The published cohort has 224 comparisons and 16,561,133 positions.
 The raw read-mapping tests are unchanged; the cohort summary and bootstrap are
 recomputed from their saved per-comparison sufficient statistics.
+
+## Measured environmental axes, mutant-fitness ablation, external deserts and companion grouping
+
+Compact audited outputs for four additional cluster analyses are shipped under `results/environment/`,
+`results/fitness_ablation/`, `results/external_deserts/` and `results/companion_benchmark/`, and their
+scripts live in `environmental_axes/`, `fitness_ablation/`, `external_deserts/` and `companion_benchmark/`.
+Their large upstream inputs remain on Shaheen III (read-only cluster copies) and are outside the default
+local rebuild:
+
+| Analysis | Large cluster input | Origin / location |
+|---|---|---|
+| Environmental axes | `ph_accepted_measurements.tsv`, `environmental_measurements_curated.tsv`, `climate_site_summary.tsv`, `predicted_ogt.tsv` | Data-paper environmental metadata and companion thermal-prior OGT predictions (Shaheen III `/project/k10018/` and companion packages) |
+| Mutant-fitness ablation | `feba.db.gz`, `tested_fitness.tsv.gz`, `analysis_rows.tsv.gz` | Fitness Browser SQLite release (`/project/k10018/sw/db/fitness-browser-20261205/feba.db.gz`) |
+| External desert audits | Northwest China 98 BioSample XMLs and 1,871 assemblies (`PRJNA1532915`, 1,701 published MAGs); Qaidam Basin 1,773 MAGs (`10.5281/zenodo.15743210`) and MMseqs2 hit table (`hits.tsv.gz`) | Public desert genome archives staged on Shaheen III (`/scratch/project/k10018/work/extensions-20261205/shared/`) |
+| Conditional grouping benchmark | Full-catalogue gene-cluster table (`orthogroups_cluster.tsv`), genome-wide proximity graph (`physical_operon_edges.tsv.gz`), and 90-case simulation archive (`case_evidence.tar`) | Institutional catalogue (`/project/k10018/empty-quarter/data/catalog/proteins/orthogroups/orthogroups_cluster.tsv`) and cluster benchmark outputs |
+
+`checks.py` verifies row widths, identifier columns and raw-to-summary consistency across all shipped
+tables, and `publish_tables.py`, `publish_remaining_tables.py` and `manuscript_numbers.py` regenerate
+all main-text and supplementary LaTeX table bodies and `\Result` macros directly from `results/`.

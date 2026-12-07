@@ -67,5 +67,14 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(domain_names('TIGR03647 TIGR03647, DUF4212 PF13937'), 'TIGR03647, DUF4212')
         self.assertEqual(domain_names('AAA PF00004, AAA_2 PF07724, TIGR00100 TIGR00100'), 'AAA, AAA_2, TIGR00100')
         self.assertEqual(domain_names('none (E<=1e-3)'), 'none (E<=1e-3)')
+    def test_signed_and_decimal_claims_format_consistently(self):
+        from publication_helpers import format_claim
+        self.assertEqual(format_claim('fitness_carbon_brier', 0.000264), '0.000264')
+        self.assertEqual(format_claim('fitness_ionic_brier', -0.000067), r'\ensuremath{-}0.000067')
+        self.assertEqual(format_claim('qaidam_duf4212_diff', -0.17), r'\ensuremath{-}0.17')
+        self.assertEqual(format_claim('env_ph_res_frac_pi_slope', 0.03), '0.030')
+        self.assertEqual(format_claim('bench_gain_30', 10.6), '10.6')
+        self.assertEqual(format_claim('bc_replicates', 0.3), '0.30')
+        self.assertEqual(format_claim('qaidam_genomes', 679), '679')
 
 if __name__=='__main__': unittest.main()
