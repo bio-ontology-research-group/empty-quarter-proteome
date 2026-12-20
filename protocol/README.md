@@ -1,0 +1,31 @@
+# A prospective test of neighbouring genes in the Empty Quarter
+
+20 December 2026 · version 1 · Git tag `new-sites-2026-12-20`
+
+This dated GitHub protocol records one prediction before collection or analysis of new site outcomes. It is not a registry submission or a commitment to fieldwork. The original survey informed both the prediction and planning values. The geographic reanalysis uses that same survey and is outside this test. Preserve this version. Record deviations and date any amendment in a new tag before opening outcomes. Label changes after that point exploratory.
+
+## Prediction and estimand
+
+Among new sites on the original gradient, compare shallow bare subsurface soil with soil beside roots, both at 5–10 cm. For each sample use the percentage of mapped community reads attributed to each of three groups. D includes all 47 DUF1529 family carriers, C all 159 ChrB C-terminal family carriers and L the 27 genomes with ChrB following DUF1529 within four gene positions on the same strand. Both totals include L and seven other shared carriers. Freeze these memberships at [the survey version](https://github.com/bio-ontology-research-group/empty-quarter-proteome/tree/c709d1334bcbd9fda851b5769cd7d71be942d447/current/study/source-data). The columns L, other, Donly and Conly in species.tsv.gz identify disjoint groups.
+
+Take bare minus root differences in percentage points within site. We predict positive mean differences for D and C, with L accounting for more than half of D and less than half of C. Test the four means D, C, L − D/2 and C/2 − L jointly. This concerns relative representation in the fixed catalogue. It cannot establish absolute abundance, protein activity, individual effects of the two genes or recurrence of the full shortlist.
+
+## Sampling and exclusions
+
+Before sampling, archive the dated spatial frame, site coordinates, cohort identifiers, collection window, laboratory procedures and analysis environment. Use the original distance range divided into three equal lengths. Within each third list disjoint 8 km segments from west to east, omitting the remainder. Require two accessible vegetated locations with adjacent bare soil per segment, each at least 1 km from any original survey site. Use locations in the central 4 km spaced 1–3 km apart. Freeze one pair per eligible segment before randomisation. From west-ordered eligible segments draw 36 per third without replacement with NumPy default_rng(20261220), proceeding west to east with one generator. If infeasible, report this and amend before sampling. The target is the mean for eligible pairs under this design. Treat separated segments as independent blocks, an assumption that spatial dependence could violate.
+
+Attempt all 108 blocks once in one season, two sites per block. Take one library per compartment on the same day at each site. Balance laboratory processing across regions and keep extraction, library and sequencing batch identical within each site. No outcome-based replacements, interim decisions or extensions. Use the survey quality-control workflow fixed at the survey version. Record failed collections, failed libraries and samples without retained reads before inspecting carrier shares. Omit a whole block if either site lacks a valid pair, has a date or batch mismatch or has zero total community mapping in either library. Retain zero carrier shares. Report all losses by reason and region. Inference applies to complete blocks and could be biased by selective loss.
+
+Use the survey reference and mapping procedure in the [archived workflow](../reproducibility/darkmatter/upstream_code/06_darkmatter/contamination_clean/scripts/04_coverm_controls.sbatch) with CoverM 0.7.0 genome relative abundance, minimap2-sr 2.30 and 10% covered fraction. Map against the same 5,438 representatives in [Supplementary Data 1](../current/data/SupplementaryData1.tsv). Remove the excluded E. coli genome and normalise over all 5,437 remaining genomes. Verify reference identity before analysis. Archive input hashes and processing logs.
+
+## Decision and planning
+
+Average the two sites equally and give each complete block equal weight. For each margin calculate the mean minus the 95th percentile of Student's t with B − 1 degrees of freedom times the sample standard deviation divided by √B, where B counts complete blocks. Require all four one-sided lower bounds strictly above zero and positive variance for every component. This intersection–union test targets one conjunction at 5%. Its individual bounds are not simultaneous intervals. Fewer than 90 complete blocks gives an inconclusive result. Show estimates and bounds even on failure when estimable. Repeat descriptively excluding flagged genomes from numerators only. This sensitivity cannot rescue the primary decision.
+
+The 41 original matched sites give standard deviations of 2.630, 5.423, 1.327 and 2.952 percentage points. For planning assume D = 0.8, C = 3 and L = 0.8, normally distributed block means and within-block correlation 0.25 for each component. Two-site averaging multiplies each variance by 0.625. With 90 blocks the noncentral t powers are 0.976, >0.999, 0.974 and 0.881. Subtracting the sum of failure probabilities from one gives a joint lower bound of 0.831 under these assumptions. The design allows loss of 18 blocks. Smaller effects or greater dependence could sharply reduce power.
+
+## Run
+
+Use Python 3.13 with NumPy, pandas and SciPy. Run `python3 test.py` for synthetic checks, `python3 analyse.py` for planning and `python3 analyse.py manifest.tsv abundance.tsv` for the decision.
+
+Supply a tab-separated manifest with columns block, site, library, compartment (deep or root), day (ISO date), batch (combined identifier), reason (pass or a recorded failure). Reserve unique library IDs even for failures. Use a dash for unavailable metadata on failed samples. Supply all 432 rows. Supply a wide tab-separated abundance matrix with library ID first, one row per passing library and one column per soil genome labelled by mag. Include explicit zeros. The script prints included and excluded blocks, primary and sensitivity results and one decision. Retain the manifest alongside the output.
