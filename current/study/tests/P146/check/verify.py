@@ -1,0 +1,25 @@
+import pandas as pd,sys
+print(sys.version,pd.__version__)
+a=pd.read_table('../../P145/genes.tsv').query('clear==1').set_index('gene')
+print(len(a),a.order.nunique())
+x=pd.concat([c[c[0].isin(a.genome)] for c in pd.read_csv('../../P041/bins.gz',sep='\t',header=None,usecols=[0,1,2,3,4,6,7,13,14],quoting=3,keep_default_na=False,chunksize=100000)]).sort_values([0,1,2])
+assert not x.duplicated([0,1,2]).any()
+x['c']=x[13].str.split(',').map(lambda ks:'ko:K06720' in ks)
+x['d']=x[13].str.split(',').map(lambda ks:'ko:K10674' in ks)
+x['len']=x[4]-x[3]+1
+g=x.groupby([0,1],sort=False)
+x['rank']=g.cumcount()
+x['clear']=g.c.transform(lambda v:v.rolling(11,center=True).sum().eq(0))
+assert set(x.loc[x.clear & x.d,6])==set(a.index)
+p=x[x.clear & (x[14]=='PhyH')].rename(columns={1:'ct',6:'id',7:'fam'})
+pairs=p[p.d].merge(p[~p.d],on=0,suffixes=('D','N'))
+pairs['order']=pairs.idD.map(a.order)
+pairs['gap']=(pairs.lenD-pairs.lenN).abs()/pairs.lenD
+for condition in ['famD!=famN','ctD!=ctN or abs(rankD-rankN)>10','gap<=0.25']:
+ pairs=pairs.query(condition)
+ print(condition,len(pairs),pairs.idD.nunique(),pairs.order.nunique())
+out=pairs.sort_values(['order','gap','idD','idN']).drop_duplicates('order')[['order','idD','idN']].reset_index(drop=True)
+out.to_csv('coverage.tsv',sep='\t',index=False)
+ref=pd.read_table('../pairs.tsv',header=None,names=['order','idD','idN','gap']).sort_values('order').reset_index(drop=True).drop(columns='gap')
+assert out.equals(ref) and not out.equals(ref.iloc[1:])
+print('All selected IDs match, dropped row rejected.')

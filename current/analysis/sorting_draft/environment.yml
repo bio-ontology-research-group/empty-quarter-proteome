@@ -1,0 +1,15 @@
+# Analysis and figure environment used on Shaheen III for this revision.
+# latexmk, pdflatex and bibtex (TeX Live 2025) are required separately for make paper.
+name: eq-sorting-draft
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11.9
+  - numpy=2.4.6
+  - pandas=3.0.6
+  - scipy=1.17.1
+  - matplotlib=3.11.2
+  - biopython=1.88
+  - make
+# Optional upstream annotation: PyHMMER 0.12.3 in its separate Python 3.12 environment.

@@ -1,0 +1,74 @@
+step	item	value
+input	his table: proteins	142090
+input	his table: exported (SignalP not OTHER)	133859
+input	his table: exported with complete C-terminus	112672
+input	his helix rule positive (cterm_tm1)	5860
+input	our table: tail rule positive, exported	18829
+input	our table: tail rule positive, C-terminus intact	18615
+input	our tail-positive proteins present in his table	15966
+input	our tail-positive proteins that his table calls exported	15649
+compared	proteins (exported, complete C-terminus, his table)	112672
+compared	tail rule positive	15453
+compared	helix rule positive	5860
+compared	proteins with a sequence found	112453
+1 overlap	both rules	4144
+1 overlap	tail rule only	11309
+1 overlap	helix rule only	1716
+1 overlap	share of helix-rule proteins also called by the tail rule	0.7072
+1 overlap	share of tail-rule proteins also called by the helix rule	0.2682
+2 reference	reference proteins (PGF/PEF model hit at the C-terminus)	136
+2 reference	called by the tail rule	110
+2 reference	called by the helix rule	0
+2 reference	called by both	0
+2 reference	called by neither	26
+3 reference shape	mature helices = 0 / 1 / >=2	136 / 0 / 0
+3 reference shape	R/K in final 10: share with >= 2	0.9191
+3 reference shape	R/K in final 10: median	3.0
+3 reference shape	residues after the last helix: n with a helix	0
+3 reference shape	residues after the last helix: 5 % / median / 95 %	nan / nan / nan
+4 resemblance	both rules: proteins	4144
+4 resemblance	both rules: share with >= 2 mature helices	0.0
+4 resemblance	both rules: share with 0 mature helices	0.0
+4 resemblance	both rules: share with >= 2 R/K in final 10	1.0
+4 resemblance	both rules: share with 0 R/K in final 10	0.0
+4 resemblance	both rules: share whose last helix ends within the reference range	0.0
+4 resemblance	both rules: share that is a reference protein	0.0
+4 resemblance	tail rule only: proteins	11309
+4 resemblance	tail rule only: share with >= 2 mature helices	0.0557
+4 resemblance	tail rule only: share with 0 mature helices	0.94
+4 resemblance	tail rule only: share with >= 2 R/K in final 10	1.0
+4 resemblance	tail rule only: share with 0 R/K in final 10	0.0
+4 resemblance	tail rule only: share whose last helix ends within the reference range	0.0
+4 resemblance	tail rule only: share that is a reference protein	0.0097
+4 resemblance	helix rule only: proteins	1716
+4 resemblance	helix rule only: share with >= 2 mature helices	0.0
+4 resemblance	helix rule only: share with 0 mature helices	0.0
+4 resemblance	helix rule only: share with >= 2 R/K in final 10	0.3864
+4 resemblance	helix rule only: share with 0 R/K in final 10	0.2191
+4 resemblance	helix rule only: share whose last helix ends within the reference range	0.0
+4 resemblance	helix rule only: share that is a reference protein	0.0
+4 resemblance	neither rule: proteins	95503
+4 resemblance	neither rule: share with >= 2 mature helices	0.0257
+4 resemblance	neither rule: share with 0 mature helices	0.9211
+4 resemblance	neither rule: share with >= 2 R/K in final 10	0.2242
+4 resemblance	neither rule: share with 0 R/K in final 10	0.4228
+4 resemblance	neither rule: share whose last helix ends within the reference range	0.0
+4 resemblance	neither rule: share that is a reference protein	0.0003
+4 resemblance	reference: proteins	136
+4 resemblance	reference: share with >= 2 mature helices	0.0
+4 resemblance	reference: share with 0 mature helices	1.0
+4 resemblance	reference: share with >= 2 R/K in final 10	0.9191
+4 resemblance	reference: share with 0 R/K in final 10	0.0294
+4 resemblance	reference: share whose last helix ends within the reference range	0.0
+4 resemblance	reference: share that is a reference protein	1.0
+5 enzyme	genomes with archaeosortase A (best typed model TIGR04125) / all	202 / 237
+5 enzyme	genomes >= 70 % complete: with / without archaeosortase A	166 / 16
+5 enzyme	tail: pooled share of exported proteins, with / without the enzyme	13.25 % / 14.32 %
+5 enzyme	tail: order JACPAO01 (32 with, 7 without)	14.78 % / 16.33 % (ratio 0.91)
+5 enzyme	tail: order JACQPN01 (108 with, 7 without)	13.08 % / 13.20 % (ratio 0.99)
+5 enzyme	helix: pooled share of exported proteins, with / without the enzyme	5.07 % / 5.88 %
+5 enzyme	helix: order JACPAO01 (32 with, 7 without)	5.45 % / 6.12 % (ratio 0.89)
+5 enzyme	helix: order JACQPN01 (108 with, 7 without)	5.03 % / 5.08 % (ratio 0.99)
+5 enzyme	both: pooled share of exported proteins, with / without the enzyme	3.49 % / 4.07 %
+5 enzyme	both: order JACPAO01 (32 with, 7 without)	3.51 % / 4.10 % (ratio 0.86)
+5 enzyme	both: order JACQPN01 (108 with, 7 without)	3.62 % / 3.78 % (ratio 0.96)

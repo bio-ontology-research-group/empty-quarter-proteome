@@ -1,0 +1,28 @@
+from pathlib import Path
+import re,sys
+def respond(n,rows):
+ path=Path(f'reviews/2026-12-16-neon/round{n}/response.md')
+ t=path.read_text().split('## R')[1:]
+ assert len(t)==len(rows),(len(t),len(rows))
+ out=[f'# Responses to review {n}']
+ for old,line in zip(t,rows):
+  status,judgment,change,check=line.split('|')
+  out.append('## R'+old.splitlines()[0].replace('TODO',status)+'\nJudgment: '+judgment+'\nChange: '+change+'\nCheck: '+check+'\n')
+ path.write_text('\n'.join(out))
+if __name__=='__main__':respond(1,"""fixed|Valid cohort inconsistency. Of 86 blank annotations, 31 had informative release assignments and 55 lacked an eligible match.|Restricted applications to mapped families with no informative member, deduplicated mutant targets and removed the validation claim. S7 and S8 show both rules.|Independent crosswalk tally on 271,118 families and exact tests in revision/independent.py reproduce 38/77 and 1/9.
+fixed|Weights preceded missingness filtering, spatial confounding persisted and the km branch bypassed shrinkage.|Replaced this analysis with observed-site weighting, spline and block controls, genome-wide testing and separate phylogenetic contrasts. Added conductivity.|revision/check.py verifies joint correction for both exposures. revision/paired.py reproduces conductivity slopes and intervals.
+fixed|The regression was described backwards. Planned adjustment was conservative.|Refitted log conductivity after removing singleton strata with finite sample correction, deterministic ties and wild-cluster sensitivity. S12 reports group and pooled adjustment.|Revision environment tables and check.py reproduce marker q 0.026 and pooled q 0.059. Sign replication is unavailable.
+partly fixed|Replayed 24 counts and true-hit totals. Masking the contaminant changed simulations even at matched seeds.|S4 and S13 distinguish the archived draws and precision metrics. A 5437-genome null test now bounds three-test calls. A complete common-cohort simulation grid with all permutations remains outstanding.|revision/benchmarks/s2_reproduction.tsv and independent BH extrema verify the example. The bound is not a joint FDR.
+fixed|The features confounded eligibility with habitat signal.|Refitted on release-supported targets with prevalence and eligibility in both models, added training prevalence scores and removed the carbon gain claim.|All held-out Brier scores agree to within 0.000001 between quasi-Newton and independent Newton implementations in revision/fitness.
+open|Author declarations and repository publication require author confirmation.|Separated queries into author-questions.md. Contributions, disclosures and release status remain open.|Compiled draft has no inline todo boxes. No publication or author declaration made.
+fixed|COG and KO gaps do not imply absence of other evidence.|Added the 13 named overlaps, literature distinction, MYXO-CTERM and conflicting annotations. The conservative member filter yields 117 markers.|Compared shortlist and locus rows with the released products. See revision/annotations.
+partly fixed|All original worked loci are geographic. Batch and block sensitivity matters.|Added direct paired analysis and two compartment families, plus joint filtering on each contrast. Full-sample preference estimates and restricted estimates remain separate.|revision/convergence.py and paired.py verify 13 compartment and 26 geographic families, 41/44 direction agreements.
+open|Historical paths and unpublished dependencies remain.|Revision analyses use project-relative inputs. Packaging, tagged release and remaining cluster recipes await reconciliation.|Rebuilt the revision locally. No public release was made.
+partly fixed|The comparative literature and an independent baseline were missing.|Added five references and a continuous-trait disjoint pair baseline. The archived and new simulation draws differ.|Verified precision summaries across 90 planted and 30 null cases in revision/benchmarks. No claim of superiority.
+partly fixed|Direct soil measurements have since become available.|Added December conductivity measurements and matched controls. Explicitly identify uncharacterised structure matches. Experimental verification remains unavailable.|Recomputed 59 site conductivity effects and intervals. No new wet-lab work.
+fixed|The figure mixed fixed in-sample and held-out accuracies.|Redrew Figure 5 with 59 and 77 percent fixed-rule weighted precision.|Reweighted held-out category counts independently using all 6178 and 772 calls.
+partly fixed|The site denominators and supplementary pointers needed explanation.|Added 59 of 60 and the missing pointers. Full sequential renumbering remains pending.|Site 56 lacks metagenomes. PDFs compile with resolved cross-references.
+partly fixed|Abstract exceeded guidance and some numbers were literal.|Shortened abstract and generated new tables from outputs. Some narrative values remain literal.|Rebuilt the paper and checked the numerical sources.
+partly fixed|Threshold comment was stale. The catalogue figure uses a valid separate denominator.|Corrected comment, changed prose, retained catalogue denominator for repertoire. Figure palette remains distinct.|Read the cutoff and rebuilt PDFs.
+fixed|Pooled comparison mixes releases.|Lead with SPIRE estimate 1.44 and describe differences in Table 4.|Compared against external odds ratio and interval in the generated table.
+fixed|Full-precision single-test counts differed and resampling covered two tests.|Recomputed borderline values before rounding, regenerated figure and table and clarified site stability.|Three additional single-test hits all failed the other test. Joint totals remain 1313 and 875.""".splitlines())
