@@ -54,8 +54,21 @@ def check_selection(revision):
 def check_carriers(source):
     for script in ["analyse.py", "independent.py", "coverage.py", "neighbours.py", "mapping.py", "verify.py", "figure.py"]:
         run(source / "regions", script)
-    for script in ["replay.py", "plot.py", "spatial.py"]:
+    for script in ["replay.py", "sensitivity.py", "plot.py", "spatial.py"]:
         run(source, script)
+    paired = pd.read_table(source / "paired.tsv")
+    assert len(paired)==14 and (paired.mapped<0).sum()==11
+    reduced = pd.read_table(source / "adjusted.tsv")
+    np.testing.assert_allclose(reduced.query("group=='L'")["mean"],.530052,atol=1e-6)
+    with zipfile.ZipFile(HERE / "data/SupplementaryData4.zip") as z:
+        calls = pd.read_table(z.open("neighbour_calls_by_family.tsv"))
+        dark = calls[calls.legacy_class.str.startswith("unknown")]
+        assert [dark[k].sum() for k in ["permissive","strict","permissive_five_assigned_genera","strict_five_assigned_genera"]]==[417,69,39,6]
+    with zipfile.ZipFile(HERE / "data/SupplementaryData6.zip") as z:
+        groups = pd.read_table(z.open("reported_function_groups.tsv"))
+        assert groups[groups.function=="DUF421"].iloc[0,1:7].tolist()==[0,0,0,1,4,0]
+        tune = pd.read_table(z.open("tuning.tsv"))
+        assert round(tune.at[0,"base"]*1000,2)==60.78
     means = pd.read_table(source / "carrier-means.tsv")
     np.testing.assert_allclose(means.Mean[:3], [1.129564, 4.666074, 1.106376], atol=1e-6)
     filtered = pd.read_table(source / "filtered.tsv").set_index("group")

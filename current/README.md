@@ -1,6 +1,6 @@
 # Species sorting links neighbouring genes to habitat preferences in desert soils
 
-This directory contains the analysis for the December 20, 2026 revision. Start with the numerical checks below. The two levels of reproduction use the same scripts, with additional inputs for the extended checks.
+This directory contains the analysis for the December 21, 2026 revision. Start with the numerical checks below. The two levels of reproduction use the same scripts, with additional inputs for the extended checks.
 
 ## Public checks
 
@@ -21,7 +21,7 @@ The script works in a temporary copy and stops on a failed check. It requires no
 | Which associations met the retrospective rule? | [Ranked comparisons](analysis/revision/rank/) | 32 associations in 30 families |
 | How often did they recur across campaigns? | [Campaign statistics](analysis/revision/flags/campaign.tsv) | 14 of 18 geographic and 2 of 12 testable compartment comparisons |
 | Which geographic associations survived omission of the easternmost 19 sites? | [Block omissions](analysis/revision/rank/omit.tsv) | M05, M12, M32, M45 and M128 |
-| How much did genomes with the ordered pair contribute? | [Carrier and library tables](study/source-data/) | 0.53 percentage points across 41 sites after excluding flagged contributions and 1.11 with all carriers |
+| How much did genomes with the ordered pair contribute? | [Carrier and library tables](study/source-data/) | 0.53 percentage points across 41 sites after excluding flagged genomes from both totals and 1.11 with all carriers |
 | How sensitive was the comparison to geography? | [Paired read shares](study/source-data/site-differences.tsv) | Both contribution criteria held in all 32 ten-site omissions and 17 of 41 individual sites |
 | Which paired proteins carry the sequence patterns? | [DUF305 pairs](study/tests/P123/local.tsv) | MxxHH in 56 of 56 focal and 0 downstream, lipobox pattern in 0 focal and 37 downstream |
 | Do repeats in corresponding positions resemble one another? | [DUF1529 alignment](study/tests/P275/aligned) | 6,053 versus 2,904 identities in 9,504 comparisons per orientation |

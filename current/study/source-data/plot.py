@@ -15,7 +15,7 @@ plt.rcParams.update({'font.size':10,'pdf.fonttype':42,'axes.spines.top':False,'a
 fig=plt.figure(figsize=(7.1,8.0))
 ax=fig.add_axes([.389,.294,.403,.183])
 fig.text(.02,.538,'b    Shallow subsurface minus root-adjacent soil',weight='bold',size=10.4)
-flt=pd.read_table(root/'filtered.tsv').set_index('group')
+flt=pd.read_table(root/'adjusted.tsv').query('threshold==1').set_index('group')
 fig.text(.805,.489,'All',ha='left',size=9,weight='bold')
 fig.text(.887,.489,'Filtered',ha='left',size=9,weight='bold')
 ax.axvline(0,color='#688293',ls=':',lw=1)
@@ -41,7 +41,7 @@ import pandas as pd
 from matplotlib.patches import Polygon
 blue,teal,orange='#2a78d6','#118862','#eb6834'
 fig.text(.02,.965,'a    Carrier read shares before and after scaling by extract DNA',weight='bold',size=10.4)
-dna=pd.read_table(root/'dna-summary.tsv').sort_values(['contrast','share'],ascending=[False,True])
+dna=pd.read_table(root/'paired.tsv').sort_values(['contrast','share'],ascending=[False,True])
 names={'M90':'DUF1529','M11':'ChrB C-terminal','M108':'Fasciclin','M15':'Isochorismatase','M131':'NTPase I-T','M08':'Cupin','M66':'FAD binding','M50':'ACR transporter','M76':'Flavoprotein','M93':'Pyridine redox','M43':'MFS transporter','M73':'PQQ binding'}
 a=fig.add_axes([.389,.635,.55,.293])
 a.set(xlim=(-2.2,6.6),ylim=(-.7,14.4),yticks=[],xlabel='Median log$_2$ ratio of root-adjacent to bare soil')
@@ -49,7 +49,7 @@ a.axvline(0,color='#688293',ls=':',lw=1)
 a.axhline(8.85,xmin=-.65,color='#c4d2d8',clip_on=False,lw=.6)
 for i,r in enumerate(dna.itertuples()):
  y=13-i+(.65 if i<5 else 0)
- tag=r.id in ['M90','M11','M108']
+ tag=r.id in ['M90','M11'] or (r.id=='M108' and r.contrast=='RD')
  a.text(-.032,y,names[r.id]+'  '+r.id,transform=a.get_yaxis_transform(),ha='right',va='center',color=teal if tag else blue,size=8.5,weight='bold' if tag else 'normal')
  a.plot([min(r.share,r.mapped),r.scaled],[y,y],color='#a9bdc9',lw=1)
  a.plot(r.mapped,y,'|',ms=7,mew=1.6,color='black',zorder=4,label='Mapped' if not i else None)
