@@ -65,8 +65,8 @@ for row,(genes,n) in enumerate([(['Cytochrome c','DUF305','COG3544'],'28 of 32 c
  y=.875-row*.25
  for j,label in enumerate(genes):
   x=(j+int(row==1))*(.34 if row==2 else .204)
-  ax.add_patch(Polygon([(x,y-.076),(x+.172,y-.076),(x+.172,y-.104),(x+.198,y),(x+.172,y+.104),(x+.172,y+.076),(x,y+.076)],color=teal if label in ['COG3544','ECF42-like','Lipobox 37/56','ChrB C-term.'] else blue))
-  ax.text(x+.09,y,label,color='white',ha='center',va='center',size=8.5)
+  if row!=1:ax.add_patch(Polygon([(x,y-.076),(x+.172,y-.076),(x+.172,y-.104),(x+.198,y),(x+.172,y+.104),(x+.172,y+.076),(x,y+.076)],color=teal if label in ['COG3544','ECF42-like','Lipobox 37/56','ChrB C-term.'] else blue))
+  ax.text(x+.09,y,label,color=(blue if row==1 else 'white'),ha='center',va='center',size=8.5)
  if row==2:ax.text(.265,y,'⋯',ha='center',va='center',size=11)
  ax.text(.63,y,n,va='center',size=8.5)
 (root.parent/'revision').mkdir(parents=True,exist_ok=True)

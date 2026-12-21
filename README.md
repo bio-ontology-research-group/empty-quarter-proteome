@@ -1,4 +1,4 @@
-# Species sorting links neighbouring genes to habitat preferences in desert soils
+# Do protein families retain their habitat associations across species in desert soils?
 
 This repository contains the analysis of protein families in metagenomes from the Rub’ al-Khali. The [current reproducibility package](current/README.md) includes the data and code for the species comparisons, gene neighbourhoods, read shares, functional predictions and Negev RNA analysis.
 

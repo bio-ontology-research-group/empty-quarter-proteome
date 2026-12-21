@@ -1,4 +1,4 @@
-# Species sorting links neighbouring genes to habitat preferences in desert soils
+# Do protein families retain their habitat associations across species in desert soils?
 
 This directory contains the analysis for the December 21, 2026 revision. Start with the numerical checks below. The two levels of reproduction use the same scripts, with additional inputs for the extended checks.
 

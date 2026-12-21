@@ -1,43 +1,53 @@
-"""Reproduce the regional contributor figure from analyse.py outputs."""
+"""Reproduce the regional contributor figure from derived associations."""
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import pandas as pd,numpy as np
 root=Path(__file__).resolve().parent
-a=pd.read_table(root/'effects.tsv.gz').query('not filtered and not exact')
+def read(n):return pd.read_table(root/n)
+d=read('disjoint.tsv').query('hit')
+t=read('transfer.tsv')
+m=read('matched.tsv')
 plt.rcParams.update({'pdf.fonttype':42,'font.size':9,'axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':'#718196','text.color':'#122f45','axes.labelcolor':'#122f45'})
-blue='#2268ae';teal='#007967';pale='#bcd9ee';grey='#e1e4e6'
-fig=plt.figure(figsize=(7.1,6.6))
-fig.text(.01,.953,'a    Associations by number of leading species in common',weight='bold',size=11)
-ax=fig.add_axes([.265,.633,.5,.221]);ax.spines['left'].set_visible(False)
-for j,(lo,hi) in enumerate([(0,0),(1,3)]):
- for i,reg in enumerate(['west','middle']):
-  z=a[(a.region==reg)&a.overlap.between(lo,hi)]
-  n=len(z);m=sum(z.before>0);k=sum(z.recur)
-  y=3-j*2.35-i
-  for width,c in [(n,grey),(m,pale),(k,blue)]:ax.barh(y,width,.73,color=c)
-  ax.text(-6,y,reg.title(),ha='right',va='center')
-  ax.text(k/2,y,str(k),ha='center',va='center',color='white',weight='bold')
-  ax.text(250,y,f'{m} agree, {n-m} differ',va='center')
- ax.text(-122,2.5-j*2.35,['None','At least one'][j],weight='bold',va='center')
-ax.set(yticks=[],xlim=(0,240),xticks=[0,60,120,180,240],xlabel='Family–compartment associations')
-from matplotlib.patches import Patch
-fig.legend(handles=[Patch(color=c,label=t) for c,t in [(blue,'All three tests recur'),(pale,'Direction alone agrees'),(grey,'Direction changes')]],loc='upper center',bbox_to_anchor=(.5,.929),ncol=3,frameon=False)
-fig.text(.01,.495,'b    Removing the largest local contributions to read share',weight='bold',size=11)
-for i,(c0,c1,label,lab) in enumerate([('net','residual','Difference in mapped read share','Percentage points'),('before','after','Adjusted carrier preference','Log₁₀ abundance difference')]):
- ax=fig.add_axes([.095+i*.506,.115,.375,.275])
- ax.set_title(label,fontsize=9.4,pad=10,weight='bold')
- ax.axhline(0,color='#687989',lw=.8,ls='--')
- for j,(reg,color) in enumerate([('west',blue),('middle',teal)]):
-  z=a[(a.region==reg)&(a.net>1e-10)&(a.residual<=1e-10)&(a.before>0)&a.after.notna()&(a.eligible==3)]
-  xx=np.array([0,1])+j*2.15
-  v=z[[c0,c1]].values
-  ax.plot(xx,v.T,color=color,alpha=.27,lw=.75)
-  ax.plot(xx,np.median(v,axis=0),color=color,lw=2.3,marker='o',ms=4)
-  ax.text(xx.mean(),-.205,reg.title()+f'  (n = {len(z)})',transform=ax.get_xaxis_transform(),ha='center',color=color,weight='bold')
-  print(reg,label,v.min(),v.max(),len(z))
- ax.set(xticks=[0,1,2.15,3.15],xticklabels=['Before','After']*2,xlim=(-.28,3.43),ylabel=lab)
- ax.margins(y=.1)
+blue='#2268ae';teal='#007967';grey='#617286';orange='#b84e19'
+fig=plt.figure(figsize=(7.1,7.6))
+fig.text(.01,.96,'a    Which carriers qualified both inside and outside each region?',weight='bold',size=11)
+a=fig.add_axes([.225,.756,.70,.143])
+for i,r in enumerate(['west','middle']):
+ q=d[(d.region==r)&(d.overlap==0)]
+ x=100*q.shared/q.eligible
+ a.scatter(x,1-i+np.random.default_rng(i).uniform(-.22,.22,len(q)),color=blue,s=6,alpha=.32,lw=0)
+ a.plot([x.median()]*2,[1-i-.27,1-i+.27],color=orange,lw=2)
+ a.text(103,1-i,f'{x.median():.1f}%',va='center',color=orange)
+a.set(xlim=(0,100),ylim=(-.5,1.5),yticks=[0,1],yticklabels=['Middle (239)','West (239)'],xlabel='Eligible carriers shared with other regions (%)')
+fig.text(.01,.638,'b    Western associations after excluding shared species',weight='bold',size=11)
+fig.text(.024,.598,'Root comparison',weight='bold')
+fig.text(.355,.598,'Median difference in preference',weight='bold')
+fig.text(.815,.598,'Same direction',weight='bold')
+b=fig.add_axes([.35,.372,.42,.202])
+b.axvline(0,color='#9cabb8',lw=.8)
+for i,x in enumerate(m.query('statistic=="median"').itertuples()):
+ y=3-i
+ z=m[(m.key==x.key)&(m.exclusion==x.exclusion)&(m.statistic=='count')].iloc[0]
+ b.plot([x.low,x.high],[y,y],color=grey,lw=1.5)
+ b.scatter(x.median,y,marker='|',s=75,color=grey)
+ b.scatter(x.observed,y,s=45,color=teal,zorder=3)
+ b.text(-.78,y,('Surface' if x.key=='RS' else 'Subsurface')+('' if i%2==0 else ' + genus filter'),transform=b.get_yaxis_transform(),va='center')
+ b.text(1.20,y,f'{int(z.observed)} / {x.n}',transform=b.get_yaxis_transform(),va='center')
+b.set(xlim=(-.23,.43),ylim=(-.5,3.5),yticks=[],xlabel='Signed difference (log$_{10}$ scale)')
+b.spines['left'].set_visible(False)
+fig.text(.05,.286,'●   Observed median',color=teal)
+fig.text(.40,.286,'—   Central 95% of matched draws, with median',color=grey)
+fig.text(.01,.232,'c    Western associations with an estimable comparison family',weight='bold',size=11)
+c=fig.add_axes([.26,.083,.69,.113])
+v=t.pivot(index=['region','key','discovery'],columns='hit',values='species').dropna().sort_values(True)
+for i,(_,r) in enumerate(v.iterrows()):
+ c.plot([r[False],r[True]],[0,1],lw=.95,color='#96aac1')
+for i,col in enumerate([False,True]):
+ c.scatter(v[col],np.full(len(v),i),s=16,color=blue,zorder=3)
+ c.scatter(v[col].median(),i,marker='D',color=orange,s=32,zorder=4)
+c.axvline(0,lw=.8,color=grey,ls='--')
+c.set(ylim=(-.35,1.35),yticks=[0,1],yticklabels=['Comparison (17)','Three tests (17)'],xlabel='Signed difference (log$_{10}$ scale)')
 (root.parents[1]/'revision').mkdir(exist_ok=True)
 fig.savefig(root.parents[1]/'revision'/'regional.pdf')
