@@ -52,6 +52,8 @@ def check_selection(revision):
 
 
 def check_carriers(source):
+    for script in ["analyse.py", "independent.py", "coverage.py", "neighbours.py", "mapping.py", "verify.py", "figure.py"]:
+        run(source / "regions", script)
     for script in ["replay.py", "plot.py", "spatial.py"]:
         run(source, script)
     means = pd.read_table(source / "carrier-means.tsv")

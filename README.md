@@ -22,11 +22,6 @@ The public checks start with derived observations and fitted statistics. The [ex
 
 The original manuscript and its build targets remain in this repository for provenance. The [earlier package instructions](docs/previous-package.md) apply to the December 5 snapshot. Paths in those instructions are relative to the repository root. Use the current package above for the revised study.
 
-## Data and repository status
+## Survey accessions
 
-- ENA umbrella study: `PRJEB107792` (children `PRJEB106069`, `PRJEB111735`, `PRJEB125153`; see `notes/ENA_DEPOSIT.md`)
-- ENA 16S rRNA V3--V4 amplicon BioProject: `PRJEB106069` (`1,186` deduplicated analytical profiles)
-- ENA shotgun metagenome and MAG BioProject: `PRJEB125153` (`ERP204894`; `554` runs across `551` samples; `5,437` MAGs `ERZ29258846`--`ERZ29264282` plus boundary representative `48Dr2__self_SemiBin_25` at `10.0%` contamination under `ERZ29258845`; reads public from `3 December 2026`)
-- Released Knowledge Graph v3.1.0 Zenodo archive: `10.5281/zenodo.24823583`
-- Bulk MAG/genome Zenodo archive: reserved DOI `10.5281/zenodo.24824084`; public resolution returned HTTP 404 on 5 December 2026, so author publication/verification is pending
-- Bulk protein/structure archive (`51,929,855` assembly proteins, `28,159,496` clusters, `106,042` dark-family sequences/alignments/models): pending (`[PENDING:PROTEIN-STRUCTURE-BULK-RELEASE]`)
+The shotgun reads and assemblies are in [ENA study PRJEB125153](https://www.ebi.ac.uk/ena/browser/view/PRJEB125153). Use [Supplementary Data 1](current/data/SupplementaryData1.tsv) for the exact genome-to-accession mapping, including the representative 48Dr2__self_SemiBin_25 under ERZ30578563. Earlier versions listed incorrect analysis accessions. The extended archive requires institutional access.

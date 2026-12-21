@@ -1,4 +1,4 @@
-"""Reproduce the carrier contributions in Figure 4b from site means."""
+"""Reproduce the carrier contributions in Figure 5b from site means."""
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -31,7 +31,7 @@ with open(root/'carrier-means.tsv','w') as f:
   ax.errorbar(u,y-.165,xerr=[[u-row.low],[row.high-u]],fmt='o',ms=3,mfc='white',color='#eb6834',elinewidth=1,capsize=1.5)
   ax.text(1.235,y,f'{u:.2f}'.replace('-0.00','0.00').replace('-','−'),va='center',transform=ax.get_yaxis_transform(),size=9,color='#b64210')
   ax.errorbar(m,y+.165,xerr=[[m-l],[h-m]],fmt='o' if y<4 else 'D',ms=4,color=c,elinewidth=1.5,capsize=2)
-  ax.text(-.04,y,label,ha='right',va='center',transform=ax.get_yaxis_transform(),size=9,color=c)
+  ax.text(-.04,y,label[:-1]+"/"+str(int(row.n))+")",ha='right',va='center',transform=ax.get_yaxis_transform(),size=9,color=c)
   ax.text(1.035,y,f'{m:.2f}'.replace('-','−'),va='center',transform=ax.get_yaxis_transform(),size=9,color=c)
 ax.axhline(3.84,xmin=-.65,xmax=1.15,lw=.6,color='#b5c5ce',clip_on=False)
 ax.set(xlim=(-.55,6.65),ylim=(-.6,6.2),yticks=[],xticks=[0,2,4,6],xlabel='Difference in read share (percentage points)')
@@ -61,10 +61,10 @@ for y,name in [(11.6,'Surface'),(4,'Subsurface')]:
 a.legend(loc='lower center',bbox_to_anchor=(.27,-.294),frameon=False,ncol=3,fontsize=9)
 fig.text(.02,.204,'c    Genes on the same strand in transcriptional order',weight='bold',size=10.4)
 ax=fig.add_axes([.054,.015,.92,.17]);ax.axis('off')
-for row,(genes,n) in enumerate([(['Cytochrome c','DUF305','COG3544'],'28 of 29 such triplets'),(['MxxHH 56/56','Lipobox 37/56'],'56 pairs in total'),(['DUF1529','ChrB C-term.'],'28 pairs within four positions'),(['DGPF / YciI','ECF42-like'],'39 of 52 YciI copies')]):
+for row,(genes,n) in enumerate([(['Cytochrome c','DUF305','COG3544'],'28 of 32 cytochrome loci'),(['MxxHH 56/56','Lipobox 37/56'],'56 pairs in total'),(['DUF1529','ChrB C-term.'],'28 pairs within four positions'),(['DGPF / YciI','ECF42-like'],'39 of 52 YciI copies')]):
  y=.875-row*.25
  for j,label in enumerate(genes):
-  x=j*(.34 if row==2 else .204)
+  x=(j+int(row==1))*(.34 if row==2 else .204)
   ax.add_patch(Polygon([(x,y-.076),(x+.172,y-.076),(x+.172,y-.104),(x+.198,y),(x+.172,y+.104),(x+.172,y+.076),(x,y+.076)],color=teal if label in ['COG3544','ECF42-like','Lipobox 37/56','ChrB C-term.'] else blue))
   ax.text(x+.09,y,label,color='white',ha='center',va='center',size=8.5)
  if row==2:ax.text(.265,y,'⋯',ha='center',va='center',size=11)

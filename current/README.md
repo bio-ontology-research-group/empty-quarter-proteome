@@ -14,14 +14,14 @@ sha256sum --quiet -c public.sha256
 python verify.py
 ```
 
-The script works in a temporary copy and stops on a failed check. It requires no network after installation. Keep assertions enabled. To save Figure 4 and its underlying site estimates, follow the [carrier analysis instructions](study/source-data/README.md).
+The script works in a temporary copy and stops on a failed check. It requires no network after installation. Keep assertions enabled. To save Figure 5 and its underlying site estimates, follow the [carrier analysis instructions](study/source-data/README.md).
 
 | Question | Starting data | Expected result |
 |---|---|---|
 | Which associations met the retrospective rule? | [Ranked comparisons](analysis/revision/rank/) | 32 associations in 30 families |
 | How often did they recur across campaigns? | [Campaign statistics](analysis/revision/flags/campaign.tsv) | 14 of 18 geographic and 2 of 12 testable compartment comparisons |
 | Which geographic associations survived omission of the easternmost 19 sites? | [Block omissions](analysis/revision/rank/omit.tsv) | M05, M12, M32, M45 and M128 |
-| How much did genomes with the ordered pair contribute? | [Carrier and library tables](study/source-data/) | 1.11 percentage points across 41 sites and 0.53 after excluding flagged contributions |
+| How much did genomes with the ordered pair contribute? | [Carrier and library tables](study/source-data/) | 0.53 percentage points across 41 sites after excluding flagged contributions and 1.11 with all carriers |
 | How sensitive was the comparison to geography? | [Paired read shares](study/source-data/site-differences.tsv) | Both contribution criteria held in all 32 ten-site omissions and 17 of 41 individual sites |
 | Which paired proteins carry the sequence patterns? | [DUF305 pairs](study/tests/P123/local.tsv) | MxxHH in 56 of 56 focal and 0 downstream, lipobox pattern in 0 focal and 37 downstream |
 | Do repeats in corresponding positions resemble one another? | [DUF1529 alignment](study/tests/P275/aligned) | 6,053 versus 2,904 identities in 9,504 comparisons per orientation |
@@ -52,3 +52,5 @@ The extended run recomputes multiple-testing adjustments from fitted statistics,
 * [Supplementary Data](data/) contain the accession index (1), ranked comparisons (3), neighbour results (4), Negev counts (5) and locus, functional group and study-specific prediction tables (6). The full 125,798-family statistics (2) are in the IBEX data archive. Public files include the [habitat marker list](analysis/sorting_draft/results/habitat_marker_candidates.tsv.gz).
 * The Empty Quarter shotgun data are indexed by [ENA PRJEB125153](https://www.ebi.ac.uk/ena/browser/view/PRJEB125153). The [RNA scripts](analysis/revision/discovery/) document how the sampled reads were processed. The public RNA check uses the reported subsamples, with 500,000 read pairs per library.
 * Raw reads, full assembly and structure databases, the source GSPA prediction atlas and external executables are separate dependencies. Study-specific prediction terms are included. Upstream extraction scripts document original cluster layouts and require local paths, software and reference data. Some exploratory comparisons depend on externally acquired reference sequences and profiles. The verification commands cover the analyses specified above. They do not reconstruct the catalogue from raw reads or rerun every exploratory script.
+
+The [regional carrier comparisons](study/source-data/regions/README.md) include all derived inputs for Figure 4. The compact verification runs both the original and revised species regressions.
