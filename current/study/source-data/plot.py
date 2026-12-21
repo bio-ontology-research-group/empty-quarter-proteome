@@ -50,7 +50,7 @@ a.axhline(8.85,xmin=-.65,color='#c4d2d8',clip_on=False,lw=.6)
 for i,r in enumerate(dna.itertuples()):
  y=13-i+(.65 if i<5 else 0)
  tag=r.id in ['M90','M11'] or (r.id=='M108' and r.contrast=='RD')
- a.text(-.032,y,names[r.id]+'  '+r.id,transform=a.get_yaxis_transform(),ha='right',va='center',color=teal if tag else blue,size=8.5,weight='bold' if tag else 'normal')
+ a.text(-.032,y,names[r.id]+'  '+r.id+('*' if r.id=='M93' else ''),transform=a.get_yaxis_transform(),ha='right',va='center',color=teal if tag else blue,size=8.5,weight='bold' if tag else 'normal')
  a.plot([min(r.share,r.mapped),r.scaled],[y,y],color='#a9bdc9',lw=1)
  a.plot(r.mapped,y,'|',ms=7,mew=1.6,color='black',zorder=4,label='Mapped' if not i else None)
  a.plot(r.share,y,'o',color=blue,ms=4,label='Total' if not i else None)
