@@ -92,7 +92,7 @@ def check_external(ext):
         shutil.copytree(ext, work)
         for script in (["followup.py"], ["species_test.py"], ["species_permutation.py"], ["species_sensitivity.py"],
                        ["clean_species.py"], ["prediction.py"], ["prediction.py", "rebuilt"], ["macros.py"],
-                       ["scope.py"], ["macros.py"]):
+                       ["scope.py"], ["rebuild_diagnosis.py"], ["controls.py"], ["phylo.py"], ["macros.py"]):
             subprocess.run([sys.executable, *script], cwd=work, check=True, stdout=subprocess.DEVNULL)
         for new in sorted(work.glob("*.tsv")):
             a, b = pd.read_table(ext / new.name), pd.read_table(new)
@@ -107,6 +107,8 @@ def check_external(ext):
     assert tuple(perm.loc[("full", "all", "control"), ["testable", "concordant"]]) == (90, 46)
     score = pd.read_table(ext / "prediction.tsv").set_index(["genomes", "quantity"]).value
     assert round(score[("full", "marker")], 2) == 0.37 and round(score[("full", "matched")], 2) == -0.02
+    tree = pd.read_table(ext / "phylo.tsv").set_index(["analysis", "families", "contrast"])
+    assert tuple(tree.loc[("families", "all", "marker"), ["testable", "concordant"]]) == (153, 105)
     print("Northwest China comparison reproduced:", 101, "of", 143, "families; genome score r =", round(score[("full", "marker")], 2))
 
 

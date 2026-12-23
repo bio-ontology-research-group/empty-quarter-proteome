@@ -141,6 +141,8 @@ for g,gs in [('full','A'),('no_ani95','B'),('no_detected_similarity','C')]:
 new=cy[~cy.family.isin(orig)];old=cy[cy.family.isin(orig)]
 K['newn']=len(new);K['newpos']=int((new.signed_slope>0).sum());K['oldn']=len(old);K['oldpos']=int((old.signed_slope>0).sum())
 with open(out/'external.tex','a') as h:
+ dg=pd.read_table(here/'clean_diagnosis.tsv',dtype=str).set_index('quantity').value;pw=pd.read_table(here/'clean_power.tsv').set_index('contrast').loc['RD']
+ K.update(dgelig=dg['eligible_in_rebuild'],dgsame=dg['same_direction_three_tests'],dgcorr=dg['correlation_first_test'],dgnom=dg['nominal_first_test'],dgtorig=dg['median_abs_first_original'],dgtnew=dg['median_abs_first_rebuilt'],dgbelown=dg['china_below_threshold_same_direction_testable'],dgbelowpos=dg['china_below_threshold_same_direction_agree'],dgkeptn=dg['china_retained_testable'],dgkeptpos=dg['china_retained_agree'],pwlib=int(pw.same_batch_libraries),pwlibo=int(pw.original_libraries),pwgen=f'{int(pw.matched_genomes):,}',pwgeno=f'{int(pw.original_genomes):,}',pwsites=int(pw.same_batch_sites),pwsiteso=int(pw.original_sites))
  h.write('\\newcommand{\\Cl}[1]{\\csname Cl@#1\\endcsname}\n'+''.join(f'\\expandafter\\def\\csname Cl@{k}\\endcsname{{{v}}}\n' for k,v in K.items()))
 print(K)
 
@@ -189,3 +191,30 @@ if (here/'scope_score.tsv').exists():
  (out/'category_rows.tex').write_text(''.join(f"{r.direction.capitalize()} & {r.cog_category} & {r.agree}/{r.families} & ${r.mean_signed_slope:.2f}$ & {r.agree_in_direction}/{r.families_in_direction} & ${r.fisher_p:.2f}$ \\\\\n" for r in ca.itertuples()))
  x=m_[m_.permutation_q<.05].merge(pd.read_table(here/'SupplementaryData7.tsv')[['family','direction','pfam','desc']],on='family');print(x[['direction','pfam','desc','signed_slope','permutation_q']].to_string())
  print(S)
+
+# ---- matched families paired again on prevalence in Northwest China (controls.py)
+if (here/'controls.tsv').exists():
+ ct=pd.read_table(here/'controls.tsv').set_index(['pairing','families']);T={}
+ fp=lambda v:(f'{v:.4f}'.rstrip('0') if v<0.001 else f'{v:.2g}') if v>=1e-4 else '10^{-4}'
+ for pn,ps in [('nearest_chinese_carrier_count','n'),('nearest_count_same_main_phylum','p')]:
+  for fn,fs in [('all','all'),('root_associated','root'),('subsurface_associated','sub')]:
+   x=ct.loc[(pn,fn)];T[ps+fs+'n']=int(x.pairs);T[ps+fs+'m']=int(x.marker_concordant);T[ps+fs+'c']=int(x.matched_concordant);T[ps+fs+'q']=fp(x.marker_minus_matched_p)
+ with open(out/'external.tex','a') as h:
+  h.write('\\newcommand{\\Ct}[1]{\\csname Ct@#1\\endcsname}\n'+''.join(f'\\expandafter\\def\\csname Ct@{k}\\endcsname{{{v}}}\n' for k,v in T.items()))
+
+# ---- independent contrasts on trees of the Chinese genomes (phylo.py)
+if (here/'phylo.tsv').exists():
+ ph=pd.read_table(here/'phylo.tsv').set_index(['analysis','families','contrast']);H={}
+ fp=lambda v:f'{v:.4f}'.rstrip('0') if v<0.001 else f'{v:.2g}'
+ for fn,fs in [('all',''),('root_associated','root'),('subsurface_associated','sub')]:
+  for cn,cs in [('marker','m'),('control','c'),('minus_control','x')]:
+   x=ph.loc[('families',fn,cn)];H[fs+cs+'n']=int(x.testable);H[fs+cs+'pos']=int(x.concordant);H[fs+cs+'p']=fp(x.sign_p)
+ for cn,cs in [('marker','s'),('matched','sc'),('marker_minus_matched','sx')]:
+  x=ph.loc[('genome_score','all',cn)];H[cs+'r']=f'{x.value:.2f}'.replace('-0.00','0.00');H[cs+'p']=fp(x.sign_p);H['sn']=int(x.testable)
+ H['lam']=f"{ph.loc[('lambda','all','preference')].value:.2f}"
+ pf=pd.read_table(here/'phylo_by_family.tsv');H['q05']=int(((pf.contrast=='marker')&(pf.sign_q<.05)).sum());H['cq05']=int(((pf.contrast=='control')&(pf.sign_q<.05)).sum())
+ tree=set(pf[(pf.contrast=='marker')&(pf.sign_q<.05)].family);fam=set(pd.read_table(here/'species_permutation_by_family.tsv').query('contrast=="marker" and permutation_q<.05').family)
+ gen=set(pd.read_table(here/'scope_within_genera_by_family.tsv').query('contrast=="marker" and permutation_q<.05').family)
+ H['infam']=len(tree&fam);H['inall']=len(tree&fam&gen)
+ with open(out/'external.tex','a') as h:
+  h.write('\\newcommand{\\Ph}[1]{\\csname Ph@#1\\endcsname}\n'+''.join(f'\\expandafter\\def\\csname Ph@{k}\\endcsname{{{v}}}\n' for k,v in H.items()))
