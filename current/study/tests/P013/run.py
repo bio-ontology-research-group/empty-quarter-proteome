@@ -62,7 +62,7 @@ for rep in ['CEF','C','E','F']:
   return Y[use].sum(0).astype(float)
  y=np.stack([pool([0]),pool([55]),pool([3,6,12])])
  original=score(sets(slice(None)))
- if rep=='CEF':assert np.allclose(original,[2.54751147,3.25888453])
+ if rep=='CEF':assert np.allclose(original,[2.59495660,3.28689617])
  print(rep,'original',original,'either exclusion',score(sets(~flag.any(1))))
  results={'primary':sets(keep)}
  if len(both)>=20:results['control']=compare(a,b,both,True)

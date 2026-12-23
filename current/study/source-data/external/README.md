@@ -6,6 +6,7 @@ Paired rhizosphere and bulk soils from Li et al. (2026), BioProject PRJNA1532915
     python3 species_test.py
     python3 species_permutation.py
     python3 species_sensitivity.py
+    python3 clean_species.py
     python3 macros.py
     python3 figure.py
 
@@ -26,6 +27,7 @@ plan.md and implementation.md are the analysis plan and implementation notes fix
 * species_test.tsv, species_test_by_family.tsv, species_test_families.tsv and species_test_summary.tsv: the comparison among related species (Supplementary Table S23, Figure 4). species_test.py centres family presence and species preference within taxonomic families, and adjusts for completeness, contamination and log estimated genome size. Its sign assignment to one-degree cells tests consistency across locations.
 * species_permutation.tsv, species_permutation_by_family.tsv: the same comparison with P values from permuting adjusted preferences among species within taxonomic groups (the P values reported in the paper).
 * species_sensitivity.tsv: variants of the species comparison (lower panel of Supplementary Table S23).
+* clean_build_counts.tsv, clean_build_distinct.tsv, clean_families.tsv, clean_presence.tsv.gz and clean_species_permutation*.tsv: the screen rebuilt in one pass with comparisons within laboratory batches and flagged genomes excluded, its 189 root versus subsurface markers with matched families, their matches in the 1,701 genomes and the comparison among related species (clean_species.py).
 * SupplementaryData7.tsv: family_results.tsv joined with the species comparison.
 
 The split by direction of the association and the comparison among related species followed inspection of the planned results. Abundance refers to the published genomes of the Chinese survey.

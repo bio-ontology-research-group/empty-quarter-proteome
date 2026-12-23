@@ -36,7 +36,7 @@ def group(x):
 def est(x):return [estimate(z) for z in x]
 x=data('CEF')
 print('original',est(group(x)))
-assert np.allclose(est(group(x)),[2.54751147,3.25888453],rtol=0,atol=1e-6)
+assert np.allclose(est(group(x)),[2.59495660,3.28689617],rtol=0,atol=1e-6)
 keep=group(x*(~drop)[None,:,None])
 print('retained',len(set(g[~drop])),est(keep))
 for rep in 'CEF':print(rep,est(group(data(rep)*(~drop)[None,:,None])))

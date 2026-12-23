@@ -124,3 +124,20 @@ for dr,ds in [(-1,'sub'),(1,'root')]:
   F[f'{ds}{c}pos']=int((g[g.c==c].species_signed_slope>0).sum());F[f'{ds}{c}n']=int((g.c==c).sum())
 with open(out/'external.tex','a') as h:
  h.write('\\newcommand{\\Fn}[1]{\\csname Fn@#1\\endcsname}\n'+''.join(f'\\expandafter\\def\\csname Fn@{k}\\endcsname{{{v}}}\n' for k,v in F.items()))
+
+# ---- rebuilt screen (same-batch comparisons, flagged genomes excluded) in Northwest China
+cb=pd.read_table(here/'clean_build_counts.tsv').set_index('contrast');cd_=pd.read_table(here/'clean_build_distinct.tsv').set_index('category').distinct_families
+cp=pd.read_table(here/'clean_species_permutation.tsv').set_index(['genomes','families','contrast'])
+cf=pd.read_table(here/'clean_families.tsv');cy=pd.read_table(here/'clean_species_permutation_by_family.tsv').query('contrast=="marker"')
+orig=set(pd.read_table(here/'families.tsv').family)
+K={'rd':int(cb.matched_three_tests['RD']),'rs':int(cb.matched_three_tests['RS']),'ds':int(cb.matched_three_tests['DS']),'distinct':int(cd_['matched_three']),
+   'rdshared':int(cf.family.isin(orig).sum()),'rdkept':int(cb.original_three_retained_three['RD']),'rsorig':int(cb.original_three_tests['RS']),'rskept':int(cb.original_three_retained_three['RS']),'dsorig':int(cb.original_three_tests['DS']),'dskept':int(cb.original_three_retained_three['DS']),
+   'rdroot':int((cf.direction>0).sum()),'rdsub':int((cf.direction<0).sum())}
+for g,gs in [('full','A'),('no_ani95','B'),('no_detected_similarity','C')]:
+ for con,cs in [('marker','M'),('control','C'),('minus_control','X')]:
+  r=cp.loc[(g,'all',con)];K[gs+cs+'pos']=int(r.concordant);K[gs+cs+'n']=int(r.testable);K[gs+cs+'p']=pv(r.permutation_p);K[gs+cs+'slope']=f'{r.mean_slope:.2f}'
+new=cy[~cy.family.isin(orig)];old=cy[cy.family.isin(orig)]
+K['newn']=len(new);K['newpos']=int((new.signed_slope>0).sum());K['oldn']=len(old);K['oldpos']=int((old.signed_slope>0).sum())
+with open(out/'external.tex','a') as h:
+ h.write('\\newcommand{\\Cl}[1]{\\csname Cl@#1\\endcsname}\n'+''.join(f'\\expandafter\\def\\csname Cl@{k}\\endcsname{{{v}}}\n' for k,v in K.items()))
+print(K)

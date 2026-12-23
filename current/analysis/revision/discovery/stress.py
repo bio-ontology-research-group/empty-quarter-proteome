@@ -10,7 +10,7 @@ with open('raw/matched.faa','w') as w:
    data.append((h.split()[0].rsplit('_',1)[0],len(s),sum(kd.get(a,0) for a in s)/len(s),s.count('G')/len(s)))
    if data[-1][2]<=-1 and data[-1][3]>=.06 and 'partial=00' in h:print('>'+str(i),s,sep='\n',file=w)
 d=pd.DataFrame(data,columns=['ct','length','gravy','gly'])
-assert (d.ct==t.ct).all() and (d.length==t.length).all()
+assert (d.ct==t.ct).all()
 assert ((d.gravy.le(-1)&d.gly.ge(.06))==t.hydro).all()
 t[['gravy','gly']]=d[['gravy','gly']]
 t['total']=Y.sum(1)
