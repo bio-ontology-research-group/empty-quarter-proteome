@@ -2,7 +2,7 @@
 
 This repository contains the analysis of protein families in metagenomes from the Rub’ al-Khali. The [current reproducibility package](current/README.md) includes the data and code for the species comparisons, gene neighbourhoods, read shares, functional predictions and Negev RNA analysis.
 
-The [geographic reanalysis](geography/README.md) contains the original regional predictions. See the [carrier comparisons](current/study/source-data/regions/README.md) for the species and genus exclusions.
+The [geographic reanalysis](geography/README.md) contains the original regional predictions. See the [carrier comparisons](current/study/source-data/regions/README.md) for the species and genus exclusions and the [Northwest China comparison](current/study/source-data/external/README.md) for the test in a second desert.
 
 ## Check the current results
 

@@ -1,4 +1,4 @@
-# Regional carrier comparisons in Figure 4
+# Regional carrier comparisons in Figure 3
 
 Use Python 3.13 with NumPy 2.2, pandas 3 and Matplotlib 3.10. Run from this directory with assertions enabled.
 
@@ -20,7 +20,7 @@ Run `OPENBLAS_NUM_THREADS=1 python3 coverage.py` after independent.py. The disjo
 
 Run `python3 neighbours.py` separately for the within-genome comparison in Supplementary Note S15.2. The 373 original pairs contribute two genes each. The table gives their recorded annotations and immediate upstream genes, with signed gaps in bases (negative for overlap). The two rules use annotation combinations or membership in the focal sequence family to rank the genes by upstream enzyme frequency in other orders. Accuracy is conditional on one member having the enzyme neighbour. These targets were chosen retrospectively.
 
-Figure 4 uses the original unrestricted selection. Run transfer.py after independent.py using SciPy, NumPy and pandas. The genera table is the genus field in Supplementary Data 1. The total-read tables are site differences from the same matched samples as their mapped counterparts. The attrition table contains archived directions and refit statistics for the original 986 associations. Columns 303 and 304 indicate same-direction retention in the first two tests for dual detection and binary detection. The other refits use all three tests.
+Figure 3 uses the original unrestricted selection. Run transfer.py after independent.py using SciPy, NumPy and pandas. The genera table is the genus field in Supplementary Data 1. The total-read tables are site differences from the same matched samples as their mapped counterparts. The attrition table contains archived directions and refit statistics for the original 986 associations. Columns 303 and 304 indicate same-direction retention in the first two tests for dual detection and binary detection. The other refits use all three tests.
 
 The species column of transfer.tsv removes training-eligible species, with test preferences batch matched and flagged genomes excluded. The carrier_genus column additionally excludes test carriers sharing an assigned genus with a training carrier. Unnamed genera remain. The named_genus column requires all test species to have an assigned genus absent among all training-eligible species. The zero column requires zero qualifying training sites. The components join associations by overlapping carrier sets. Their counts depend on the overlap threshold.
 
