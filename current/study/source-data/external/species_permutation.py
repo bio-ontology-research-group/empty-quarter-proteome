@@ -12,7 +12,7 @@ f=pd.read_table(here/'families.tsv').set_index('family')
 g=pd.read_table(here/'genomes.tsv').set_index('genome').loc[e.index]
 a=pd.read_table(here/'depth.tsv.gz',index_col=0)[e.index]
 z=pd.read_table(here/'presence.tsv.gz',header=None)
-pres=pd.crosstab(z[0],z[1]).reindex(index=e.index,columns=list(f.index)+list(f.control),fill_value=0)
+pres=pd.crosstab(z[0],z[1]).reindex(index=e.index,columns=list(f.index)+list(f.control),fill_value=0).clip(upper=1)
 ani=pd.read_table(here/'ani.tsv');e['no_hit']=~e.index.isin(set(ani.Query_file.map(lambda x:Path(x).stem)))
 g['stratum']=g.taxonomy.map(lambda t:[x for x in t.split(';') if len(x)>3 and x[0] in 'dpcof'][-1])
 dirs=f.direction;rng=np.random.default_rng(20261223);NP=9999;rows=[];fam=None

@@ -10,6 +10,8 @@ Paired rhizosphere and bulk soils from Li et al. (2026), BioProject PRJNA1532915
     python3 prediction.py
     python3 prediction.py rebuilt
     python3 macros.py
+    python3 scope.py
+    python3 macros.py
     python3 figure.py
 
 plan.md and implementation.md are the analysis plan and implementation notes fixed before read mapping. primary.py is the planned analysis as run on the cluster from the per-library abundance tables and wrote contrasts.tsv and depth.tsv.gz. followup.py starts from the compact tables here, reproduces the planned rows of contrasts.tsv (asserted) and adds the descriptive breakdowns in followup.tsv: families by direction, matched families alone and two further restrictions of the carrier genomes.
@@ -32,6 +34,7 @@ plan.md and implementation.md are the analysis plan and implementation notes fix
 * clean_build_counts.tsv, clean_build_distinct.tsv, clean_families.tsv, clean_presence.tsv.gz and clean_species_permutation*.tsv: the screen rebuilt in one pass with comparisons within laboratory batches and flagged genomes excluded, its 189 root versus subsurface markers with matched families, their matches in the 1,701 genomes and the comparison among related species (clean_species.py).
 * prediction.tsv, prediction_species.tsv, prediction_families.tsv (and clean_ versions for the rebuilt screen): the number of root-associated minus subsurface-associated families that each species carries against its preference for the rhizosphere, and the correlation of family statistics between the deserts (prediction.py).
 * taxonomy_r232.tsv: classification of the 1,701 genomes with GTDB-Tk v2.7.2 and release 232 of the Genome Taxonomy Database (classify_wf, default settings). eq_genera_r232.txt lists the genera of the Rub' al-Khali catalogue under the same release. The variants named r232 in species_sensitivity.tsv and prediction.tsv use this classification.
+* scope_score.tsv, scope_components.tsv, scope_categories.tsv and scope_within_genera_by_family.tsv: the genome score by genus status and phylum, the detection and abundance components of preference, agreement by COG category and the families tested one by one within genera (scope.py; Supplementary Table S24).
 * SupplementaryData7.tsv: family_results.tsv joined with the species comparison.
 
 The split by direction of the association and the comparison among related species followed inspection of the planned results. Abundance refers to the published genomes of the Chinese survey.

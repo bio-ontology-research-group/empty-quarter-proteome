@@ -82,6 +82,34 @@ def check_carriers(source):
     assert (source.parent / "revision/carrier-means.pdf").is_file()
 
 
+
+def check_external(ext):
+    """Rerun the Northwest China comparison in a scratch copy and compare it with the released tables."""
+    import shutil, subprocess, sys, tempfile
+    import numpy as np
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp) / "study/source-data/external"
+        shutil.copytree(ext, work)
+        for script in (["followup.py"], ["species_test.py"], ["species_permutation.py"], ["species_sensitivity.py"],
+                       ["clean_species.py"], ["prediction.py"], ["prediction.py", "rebuilt"], ["macros.py"],
+                       ["scope.py"], ["macros.py"]):
+            subprocess.run([sys.executable, *script], cwd=work, check=True, stdout=subprocess.DEVNULL)
+        for new in sorted(work.glob("*.tsv")):
+            a, b = pd.read_table(ext / new.name), pd.read_table(new)
+            assert a.shape == b.shape, new.name
+            for col in a.columns:
+                if a[col].dtype.kind == "f":
+                    assert np.allclose(a[col], b[col], rtol=0, atol=1e-9, equal_nan=True), (new.name, col)
+                else:
+                    assert a[col].astype(str).equals(b[col].astype(str)), (new.name, col)
+    perm = pd.read_table(ext / "species_permutation.tsv").set_index(["genomes", "families", "contrast"])
+    assert tuple(perm.loc[("full", "all", "marker"), ["testable", "concordant"]]) == (143, 101)
+    assert tuple(perm.loc[("full", "all", "control"), ["testable", "concordant"]]) == (90, 46)
+    score = pd.read_table(ext / "prediction.tsv").set_index(["genomes", "quantity"]).value
+    assert round(score[("full", "marker")], 2) == 0.37 and round(score[("full", "matched")], 2) == -0.02
+    print("Northwest China comparison reproduced:", 101, "of", 143, "families; genome score r =", round(score[("full", "marker")], 2))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--extended", action="store_true", help="use IBEX inputs as well")
@@ -119,6 +147,7 @@ def main():
                                           frozen.sort_values("site").reset_index(drop=True), check_dtype=False)
         checks(study, args.extended)
         check_carriers(study / "source-data")
+        check_external(study / "source-data/external")
         print("All requested checks passed.")
 
 

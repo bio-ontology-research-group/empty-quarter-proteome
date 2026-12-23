@@ -87,7 +87,7 @@ with open(out/'external.tex','a') as h:
  h.write('\\newcommand{\\Sv}[1]{\\csname Sv@#1\\endcsname}\n'+''.join(f'\\expandafter\\def\\csname Sv@{k}\\endcsname{{{v}}}\n' for k,v in V.items()))
 V['rgenomes']=int(pd.read_table(here/'taxonomy_r232.tsv').classification.str.contains(';g__[^;]').sum());eqg=set(open(here/'eq_genera_r232.txt').read().split());tg=pd.read_table(here/'taxonomy_r232.tsv').classification.str.extract(r';(g__[^;]+)',expand=False).dropna();V['rabsent']=int((~tg.isin(eqg)).sum());V['rsharedgenera']=len(set(tg)&eqg);V['rgenera']=tg.nunique()
 with open(out/'external.tex','a') as h:h.write(''.join(f'\\expandafter\\def\\csname Sv@{k}\\endcsname{{{V[k]}}}\n' for k in ['rgenomes','rabsent','rsharedgenera','rgenera']))
-vn={'r232_reference':'Common classification (release 232)','r232_within_genera':'Common classification, within genera','r232_genus_absent':'Genera absent from the Rub\' al-Khali, common classification','r232_genus_absent_5':'Same, five locations','r232_within_genera_genus_absent_5':'Same, within genera, five locations','genus_names_absent':'Genus names absent from the Rub\' al-Khali','genus_names_absent_5':'Same, five locations','within_named_genera':'Within named genera','within_named_genera_no_ani95':'Within named genera, without shared species','both_detected_10':'Detected in both samples','both_detected_5':'Same, five locations','share_of_all_reads':'Shares of all reads','arid':'Arid locations','hyper_arid':'Hyper-arid locations'}
+vn={'reference_5':'All genomes, species at five locations','r232_reference':'Common classification (release 232)','r232_within_genera':'Common classification, within genera','r232_genus_absent':'Genera absent from the Rub\' al-Khali, common classification','r232_genus_absent_5':'Same, five locations','r232_within_genera_genus_absent_5':'Same, within genera, five locations','genus_names_absent':'Genus names absent from the Rub\' al-Khali','genus_names_absent_5':'Same, five locations','within_named_genera':'Within named genera','within_named_genera_no_ani95':'Within named genera, without shared species','both_detected_10':'Detected in both samples','both_detected_5':'Same, five locations','share_of_all_reads':'Shares of all reads','arid':'Arid locations','hyper_arid':'Hyper-arid locations'}
 rows=[]
 for v in vn:
  m=sv.loc[(v,'all','marker')];k=sv.loc[(v,'all','control')];x=sv.loc[(v,'all','minus_control')]
@@ -163,3 +163,27 @@ for tag,fn in [('o','prediction.tsv'),('r','clean_prediction.tsv')]:
 with open(out/'external.tex','a') as h:
  h.write('\\newcommand{\\Gc}[1]{\\csname Gc@#1\\endcsname}\n'+''.join(f'\\expandafter\\def\\csname Gc@{k}\\endcsname{{{v}}}\n' for k,v in G.items()))
 print(G)
+
+# ---- scope of the transfer (scope.py, run after the first pass of this script)
+if (here/'scope_score.tsv').exists():
+ S={}
+ sc=pd.read_table(here/'scope_score.tsv').set_index('group');co=pd.read_table(here/'scope_components.tsv').set_index('quantity');ca=pd.read_table(here/'scope_categories.tsv')
+ wf=pd.read_table(here/'scope_within_genera_by_family.tsv')
+ for g_,k in [("genus shared with the Rub' al-Khali",'shared'),("genus absent from the Rub' al-Khali",'absent'),('no genus assigned','unnamed'),('Actinomycetota','actino'),('Pseudomonadota','pseudo'),('Chloroflexota','chloro'),('Halobacteriota','halo'),('Thermoproteota','thermo')]:
+  r=sc.loc[g_];S[k+'n']=int(r.species);S[k+'r']=f'{r.marker_r:.2f}';S[k+'p']=pv(r.marker_p);S[k+'c']=f'{r.matched_r:.2f}';S[k+'x']=pv(r.marker_minus_matched_p)
+ for q_,k in [('detection difference (share of locations)','det'),('abundance ratio, both samples, five locations (log10)','abfive'),('abundance ratio, both samples, ten locations (log10)','abten'),('preference (log10, detection in either sample)','pref')]:
+  r=co.loc[q_];S[k+'n']=int(r.species);S[k+'r']=f'{r.marker_r:.2f}';S[k+'p']=pv(r.marker_p);S[k+'c']=f'{r.matched_r:.2f}';S[k+'third']=f'{r.upper_minus_lower_third:.2f}';S[k+'thirdp']=pv(r.third_p)
+ S['detpoints']=f"{100*co.loc['detection difference (share of locations)'].upper_minus_lower_third:.0f}"
+ S['abfivefold']=f"{10**co.loc['abundance ratio, both samples, five locations (log10)'].upper_minus_lower_third:.1f}";S['abtenfold']=f"{10**co.loc['abundance ratio, both samples, ten locations (log10)'].upper_minus_lower_third:.1f}"
+ S['detcor']=f"{co.loc['correlation of preference with detection difference'].marker_r:.2f}";S['oneshare']=f"{100*co.loc['median share of informative locations with one sample detected'].marker_r:.0f}"
+ m_=wf[wf.contrast=='marker'];c_=wf[wf.contrast=='control']
+ S['wgn']=len(m_);S['wgq']=int((m_.permutation_q<.05).sum());S['wgcn']=len(c_);S['wgcq']=int((c_.permutation_q<.05).sum())
+ S['catminp']=f'{ca.fisher_p.min():.2f}';S['catn']=len(ca)
+ with open(out/'external.tex','a') as h:
+  h.write('\\newcommand{\\Sc}[1]{\\csname Sc@#1\\endcsname}\n'+''.join(f'\\expandafter\\def\\csname Sc@{k}\\endcsname{{{v}}}\n' for k,v in S.items()))
+ rows=[f"{g_} & {int(r.species)} & ${r.marker_r:.2f}$ & ${pv(r.marker_p)}$ & ${r.matched_r:.2f}$ & ${pv(r.marker_minus_matched_p)}$ \\\\\n" for g_,r in sc.iterrows()]
+ rows+=['\\midrule\n']+[f"{q_[0].upper()+q_[1:]} & {int(r.species)} & ${r.marker_r:.2f}$ & ${pv(r.marker_p)}$ & ${r.matched_r:.2f}$ & \\\\\n" for q_,r in co.iterrows() if r.marker_p==r.marker_p]
+ (out/'scope_rows.tex').write_text(''.join(rows))
+ (out/'category_rows.tex').write_text(''.join(f"{r.direction.capitalize()} & {r.cog_category} & {r.agree}/{r.families} & ${r.mean_signed_slope:.2f}$ & {r.agree_in_direction}/{r.families_in_direction} & ${r.fisher_p:.2f}$ \\\\\n" for r in ca.itertuples()))
+ x=m_[m_.permutation_q<.05].merge(pd.read_table(here/'SupplementaryData7.tsv')[['family','direction','pfam','desc']],on='family');print(x[['direction','pfam','desc','signed_slope','permutation_q']].to_string())
+ print(S)
