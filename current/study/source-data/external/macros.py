@@ -77,7 +77,7 @@ print(N)
 # ---- sensitivity of the species comparison
 sv=pd.read_table(here/'species_sensitivity.tsv').set_index(['variant','families','contrast'])
 V={}
-for v,vs in [('reference_5','reffive'),('genus_names_absent','gen'),('genus_names_absent_5','genfive'),('within_named_genera','within'),('within_named_genera_no_ani95','withinB'),('both_detected_10','both'),('both_detected_5','bothfive'),('share_of_all_reads','total'),('arid','arid'),('hyper_arid','hyper'),('reference','ref')]:
+for v,vs in [('reference_5','reffive'),('genus_names_absent','gen'),('genus_names_absent_5','genfive'),('within_named_genera','within'),('within_named_genera_no_ani95','withinB'),('both_detected_10','both'),('both_detected_5','bothfive'),('share_of_all_reads','total'),('arid','arid'),('hyper_arid','hyper'),('reference','ref'),('r232_reference','rref'),('r232_genus_absent','rgen'),('r232_genus_absent_5','rgenfive'),('r232_within_genera','rwithin'),('r232_within_genera_genus_absent_5','rwithinabs')]:
  for con,cs in [('marker','M'),('control','C'),('minus_control','X'),('all_testable_controls','T')]:
   r=sv.loc[(v,'all',con)];V[vs+cs+'pos']=int(r.concordant);V[vs+cs+'n']=int(r.testable);V[vs+cs+'p']=pv(r.one_sided_p);V[vs+cs+'slope']=f'{r.mean_slope:.2f}';V[vs+cs+'q']=pv(r.permutation_p)
   for fam,fs in [('root_associated','root'),('subsurface_associated','sub')]:
@@ -85,7 +85,9 @@ for v,vs in [('reference_5','reffive'),('genus_names_absent','gen'),('genus_name
  V[vs+'species']=int(sv.loc[(v,'all','marker')].species)
 with open(out/'external.tex','a') as h:
  h.write('\\newcommand{\\Sv}[1]{\\csname Sv@#1\\endcsname}\n'+''.join(f'\\expandafter\\def\\csname Sv@{k}\\endcsname{{{v}}}\n' for k,v in V.items()))
-vn={'genus_names_absent':'Genus names absent from the Rub\' al-Khali','genus_names_absent_5':'Same, five locations','within_named_genera':'Within named genera','within_named_genera_no_ani95':'Within named genera, without shared species','both_detected_10':'Detected in both samples','both_detected_5':'Same, five locations','share_of_all_reads':'Shares of all reads','arid':'Arid locations','hyper_arid':'Hyper-arid locations'}
+V['rgenomes']=int(pd.read_table(here/'taxonomy_r232.tsv').classification.str.contains(';g__[^;]').sum());eqg=set(open(here/'eq_genera_r232.txt').read().split());tg=pd.read_table(here/'taxonomy_r232.tsv').classification.str.extract(r';(g__[^;]+)',expand=False).dropna();V['rabsent']=int((~tg.isin(eqg)).sum());V['rsharedgenera']=len(set(tg)&eqg);V['rgenera']=tg.nunique()
+with open(out/'external.tex','a') as h:h.write(''.join(f'\\expandafter\\def\\csname Sv@{k}\\endcsname{{{V[k]}}}\n' for k in ['rgenomes','rabsent','rsharedgenera','rgenera']))
+vn={'r232_reference':'Common classification (release 232)','r232_within_genera':'Common classification, within genera','r232_genus_absent':'Genera absent from the Rub\' al-Khali, common classification','r232_genus_absent_5':'Same, five locations','r232_within_genera_genus_absent_5':'Same, within genera, five locations','genus_names_absent':'Genus names absent from the Rub\' al-Khali','genus_names_absent_5':'Same, five locations','within_named_genera':'Within named genera','within_named_genera_no_ani95':'Within named genera, without shared species','both_detected_10':'Detected in both samples','both_detected_5':'Same, five locations','share_of_all_reads':'Shares of all reads','arid':'Arid locations','hyper_arid':'Hyper-arid locations'}
 rows=[]
 for v in vn:
  m=sv.loc[(v,'all','marker')];k=sv.loc[(v,'all','control')];x=sv.loc[(v,'all','minus_control')]
@@ -141,3 +143,23 @@ K['newn']=len(new);K['newpos']=int((new.signed_slope>0).sum());K['oldn']=len(old
 with open(out/'external.tex','a') as h:
  h.write('\\newcommand{\\Cl}[1]{\\csname Cl@#1\\endcsname}\n'+''.join(f'\\expandafter\\def\\csname Cl@{k}\\endcsname{{{v}}}\n' for k,v in K.items()))
 print(K)
+
+# ---- marker gene content of a species as a predictor of its preference
+G={};rows=[]
+names={'full':'All genomes','no_ani95':'Without shared species','no_detected_similarity':'No nucleotide similarity','within_named_genera':'Within named genera','r232_reference':'Common classification (release 232)','r232_within_genera':'Common classification, within genera','r232_genus_absent':'Genera absent from the Rub\' al-Khali'}
+for tag,fn in [('o','prediction.tsv'),('r','clean_prediction.tsv')]:
+ d=pd.read_table(here/fn).set_index(['genomes','quantity'])
+ for g,gs in [('full','A'),('no_ani95','B'),('no_detected_similarity','C'),('within_named_genera','W'),('r232_reference','R'),('r232_within_genera','G'),('r232_genus_absent','N')]:
+  for qn,qs in [('marker','M'),('matched','C'),('marker_minus_matched','X')]:
+   r=d.loc[(g,qn)];G[tag+gs+qs+'r']=f'{r.value:.2f}';G[tag+gs+qs+'p']=pv(r.permutation_p)
+  G[tag+gs+'n']=int(d.loc[(g,'marker')].species)
+  rows.append(f"{names[g]} & {'317 markers' if tag=='o' else 'Rebuilt screen'} & {G[tag+gs+'n']} & ${G[tag+gs+'Mr']}$ & ${G[tag+gs+'Mp']}$ & ${G[tag+gs+'Cr']}$ & ${G[tag+gs+'Cp']}$ & ${G[tag+gs+'Xp']}$ \\\\\n")
+ r=d.loc[('full','upper_minus_lower_third_log10')];G[tag+'third']=f'{r.value:.2f}';G[tag+'fold']=f'{10**r.value:.1f}';G[tag+'thirdp']=pv(r.permutation_p)
+ G[tag+'medroot']=int(d.loc[('full','median_root_markers_per_species')].value);G[tag+'medsub']=int(d.loc[('full','median_subsurface_markers_per_species')].value)
+ ff=pd.read_table(here/fn.replace('prediction','prediction_families')).set_index('families')
+ for k,ks in [('all','all'),('root_associated','root'),('subsurface_associated','sub')]:
+  G[tag+'rho'+ks]=f'{ff.spearman[k]:.2f}';G[tag+'rho'+ks+'p']=pv(ff.permutation_p[k]);G[tag+'rho'+ks+'n']=int(ff.testable[k])
+(out/'prediction_rows.tex').write_text(''.join(rows))
+with open(out/'external.tex','a') as h:
+ h.write('\\newcommand{\\Gc}[1]{\\csname Gc@#1\\endcsname}\n'+''.join(f'\\expandafter\\def\\csname Gc@{k}\\endcsname{{{v}}}\n' for k,v in G.items()))
+print(G)

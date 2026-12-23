@@ -1,4 +1,4 @@
-"""Figure 4: habitat associations from the Rub' al-Khali among related species in Northwest China. Run after species_test.py and followup.py."""
+"""Figure 4: habitat associations from the Rub' al-Khali among related species in Northwest China. Run after species_test.py, followup.py and prediction.py."""
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
@@ -40,4 +40,21 @@ b.axvline(50,color='#9cabb8',lw=.8,ls='--')
 b.set(xlim=(40,80),ylim=(-.6,3.6),yticks=[],xlabel='Families in the predicted direction (%)')
 b.spines['left'].set_visible(False)
 fig.text(.76,.435,'Markers',weight='bold',color=teal);fig.text(.86,.435,'Matched',weight='bold',color=grey)
+# panel c: marker gene content of each species against its preference
+k=6.6/9.7;fig.set_size_inches(7.1,9.7)
+for ax in fig.axes:
+ x0,y0,w,h=ax.get_position().bounds;ax.set_position([x0,1-k+y0*k,w,h*k])
+for tx in fig.texts:tx.set_y(1-k+tx.get_position()[1]*k)
+ps=pd.read_table(here/'prediction_species.tsv');pr=pd.read_table(here/'prediction.tsv').query('genomes=="full"').set_index('quantity')
+fig.text(.01,.285,'c    Marker families in a genome and preference of its species',weight='bold',size=11)
+for j,(col,lab,c,key) in enumerate([('adjusted_score','Markers',teal,'marker'),('adjusted_matched_score','Matched families',grey,'matched')]):
+ ax=fig.add_axes([.10+.47*j,.06,.37,.19])
+ x=ps[col];y=ps.adjusted_preference
+ ax.scatter(x.clip(-12,12),y.clip(-2,2),s=6,color=c,alpha=.35,lw=0)
+ q=pd.qcut(x,5,duplicates='drop');m=ps.groupby(q,observed=True).agg(x=(col,'mean'),y=('adjusted_preference','mean'),se=('adjusted_preference','sem'))
+ ax.errorbar(m.x,m.y,yerr=1.96*m.se,color=orange,marker='o',ms=4,lw=1.5)
+ ax.axhline(0,color='#9cabb8',lw=.8)
+ ax.set(xlim=(-12.5,12.5),ylim=(-2.1,2.1),xlabel='Root-associated minus subsurface-associated\n'+('markers' if j==0 else 'matched families')+' carried (adjusted)')
+ if j==0:ax.set_ylabel('Rhizosphere preference\n(adjusted, log$_{10}$)')
+ ax.set_title(f'{lab}: $r$ = {pr.value[key]:.2f}',loc='left',size=9,color=c,weight='bold')
 fig.savefig(here.parent.parent/'revision'/'external.pdf');fig.savefig(here/'external.png',dpi=130)

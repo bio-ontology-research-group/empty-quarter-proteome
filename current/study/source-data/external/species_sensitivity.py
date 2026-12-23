@@ -17,13 +17,17 @@ def rank(t,keep):
  r=[x for x in t.split(';') if len(x)>3 and x[0] in keep];return r[-1] if r else None
 g['stratum']=g.taxonomy.map(lambda t:rank(t,'dpcof'))
 g['genus']=g.taxonomy.str.extract(r';(g__[^;]+)',expand=False)
+# common classification: the 1,701 genomes classified with GTDB release 232, the release of the Rub' al-Khali catalogue
+t232=pd.read_table(here/'taxonomy_r232.tsv').set_index('genome').classification.reindex(g.index)
+g['stratum232']=t232.map(lambda t:rank(t,'dpcof'));g['genus232']=t232.str.extract(r';(g__[^;]+)',expand=False)
+eq=set(open(here/'eq_genera_r232.txt').read().split());absent232=(g.genus232.notna()&~g.genus232.isin(eq)).values
 xy=np.array([list(map(float,x.split('_'))) for x in p.index])
 cells=pd.factorize(pd.Series(['_'.join(map(str,r)) for r in np.floor(xy)]))[0]
 signs=np.random.default_rng(20261223).choice([-1.,1.],(99999,cells.max()+1))[:,cells]
 dirs=f.direction;rows=[]
 def run(label,mask=None,strata='stratum',minsites=10,both=False,total=False,keep=None):
  mask=np.ones(len(e),bool) if mask is None else np.asarray(mask)
- if strata=='genus':mask=mask&g.genus.notna().values
+ if strata.startswith('genus'):mask=mask&g[strata].notna().values
  b=a.loc[:,mask]
  b=b.div(mp.primary_reads.reindex(b.index),axis=0) if total else b.div(b.sum(axis=1),axis=0)
  r=b.loc[p.run_root].to_numpy();k=b.loc[p.run_bulk].to_numpy()
@@ -62,6 +66,11 @@ run('genus_names_absent',e.distinct_label.values)
 run('genus_names_absent_5',e.distinct_label.values,minsites=5)
 run('within_named_genera',strata='genus')
 run('within_named_genera_no_ani95',e.no_detected_match.values,strata='genus')
+run('r232_reference',strata='stratum232')
+run('r232_genus_absent',absent232,strata='stratum232')
+run('r232_genus_absent_5',absent232,strata='stratum232',minsites=5)
+run('r232_within_genera',strata='genus232')
+run('r232_within_genera_genus_absent_5',absent232,strata='genus232',minsites=5)
 run('both_detected_10',both=True)
 run('both_detected_5',both=True,minsites=5)
 run('share_of_all_reads',total=True)
