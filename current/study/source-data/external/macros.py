@@ -85,14 +85,14 @@ for v,vs in [('reference_5','reffive'),('genus_names_absent','gen'),('genus_name
  V[vs+'species']=int(sv.loc[(v,'all','marker')].species)
 with open(out/'external.tex','a') as h:
  h.write('\\newcommand{\\Sv}[1]{\\csname Sv@#1\\endcsname}\n'+''.join(f'\\expandafter\\def\\csname Sv@{k}\\endcsname{{{v}}}\n' for k,v in V.items()))
-V['rgenomes']=int(pd.read_table(here/'taxonomy_r232.tsv').classification.str.contains(';g__[^;]').sum());eqg=set(open(here/'eq_genera_r232.txt').read().split());tg=pd.read_table(here/'taxonomy_r232.tsv').classification.str.extract(r';(g__[^;]+)',expand=False).dropna();V['rabsent']=int((~tg.isin(eqg)).sum());V['rsharedgenera']=len(set(tg)&eqg);V['rgenera']=tg.nunique()
+V['rgenomes']=f"{int(pd.read_table(here/'taxonomy_r232.tsv').classification.str.contains(';g__[^;]').sum()):,}";eqg=set(open(here/'eq_genera_r232.txt').read().split());tg=pd.read_table(here/'taxonomy_r232.tsv').classification.str.extract(r';(g__[^;]+)',expand=False).dropna();V['rabsent']=int((~tg.isin(eqg)).sum());V['rsharedgenera']=len(set(tg)&eqg);V['rgenera']=tg.nunique()
 with open(out/'external.tex','a') as h:h.write(''.join(f'\\expandafter\\def\\csname Sv@{k}\\endcsname{{{V[k]}}}\n' for k in ['rgenomes','rabsent','rsharedgenera','rgenera']))
 vn={'reference_5':'All genomes, species at five locations','r232_reference':'Common classification (release 232)','r232_within_genera':'Common classification, within genera','r232_genus_absent':'Genera absent from the Rub\' al-Khali, common classification','r232_genus_absent_5':'Same, five locations','r232_within_genera_genus_absent_5':'Same, within genera, five locations','genus_names_absent':'Genus names absent from the Rub\' al-Khali','genus_names_absent_5':'Same, five locations','within_named_genera':'Within named genera','within_named_genera_no_ani95':'Within named genera, without shared species','both_detected_10':'Detected in both samples','both_detected_5':'Same, five locations','share_of_all_reads':'Shares of all reads','arid':'Arid locations','hyper_arid':'Hyper-arid locations'}
 rows=[]
-for v in vn:
- m=sv.loc[(v,'all','marker')];k=sv.loc[(v,'all','control')];x=sv.loc[(v,'all','minus_control')]
- rows.append(f'{vn[v]} & {int(m.species)} & {int(m.concordant)}/{int(m.testable)} & {m.mean_slope:.2f} & ${pv(m.permutation_p)}$ & {int(k.concordant)}/{int(k.testable)} & {k.mean_slope:.2f} & {int(x.concordant)}/{int(x.testable)} & {x.mean_slope:.2f} & ${pv(x.permutation_p)}$ \\\\\n')
-(out/'species_sensitivity_rows.tex').write_text(''.join(rows))
+for v,fam,lab in [(v,'all',vn[v]) for v in vn][:1]+[('reference_5','root_associated','Same, root-associated families'),('reference_5','subsurface_associated','Same, subsurface-associated families')]+[(v,'all',vn[v]) for v in vn][1:]:
+ m=sv.loc[(v,fam,'marker')];k=sv.loc[(v,fam,'control')];x=sv.loc[(v,fam,'minus_control')]
+ rows.append(f'{lab} & {int(m.species)} & {int(m.concordant)}/{int(m.testable)} & {m.mean_slope:.2f} & ${pv(m.permutation_p)}$ & {int(k.concordant)}/{int(k.testable)} & {k.mean_slope:.2f} & {int(x.concordant)}/{int(x.testable)} & {x.mean_slope:.2f} & ${pv(x.permutation_p)}$ \\\\\n')
+(out/'species_sensitivity_rows.tex').write_text(''.join(rows).replace('& -0.00 &','& 0.00 &'))
 
 # ---- species-level permutation null
 pm=pd.read_table(here/'species_permutation.tsv').set_index(['genomes','families','contrast'])
@@ -142,7 +142,7 @@ new=cy[~cy.family.isin(orig)];old=cy[cy.family.isin(orig)]
 K['newn']=len(new);K['newpos']=int((new.signed_slope>0).sum());K['oldn']=len(old);K['oldpos']=int((old.signed_slope>0).sum())
 with open(out/'external.tex','a') as h:
  dg=pd.read_table(here/'clean_diagnosis.tsv',dtype=str).set_index('quantity').value;pw=pd.read_table(here/'clean_power.tsv').set_index('contrast').loc['RD']
- K.update(dgelig=dg['eligible_in_rebuild'],dgsame=dg['same_direction_three_tests'],dgcorr=dg['correlation_first_test'],dgnom=dg['nominal_first_test'],dgtorig=dg['median_abs_first_original'],dgtnew=dg['median_abs_first_rebuilt'],dgbelown=dg['china_below_threshold_same_direction_testable'],dgbelowpos=dg['china_below_threshold_same_direction_agree'],dgkeptn=dg['china_retained_testable'],dgkeptpos=dg['china_retained_agree'],pwlib=int(pw.same_batch_libraries),pwlibo=int(pw.original_libraries),pwgen=f'{int(pw.matched_genomes):,}',pwgeno=f'{int(pw.original_genomes):,}',pwsites=int(pw.same_batch_sites),pwsiteso=int(pw.original_sites))
+ K.update(dgelig=dg['eligible_in_rebuild'],dgsame=dg['same_direction_three_tests'],dgcorr=dg['correlation_first_test'],dgnom=dg['nominal_first_test'],dgtorig=dg['median_abs_first_original'],dgtnew=dg['median_abs_first_rebuilt'],dgbelown=dg['china_below_threshold_same_direction_testable'],dgbelowpos=dg['china_below_threshold_same_direction_agree'],dgkeptn=dg['china_retained_testable'],dgkeptpos=dg['china_retained_agree'],pwlib=int(pw.same_batch_libraries),pwlibo=int(pw.original_libraries),pwgen=f'{int(pw.matched_genomes):,}',pwgeno=f'{int(pw.screen_genomes):,}',pwgenf=f'{int(pw.original_genomes):,}',dgnotn=dg['china_not_retained_testable'],dgnotpos=dg['china_not_retained_agree'],dgrho=f"{float(dg['china_strength_agreement_spearman']):.2f}",dgkan=dg['china_retained_Actinomycetota_testable'],dgkapos=dg['china_retained_Actinomycetota_agree'],dgkpn=dg['china_retained_Pseudomonadota_testable'],dgkppos=dg['china_retained_Pseudomonadota_agree'],dgnan=dg['china_not_retained_Actinomycetota_testable'],dgnapos=dg['china_not_retained_Actinomycetota_agree'],dgnpn=dg['china_not_retained_Pseudomonadota_testable'],dgnppos=dg['china_not_retained_Pseudomonadota_agree'],pwsites=int(pw.same_batch_sites),pwsiteso=int(pw.original_sites))
  h.write('\\newcommand{\\Cl}[1]{\\csname Cl@#1\\endcsname}\n'+''.join(f'\\expandafter\\def\\csname Cl@{k}\\endcsname{{{v}}}\n' for k,v in K.items()))
 print(K)
 
@@ -196,7 +196,7 @@ if (here/'scope_score.tsv').exists():
 if (here/'controls.tsv').exists():
  ct=pd.read_table(here/'controls.tsv').set_index(['pairing','families']);T={}
  fp=lambda v:(f'{v:.4f}'.rstrip('0') if v<0.001 else f'{v:.2g}') if v>=1e-4 else '10^{-4}'
- for pn,ps in [('nearest_chinese_carrier_count','n'),('nearest_count_same_main_phylum','p')]:
+ for pn,ps in [('nearest_chinese_carrier_count','n'),('nearest_count_same_main_phylum','p'),('one_to_one_chinese_carrier_count','o'),('one_to_one_same_main_phylum','q')]:
   for fn,fs in [('all','all'),('root_associated','root'),('subsurface_associated','sub')]:
    x=ct.loc[(pn,fn)];T[ps+fs+'n']=int(x.pairs);T[ps+fs+'m']=int(x.marker_concordant);T[ps+fs+'c']=int(x.matched_concordant);T[ps+fs+'q']=fp(x.marker_minus_matched_p)
  with open(out/'external.tex','a') as h:
@@ -218,3 +218,26 @@ if (here/'phylo.tsv').exists():
  H['infam']=len(tree&fam);H['inall']=len(tree&fam&gen)
  with open(out/'external.tex','a') as h:
   h.write('\\newcommand{\\Ph}[1]{\\csname Ph@#1\\endcsname}\n'+''.join(f'\\expandafter\\def\\csname Ph@{k}\\endcsname{{{v}}}\n' for k,v in H.items()))
+
+# ---- Supplementary Data 7 with the comparisons within genera and on trees; families supported individually (Table 4)
+if (here/'phylo_by_family.tsv').exists() and (here/'scope_within_genera_by_family.tsv').exists():
+ d7=pd.read_table(here/'SupplementaryData7.tsv');d7=d7[[c for c in d7.columns if not c.startswith(('within_genus_','tree_contrast_','rebuilt_screen_'))]]
+ wg=pd.read_table(here/'scope_within_genera_by_family.tsv').query('contrast=="marker"')[['family','signed_slope','permutation_p','permutation_q']].set_axis(['family','within_genus_signed_slope','within_genus_permutation_p','within_genus_permutation_q'],axis=1)
+ tr=pd.read_table(here/'phylo_by_family.tsv').query('contrast=="marker"')[['family','signed_slope','sign_p','sign_q']].set_axis(['family','tree_contrast_signed_slope','tree_contrast_sign_p','tree_contrast_sign_q'],axis=1)
+ rb=pd.read_table(here/'clean_original.tsv')[['family','three_tests']].set_axis(['family','rebuilt_screen_marker'],axis=1)
+ d7=d7.merge(wg,on='family',how='left').merge(tr,on='family',how='left').merge(rb,on='family',how='left')
+ d7['rebuilt_screen_marker']=d7.rebuilt_screen_marker.fillna(False).astype(bool)
+ d7.to_csv(here/'SupplementaryData7.tsv',sep='\t',index=False)
+ qs=['species_permutation_q','within_genus_permutation_q','tree_contrast_sign_q']
+ su=d7[(d7[qs]<.05).any(axis=1)].copy();su['k']=(su[qs]<.05).sum(axis=1)
+ su=su.sort_values(['direction','k','species_permutation_q'],ascending=[False,False,True])
+ fq=lambda v:'--' if v!=v else (f'\\textbf{{{v:.3f}}}' if v<.05 else f'{v:.3f}' if v<.1 else f'{v:.2f}')
+ tx=lambda v:str(v).replace('_','\\_').replace(',',', ')
+ (out/'supported_rows.tex').write_text(''.join(f"{tx(r.family.split('::')[1])} & {tx(r.pfam) if r.pfam==r.pfam else 'no Pfam domain'} & {'Root' if r.direction>0 else 'Subsurface'} & {int(r.china_species_carriers)} & {fq(r.species_permutation_q)} & {fq(r.within_genus_permutation_q)} & {fq(r.tree_contrast_sign_q)} & {'yes' if r.rebuilt_screen_marker else ''} \\\\\n" for r in su.itertuples()))
+ U={'n':len(su),'all':int((su.k==3).sum()),'root':int((su.direction>0).sum()),'sub':int((su.direction<0).sum()),'rebuilt':int(su.rebuilt_screen_marker.sum()),'allrebuilt':int(su[su.k==3].rebuilt_screen_marker.sum())}
+ z=pd.read_table(here/'presence.tsv.gz',header=None);a_=set(z[z[1].str.endswith('F14PRr2_497739_47')][0]);b_=set(z[z[1].str.endswith('F2Sr2_226183_8')][0])
+ U['sbp']=len(a_);U['sbpboth']=len(a_&b_);U['perm']=len(b_)
+ pr=d7[(d7.priority==True)&d7.species_signed_slope.notna()];U['prin']=len(pr);U['pripos']=int((pr.species_signed_slope>0).sum())
+ with open(out/'external.tex','a') as h:
+  h.write('\\newcommand{\\Su}[1]{\\csname Su@#1\\endcsname}\n'+''.join(f'\\expandafter\\def\\csname Su@{k}\\endcsname{{{v}}}\n' for k,v in U.items()))
+ print(U);print(su[['family','pfam','direction','china_species_carriers']+qs+['rebuilt_screen_marker']].to_string())

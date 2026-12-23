@@ -11,8 +11,8 @@ Paired rhizosphere and bulk soils from Li et al. (2026), BioProject PRJNA1532915
     python3 prediction.py rebuilt
     python3 macros.py
     python3 scope.py
-    python3 rebuild_diagnosis.py
     python3 controls.py
+    python3 rebuild_diagnosis.py
     python3 phylo.py
     python3 macros.py
     python3 figure.py
@@ -39,9 +39,9 @@ plan.md and implementation.md are the analysis plan and implementation notes fix
 * taxonomy_r232.tsv: classification of the 1,701 genomes with GTDB-Tk v2.7.2 and release 232 of the Genome Taxonomy Database (classify_wf, default settings). eq_genera_r232.txt lists the genera of the Rub' al-Khali catalogue under the same release. The variants named r232 in species_sensitivity.tsv and prediction.tsv use this classification.
 * scope_score.tsv, scope_components.tsv, scope_categories.tsv and scope_within_genera_by_family.tsv: the genome score by genus status and phylum, the detection and abundance components of preference, agreement by COG category and the families tested one by one within genera (scope.py; Supplementary Table S24).
 * clean_original.tsv, clean_power.tsv and clean_diagnosis.tsv: the statistics of the 317 markers in the rebuilt screen, the sites, visits, libraries and genomes of both screens, and the summary (rebuild_diagnosis.py; with the path of the rebuilt screen's table it extracts the first two files again).
-* controls.tsv and controls_pairs.tsv: each testable marker paired again with the testable matched family nearest in the number of Chinese carrier species, overall and within the same main carrier phylum (controls.py).
+* controls.tsv and controls_pairs.tsv: each testable marker paired again with the testable matched family nearest in the number of Chinese carrier species, overall and within the same main carrier phylum, and one-to-one with every matched family used once (controls.py). Ties in the main phylum go to the first name in alphabetical order.
 * china_bac120.tree and china_ar53.tree: FastTree trees of the 1,701 genomes from the GTDB-Tk v2.7.2 marker protein alignments (tree.sbatch). phylo.tsv and phylo_by_family.tsv: independent contrasts on these trees with Pagel's lambda (phylo.py, needs Biopython).
-* SupplementaryData7.tsv: family_results.tsv joined with the species comparison.
+* SupplementaryData7.tsv: family_results.tsv joined with the species comparison, the comparison within genera (within_genus_*), the independent contrasts (tree_contrast_*) and the status in the rebuilt screen (rebuilt_screen_marker).
 
 The split by direction of the association and the comparison among related species followed inspection of the planned results. Abundance refers to the published genomes of the Chinese survey.
 

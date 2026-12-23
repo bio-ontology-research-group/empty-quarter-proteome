@@ -1,7 +1,9 @@
 """Sensitivity of the comparison with matched families in Northwest China. The matched families were chosen in the
 Rub' al-Khali catalogue (carrier count and protein length). Here every testable marker is paired again, among all
 testable matched families of the same direction, with the family nearest in the number of Chinese carrier species,
-(a) overall and (b) within the same main carrier phylum. P values permute adjusted preferences among species within
+(a) overall and (b) within the same main carrier phylum (ties in the main phylum go to the first name in alphabetical
+order). The pairings one_to_one_* use every matched family once (assignment that minimises the summed absolute log
+ratio of carrier counts; markers left without a matched family drop out). P values permute adjusted preferences among species within
 taxonomic groups (9,999 permutations), as in species_permutation.py."""
 import pandas as pd,numpy as np
 from pathlib import Path
@@ -28,7 +30,7 @@ def W(cols):
   if x.sum()<5 or (1-x).sum()<5:continue
   v=pd.Series(x).groupby(st).agg(['min','max'])
   if (v['min']!=v['max']).sum()<3:continue
-  rx=R(x);out[c]=(rx/(rx@rx),int(x.sum()),pd.Series(ph[x>0]).value_counts().index[0])
+  rx=R(x);out[c]=(rx/(rx@rx),int(x.sum()),pd.Series(ph[x>0]).value_counts().rename_axis('p').reset_index(name='n').sort_values(['n','p'],ascending=[False,True]).p.iloc[0])
  return out
 Wm=W(f.index);cdir={c:dirs[m] for m,c in f.control.items()};Wc=W(f.control);ry=R(pref)
 idx=[np.flatnonzero(st==s) for s in np.unique(st)];Y=np.empty((NP,len(ry)))
@@ -49,6 +51,22 @@ for name,same_phylum in [('nearest_chinese_carrier_count',False),('nearest_count
    C.append(dirs[m]*wm);D.append(dirs[m]*Wc[c][0]);ratio.append(Wc[c][1]/nm)
    if sel_name=='all':pairs.append([name,m,c,nm,Wc[c][1],pm])
   C=np.array(C);D=np.array(D);om=C@ry;oc=D@ry;diff=(C-D);obs=(diff@ry).mean();null=(Y@diff.T).mean(1)
+  rows.append([name,sel_name,len(C),int((om>0).sum()),int((oc>0).sum()),om.mean(),oc.mean(),np.median(ratio),(1+(null>=obs-1e-14).sum())/(NP+1)])
+from scipy.optimize import linear_sum_assignment
+for name,same_phylum in [('one_to_one_chinese_carrier_count',False),('one_to_one_same_main_phylum',True)]:
+ chosen={}
+ for d in (1,-1):
+  ms=sorted(m for m in Wm if dirs[m]==d);cs=sorted(c for c in Wc if cdir[c]==d)
+  cost=np.array([[abs(np.log(Wc[c][1]/Wm[m][1]))+(1e6 if same_phylum and Wc[c][2]!=Wm[m][2] else 0) for c in cs] for m in ms])
+  # costs rounded and a fixed small jitter added, so that equal costs give the same pairs on every machine
+  jit=np.round(cost,6)+1e-9*np.random.default_rng(1).random(cost.shape)
+  ri,ci=linear_sum_assignment(jit)
+  chosen.update({ms[i]:cs[k] for i,k in zip(ri,ci) if cost[i,k]<1e5})
+ for sel_name,sel in [('all',lambda d:True),('root_associated',lambda d:d>0),('subsurface_associated',lambda d:d<0)]:
+  mm=[m for m in sorted(chosen) if sel(dirs[m])]
+  C=np.array([dirs[m]*Wm[m][0] for m in mm]);D=np.array([dirs[m]*Wc[chosen[m]][0] for m in mm]);ratio=[Wc[chosen[m]][1]/Wm[m][1] for m in mm]
+  if sel_name=='all':pairs+=[[name,m,chosen[m],Wm[m][1],Wc[chosen[m]][1],Wm[m][2]] for m in mm]
+  om=C@ry;oc=D@ry;diff=(C-D);obs=(diff@ry).mean();null=(Y@diff.T).mean(1)
   rows.append([name,sel_name,len(C),int((om>0).sum()),int((oc>0).sum()),om.mean(),oc.mean(),np.median(ratio),(1+(null>=obs-1e-14).sum())/(NP+1)])
 tc=pd.Series({c:v[1] for c,v in Wc.items()});tm=pd.Series({m:v[1] for m,v in Wm.items()})
 rows.append(['carriers_in_china','median_markers_matched_all',len(tm),len(tc),0,tm.median(),tc.median(),tc.median()/tm.median(),np.nan])
