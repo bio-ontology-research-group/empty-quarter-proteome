@@ -146,10 +146,10 @@ print(K)
 
 # ---- marker gene content of a species as a predictor of its preference
 G={};rows=[]
-names={'full':'All genomes','no_ani95':'Without shared species','no_detected_similarity':'No nucleotide similarity','within_named_genera':'Within named genera','r232_reference':'Common classification (release 232)','r232_within_genera':'Common classification, within genera','r232_genus_absent':'Genera absent from the Rub\' al-Khali'}
+names={'full':'All genomes','no_ani95':'Without shared species','no_detected_similarity':'No nucleotide similarity','within_named_genera':'Within named genera','r232_reference':'Common classification (release 232)','r232_within_genera':'Common classification, within genera'}
 for tag,fn in [('o','prediction.tsv'),('r','clean_prediction.tsv')]:
  d=pd.read_table(here/fn).set_index(['genomes','quantity'])
- for g,gs in [('full','A'),('no_ani95','B'),('no_detected_similarity','C'),('within_named_genera','W'),('r232_reference','R'),('r232_within_genera','G'),('r232_genus_absent','N')]:
+ for g,gs in [('full','A'),('no_ani95','B'),('no_detected_similarity','C'),('within_named_genera','W'),('r232_reference','R'),('r232_within_genera','G')]:
   for qn,qs in [('marker','M'),('matched','C'),('marker_minus_matched','X')]:
    r=d.loc[(g,qn)];G[tag+gs+qs+'r']=f'{r.value:.2f}';G[tag+gs+qs+'p']=pv(r.permutation_p)
   G[tag+gs+'n']=int(d.loc[(g,'marker')].species)
@@ -178,10 +178,12 @@ if (here/'scope_score.tsv').exists():
  S['detcor']=f"{co.loc['correlation of preference with detection difference'].marker_r:.2f}";S['oneshare']=f"{100*co.loc['median share of informative locations with one sample detected'].marker_r:.0f}"
  m_=wf[wf.contrast=='marker'];c_=wf[wf.contrast=='control']
  S['wgn']=len(m_);S['wgq']=int((m_.permutation_q<.05).sum());S['wgcn']=len(c_);S['wgcq']=int((c_.permutation_q<.05).sum())
+ old13=set(pd.read_table(here/'species_permutation_by_family.tsv').query('contrast=="marker" and permutation_q<.05').family);S['wgkept']=int(m_[m_.permutation_q<.05].family.isin(old13).sum());S['wgnew']=S['wgq']-S['wgkept']
  S['catminp']=f'{ca.fisher_p.min():.2f}';S['catn']=len(ca)
  with open(out/'external.tex','a') as h:
   h.write('\\newcommand{\\Sc}[1]{\\csname Sc@#1\\endcsname}\n'+''.join(f'\\expandafter\\def\\csname Sc@{k}\\endcsname{{{v}}}\n' for k,v in S.items()))
  rows=[f"{g_} & {int(r.species)} & ${r.marker_r:.2f}$ & ${pv(r.marker_p)}$ & ${r.matched_r:.2f}$ & ${pv(r.marker_minus_matched_p)}$ \\\\\n" for g_,r in sc.iterrows()]
+ rows=[r_[0].upper()+r_[1:] for r_ in rows]
  rows+=['\\midrule\n']+[f"{q_[0].upper()+q_[1:]} & {int(r.species)} & ${r.marker_r:.2f}$ & ${pv(r.marker_p)}$ & ${r.matched_r:.2f}$ & \\\\\n" for q_,r in co.iterrows() if r.marker_p==r.marker_p]
  (out/'scope_rows.tex').write_text(''.join(rows))
  (out/'category_rows.tex').write_text(''.join(f"{r.direction.capitalize()} & {r.cog_category} & {r.agree}/{r.families} & ${r.mean_signed_slope:.2f}$ & {r.agree_in_direction}/{r.families_in_direction} & ${r.fisher_p:.2f}$ \\\\\n" for r in ca.itertuples()))

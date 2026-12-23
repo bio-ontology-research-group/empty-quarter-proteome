@@ -26,7 +26,7 @@ g['stratum232']=t232.map(lambda t:rank(t,'dpcof')[-1]);g['genus232']=t232.map(la
 eq=set(open(here/'eq_genera_r232.txt').read().split());absent232=((g.genus232!='')&~g.genus232.isin(eq)).values
 q=f[['screen_t']].rename(columns={'screen_t':'t_RD'}) if CLEAN else pd.read_table(here/'eq_markers.tsv').set_index('family')
 d=f.direction;rng=np.random.default_rng(20261224);NP=9999;rows=[];fr=[]
-for what,mask,group in [('full',np.ones(len(e),bool),'stratum'),('no_ani95',e.no_detected_match.values,'stratum'),('no_detected_similarity',e.no_hit.values,'stratum'),('within_named_genera',(g.genus!='').values,'genus'),('r232_reference',np.ones(len(e),bool),'stratum232'),('r232_within_genera',(g.genus232!='').values,'genus232'),('r232_genus_absent',absent232,'stratum232')]:
+for what,mask,group in [('full',np.ones(len(e),bool),'stratum'),('no_ani95',e.no_detected_match.values,'stratum'),('no_detected_similarity',e.no_hit.values,'stratum'),('within_named_genera',(g.genus!='').values,'genus'),('r232_reference',np.ones(len(e),bool),'stratum232'),('r232_within_genera',(g.genus232!='').values,'genus232')]:
  b=a.loc[:,mask];b=b.div(b.sum(axis=1),axis=0)
  r=b.loc[p.run_root].to_numpy();k=b.loc[p.run_bulk].to_numpy();det=(r>0)|(k>0)
  n=det.sum(0);ok=n>=10;pref=(np.where(det,np.log10(r+1e-6)-np.log10(k+1e-6),0.).sum(0)/np.maximum(n,1))[ok]

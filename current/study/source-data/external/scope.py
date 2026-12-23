@@ -50,6 +50,7 @@ for kind,cols in [('marker',f.index),('control',f.control)]:
   if (v['min']!=v['max']).sum()<3:continue
   w=d[m]*R(x)/(R(x)@R(x));o=w@ry;fam.append([kind,m,o,(1+((Y@w)>=o-1e-14).sum())/(NP+1)])
 fam=pd.DataFrame(fam,columns='contrast family signed_slope permutation_p'.split())
+fam=fam[(fam.contrast=='marker')|fam.family.isin(fam.family[fam.contrast=='marker'])]
 fam['permutation_q']=fam.groupby('contrast').permutation_p.transform(false_discovery_control)
 fam.to_csv(here/'scope_within_genera_by_family.tsv',sep='\t',index=False)
 # (b) genome score by genus status and phylum, centred within taxonomic families
